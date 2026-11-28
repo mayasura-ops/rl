@@ -1238,3 +1238,7 @@ answers written for student understanding; students should replace the model tas
 
 *Exercises document for Chapter 3 — part of the per-chapter exercises-and-solutions series
 (`chapter_XX/exercises.md`).*
+
+---
+
+**Source & license:** Derived from or citing Sutton & Barto, *Reinforcement Learning: An Introduction*, 2nd ed. (MIT Press, 2018), licensed under CC BY-NC-ND 2.0. See [../license.md](../license.md) and [../credits.md](../credits.md).

@@ -247,3 +247,7 @@ The only way out is to first build reverse momentum — swing left — and then 
 ```bash
 python -m pytest chapter_10/tests/ -v
 ```
+
+---
+
+**Source & license:** Derived from or citing Sutton & Barto, *Reinforcement Learning: An Introduction*, 2nd ed. (MIT Press, 2018), licensed under CC BY-NC-ND 2.0. See [../license.md](../license.md) and [../credits.md](../credits.md).

@@ -419,3 +419,7 @@ The expected benefit comes from variance. In the coarse estimator, one unlikely 
 - **Where the theory meets the code.** Exercises 7.1–7.3 are backed by the implemented prediction and n-step Sarsa code, including the illustrative Figure 7.2 reproduction on a fixed seed with the repo's own choice of α-axis. Exercises 7.4–7.8 remain theory-only: no off-policy importance-sampling or Expected Sarsa n-step API exists in this repo, so those answers give pseudocode and a reproducible experiment design rather than a runnable implementation; tree backup is implemented but is a different off-policy-without-IS method.
 
 *End of Chapter 7 exercises document (`chapter_07/exercises.md`).*
+
+---
+
+**Source & license:** Derived from or citing Sutton & Barto, *Reinforcement Learning: An Introduction*, 2nd ed. (MIT Press, 2018), licensed under CC BY-NC-ND 2.0. See [../license.md](../license.md) and [../credits.md](../credits.md).

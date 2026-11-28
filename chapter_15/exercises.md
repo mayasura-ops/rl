@@ -467,3 +467,7 @@ interpretive links to the algorithms of Chapters 12–13, not additional learnin
 
 *Chapter 15 (Neuroscience) derived exercises document — part of the exercises-and-solutions series
 (`chapter_XX/exercises.md`).*
+
+---
+
+**Source & license:** Derived from or citing Sutton & Barto, *Reinforcement Learning: An Introduction*, 2nd ed. (MIT Press, 2018), licensed under CC BY-NC-ND 2.0. See [../license.md](../license.md) and [../credits.md](../credits.md).

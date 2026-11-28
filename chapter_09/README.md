@@ -39,9 +39,11 @@ basis, tile coding, and RMS error measurement.
 
 ## Figures
 
-Regenerate with `python chapter_09/figures/generate_figures.py`. Figure numbers
-9.1/9.2/9.5/9.10 were verified against the local 2nd-edition PDF; the
-reproductions are reduced-scale (100 states instead of 1000).
+Regenerate with `python chapter_09/figures/generate_figures.py` (default
+`quick`: 100 states). Figure numbers 9.1/9.2/9.5/9.10 were verified against
+the local 2nd-edition PDF, which prints a 1000-state random walk; use
+`--scale book` to regenerate at that scale. Episode counts are not printed
+and remain repository settings, so the plots stay labelled illustrative.
 
 - `figures/fig_9_1_state_aggregation_mc.png` — state aggregation, gradient MC (Fig. 9.1)
 - `figures/fig_9_2_state_aggregation_td.png` — state aggregation with bootstrapping (Fig. 9.2)
@@ -70,3 +72,7 @@ python scripts/run_quality_gates.py 09
 ---
 
 *Last updated: 2026-11-18*
+
+## Source and license
+
+This chapter is derived from or cites Sutton & Barto, *Reinforcement Learning: An Introduction*, 2nd ed. (MIT Press, 2018), licensed under CC BY-NC-ND 2.0. See [../license.md](../license.md) and [../credits.md](../credits.md). Repository code is original and released under the MIT License.

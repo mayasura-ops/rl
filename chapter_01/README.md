@@ -34,3 +34,7 @@ A 4x4 grid world with terminal states A and B:
 ---
 
 *Last updated: 2026-10-13*
+
+## Source and license
+
+This chapter is derived from or cites Sutton & Barto, *Reinforcement Learning: An Introduction*, 2nd ed. (MIT Press, 2018), licensed under CC BY-NC-ND 2.0. See [../license.md](../license.md) and [../credits.md](../credits.md). Repository code is original and released under the MIT License.

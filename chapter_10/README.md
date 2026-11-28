@@ -37,9 +37,15 @@ semi-gradient Sarsa on the continuing Access-Control Queuing problem.
 
 ## Figures
 
-Regenerate with `python chapter_10/figures/generate_figures.py`. Figure
-numbers 10.1–10.5 were verified against the local 2nd-edition PDF; these
-are reduced-scale illustrative reproductions.
+Regenerate with `python chapter_10/figures/generate_figures.py` (default
+`quick`). Figure numbers 10.1–10.5 were verified against the local 2nd-edition
+PDF. Figs. 10.2/10.3 use the book's printed log y-axis (ticks 100/200/400/1000,
+x to 500 episodes, averaged over 100 runs) and Fig. 10.4 uses the printed log
+x-axis for α and 100-run averaging; these settings apply at `--scale book`,
+which stages candidates for review. The reviewed candidates for 10.2–10.4 were
+applied to the committed PNGs. Fig. 10.5 uses the printed 2M-step
+access-control run at book scale (20k steps by default). Other episode counts
+are not printed and stay illustrative.
 
 - `figures/fig_10_1_cost_to_go.png` — cost-to-go at several episodes (Fig. 10.1)
 - `figures/fig_10_2_mountain_car_alpha.png` — learning curves vs α (Fig. 10.2)
@@ -71,3 +77,7 @@ python scripts/run_quality_gates.py 10
 ---
 
 *Last updated: 2026-11-18*
+
+## Source and license
+
+This chapter is derived from or cites Sutton & Barto, *Reinforcement Learning: An Introduction*, 2nd ed. (MIT Press, 2018), licensed under CC BY-NC-ND 2.0. See [../license.md](../license.md) and [../credits.md](../credits.md). Repository code is original and released under the MIT License.

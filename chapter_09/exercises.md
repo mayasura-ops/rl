@@ -237,3 +237,7 @@ For linear features and \(\alpha\) in a suitable range, \(w\) converges — on a
 ```bash
 python -m pytest chapter_09/tests/ -v
 ```
+
+---
+
+**Source & license:** Derived from or citing Sutton & Barto, *Reinforcement Learning: An Introduction*, 2nd ed. (MIT Press, 2018), licensed under CC BY-NC-ND 2.0. See [../license.md](../license.md) and [../credits.md](../credits.md).

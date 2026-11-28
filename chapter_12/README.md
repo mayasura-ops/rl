@@ -40,11 +40,13 @@ Regenerate with `python chapter_12/figures/generate_figures.py`:
 - `fig_12_11_sarsa_lambda_variants.png` — comparison of trace variants.
 - `fig_12_14_lambda_effects.png` — effect of λ across tasks.
 
-All are **reduced-scale illustrative reproductions**, not pixel-level copies.
-In particular, Fig. 12.14's Cart/Pole and Puddle World panels are labelled
-illustrative stand-ins: those book tasks are not reproduced here. The random
-walk panels share pre-sampled walks across parameter settings (as in the book)
-but use 5 repetitions rather than 100.
+Regenerate with `python chapter_12/figures/generate_figures.py` (default
+`quick`). The random-walk panels share pre-sampled walks across parameter
+settings (as in the book) and use the printed 100 repetitions at `--scale
+book` (5 repetitions by default); they are not pixel-level copies. Mountain
+Car settings are not printed. Fig. 12.14's Cart/Pole and Puddle World panels
+contain no data at any scale — those book tasks are intentionally not
+reproduced here, and no fabricated stand-ins are plotted.
 
 ## Book Reference
 - Section 12.2 / box p. 240: semi-gradient TD(λ); accumulating traces Eq. 12.5
@@ -83,3 +85,7 @@ ruff check chapter_12/
 ---
 
 *Last updated: 2026-11-26*
+
+## Source and license
+
+This chapter is derived from or cites Sutton & Barto, *Reinforcement Learning: An Introduction*, 2nd ed. (MIT Press, 2018), licensed under CC BY-NC-ND 2.0. See [../license.md](../license.md) and [../credits.md](../credits.md). Repository code is original and released under the MIT License.

@@ -38,9 +38,11 @@ Also included: `_epsilon_greedy_probs` (shared ε-greedy helper) and
 
 ## Figures
 All figures are regenerable via `python chapter_06/figures/generate_figures.py`
-(run from the repository root). Figure identities refer to the 2nd (2018)
-edition; the draft and the 1st edition number figures differently. All are
-illustrative demonstrations, not pixel-identical redraws:
+(run from the repository root; default `quick` scale). Figure identities refer
+to the 2nd (2018) edition; the draft and the 1st edition number figures
+differently. `Example 6.2` and `Fig. 6.7` use the printed repetition counts at
+`--scale book` and are cached per seed; the remaining figures are illustrative
+because the book does not print their run counts:
 - `figures/example_6_2_random_walk_td_mc.png` — Example 6.2 (2nd ed.): TD(0) vs constant-α MC
   RMS error vs episodes (unnumbered result panel in the 2nd ed.; was Figs. 6.6–6.7 in the 1st ed.)
 - `figures/fig_6_2_batch_updating.png` — **Fig. 6.2** (2nd ed.), Example 6.3: RMS error vs walks
@@ -54,8 +56,8 @@ illustrative demonstrations, not pixel-identical redraws:
   cliff walking, ε=0.1 — adapted from van Seijen et al. (2009); heavily reduced runs (5) vs the
   book's 50,000/10, labeled illustrative
 - `figures/fig_6_7_double_q_learning.png` — **Fig. 6.7**, Example 6.7: % of runs taking the
-  suboptimal left action from state A vs episode, Q-learning vs Double Q-learning (500 runs vs the
-  book's 10,000, labeled illustrative)
+  suboptimal left action from state A vs episode, Q-learning vs Double Q-learning (`quick`: 100
+  runs; `book`: the printed 10,000 runs split across seeds)
 - `figures/fig_6_9_king_moves.png` — **Exercise 6.9** (no numbered book figure): windy gridworld
   with king's moves vs the 4-action baseline, Sarsa steps per episode
 - `figures/fig_6_10_stochastic_wind.png` — **Exercise 6.10** (no numbered book figure): windy
@@ -103,7 +105,8 @@ illustrative demonstrations, not pixel-identical redraws:
   `sum_a pi(a|s') * Q(s', a)` under the ε-greedy policy (no sampling variance).
 - `double_q_learning` implements Eq. (6.10): fair coin picks which table updates; the
   other table evaluates the greedy action; behavior is ε-greedy over Q1 + Q2.
-  `maximization_bias_experiment` reproduces Figure 6.7 (book: 10,000 runs; we use 500).
+  `maximization_bias_experiment` reproduces Figure 6.7 (book: 10,000 runs; the
+  generator uses 100 at `quick` scale and the printed 10,000 at `book` scale).
 - Import as a package: `from chapter_06.solution import ...`.
 
 ## Quick Start
@@ -117,3 +120,7 @@ python scripts/run_quality_gates.py 06
 ---
 
 *Last updated: 2026-11-18*
+
+## Source and license
+
+This chapter is derived from or cites Sutton & Barto, *Reinforcement Learning: An Introduction*, 2nd ed. (MIT Press, 2018), licensed under CC BY-NC-ND 2.0. See [../license.md](../license.md) and [../credits.md](../credits.md). Repository code is original and released under the MIT License.

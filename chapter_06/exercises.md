@@ -780,3 +780,7 @@ taken from the 2nd edition rather than the 1st or the 2014–2015 draft, whose n
 ---
 *Exercises document for Chapter 6 — part of the per-chapter exercises-and-solutions series
 (`chapter_XX/exercises.md`).*
+
+---
+
+**Source & license:** Derived from or citing Sutton & Barto, *Reinforcement Learning: An Introduction*, 2nd ed. (MIT Press, 2018), licensed under CC BY-NC-ND 2.0. See [../license.md](../license.md) and [../credits.md](../credits.md).

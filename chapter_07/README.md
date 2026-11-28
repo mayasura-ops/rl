@@ -35,8 +35,10 @@ SARSA(lambda) with eligibility traces.
   for all settings). α grid [0, 1] in steps of 0.1 is the repo's choice (the book's printed
   x-axis range is not legible from the draft images). Intermediate n (2–16) wins the
   minima; large n degrades at large α; all curves coincide at α = 0. Deterministic (seed 0).
-  Regenerate with `python chapter_07/figures/generate_figures.py`. Illustrative
-  reproduction (book plot is at full scale).
+  Regenerate with `python chapter_07/figures/generate_figures.py`
+  (default `quick` scale; `--scale book` uses the printed 100 repetitions
+  split across seeds). The repetition count is book-faithful; the α grid is a
+  repository choice because the book's x-axis is not legible in the draft.
 
 ## Book Reference
 - Section 7.1: n-step TD prediction; Example 7.1 / Figure 7.2 (19-state random walk)
@@ -74,3 +76,7 @@ python scripts/run_quality_gates.py 07
 ---
 
 *Last updated: 2026-11-18*
+
+## Source and license
+
+This chapter is derived from or cites Sutton & Barto, *Reinforcement Learning: An Introduction*, 2nd ed. (MIT Press, 2018), licensed under CC BY-NC-ND 2.0. See [../license.md](../license.md) and [../credits.md](../credits.md). Repository code is original and released under the MIT License.

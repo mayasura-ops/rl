@@ -24,4 +24,21 @@ License: Creative Commons Attribution-NonCommercial-NoDerivs 2.0 Generic (CC BY-
 License URL: http://creativecommons.org/licenses/by-nc-nd/2.0/
 
 NOTICE
+
 The chapter PDFs (chapter_XX/chapter_XX.pdf) and any excerpts from the book are derived from the original work and are subject to the CC BY-NC-ND 2.0 license. They are not covered by the project’s MIT license.
+
+Central Attribution Inventory
+
+See [credits.md](credits.md) for the full attribution inventory, including:
+- Original repository code: MIT License.
+- Book-derived content: CC BY-NC-ND 2.0.
+- Chapter PDFs: generated with prepended credit pages; book-derived.
+
+Legal posture
+
+This is a practical legal-position note, not legal advice:
+- Book-derived content and extracted chapter PDFs are treated as CC BY-NC-ND 2.0.
+- Original repo code is treated as MIT.
+- Book-derived material is kept local/research-only.
+- Source PDF and extracted PDFs are git-ignored.
+- A prepended credit page is attribution/provenance hardening, not an override of the NoDerivatives condition.

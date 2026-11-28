@@ -1112,3 +1112,7 @@ The derived exploration entries are worked from first principles.
 
 *Exercises document for Chapter 2 — part of the per-chapter exercises-and-solutions series
 (`chapter_XX/exercises.md`).*
+
+---
+
+**Source & license:** Derived from or citing Sutton & Barto, *Reinforcement Learning: An Introduction*, 2nd ed. (MIT Press, 2018), licensed under CC BY-NC-ND 2.0. See [../license.md](../license.md) and [../credits.md](../credits.md).

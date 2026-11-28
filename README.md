@@ -44,15 +44,53 @@ important deviations are:
   on our small maze, so they are named `example_8_2_*`/`example_8_3_*`, **not**
   Fig. 8.5/8.6. Example 8.6 uses a small racetrack (707 states) instead of the
   book's 9,115-state track.
-- `chapter_12/`: random-walk figures use 5 repetitions instead of 100; Fig. 12.14
-  reproduces only two of four panels — the Cart/Pole and Puddle World panels
-  are empty with an explicit notice (no fabricated data).
-- `chapter_09/`–`chapter_11/`: figures 9.1/9.2/9.5/9.10, 10.1–10.5 and
-  11.2/11.6/11.7 are now implemented at reduced scale (100 vs 1000 walk
-  states, fewer Mountain Car episodes, expected rather than sampled updates
-  for Baird's counterexample).
-- `chapter_03/`–`chapter_16/`: several experiments use fewer runs/episodes
-  than the printed book; see each chapter `README.md` for its exact settings.
+- `chapter_12/`: at `book` scale the random-walk figures use the book's 100
+  repetitions; at the default `quick` scale they use 5. Fig. 12.14 reproduces
+  only two of four panels — the Cart/Pole and Puddle World panels are empty
+  with an explicit notice (no fabricated data).
+- `chapter_09/`–`chapter_11/`: at `book` scale figures 9.1/9.2/9.5/9.10 use
+  the book's 1000 walk states and Fig. 10.5 uses 2M access-control steps;
+  episode counts are not printed and remain repository settings. Baird's
+  counterexample panels use expected rather than sampled updates, so they
+  stay illustrative.
+- `chapter_03/`–`chapter_16/`: where the book prints no run counts (maze
+  coordinates, ambiguous step sizes, unverified figure identities) figures
+  stay illustrative at every scale; see each chapter `README.md` and the
+  `source` field in `config/figure_settings.json`.
+- Every committed figure PNG has an axis-scale decision under `axis_audit` in
+  `config/figure_settings.json`: a book citation where a scale is printed,
+  otherwise an explicit rationale. `python scripts/figure_scale.py --audit`
+  enforces this coverage. Chapter 10 Figs. 10.2/10.3/10.4 now carry the book's
+  printed log axes and 100-run averages in their `book` presets; the staged
+  candidates were reviewed against the PDF and applied.
+
+## Regenerating figures
+
+Every generator delegates to the shared runner in `scripts/figure_scale.py`:
+
+```bash
+python chapter_12/figures/generate_figures.py           # quick scale (safe default)
+python chapter_12/figures/generate_figures.py --scale book --jobs 8
+python chapter_12/figures/generate_figures.py --scale smoke --only ch12.random_walk
+python scripts/figure_scale.py --chapter 12 --scale book --refresh
+python scripts/figure_scale.py --list                   # all 48 registered figures
+python scripts/figure_scale.py --audit                  # manifest / PNG coverage
+```
+
+Scales: `smoke` (tiny, staged), `quick` (fast verification, writes the tracked
+PNGs), `book` (printed settings, staged for review). Runs are cacheable and
+resumable in git-ignored `chapter_XX/figures/.cache/` (per-seed NPZ chunks);
+`--refresh` invalidates them. Cache keys include the resolved settings, the
+seed list and a hash of the relevant source files, so editing an algorithm
+never silently reuses stale data. `book` candidates are written to
+`.cache/staged/` and only replace the committed PNG after visual sign-off:
+
+```bash
+python scripts/figure_scale.py --chapter 12 --scale book --apply
+```
+
+`config/figure_settings.json` records each figure's settings, seeds, source
+citation, cache key, status and PNG checksum.
 
 `AUDIT.md` is the complete inventory of items that are **not implemented** or
 **theory-only**, with a justification for each; it also lists what was
@@ -130,3 +168,9 @@ python -m pytest chapter_02/tests/ -v
 python -m pytest chapter_04/tests/ -v
 python -m ruff check chapter_02/
 ```
+
+## Legal and attribution
+
+- Repository code is original and released under the MIT License (see [license.md](license.md)).
+- Book-derived content, including the extracted chapter PDFs, is derived from Sutton & Barto, *Reinforcement Learning: An Introduction*, 2nd ed., and is licensed under CC BY-NC-ND 2.0 (see [credits.md](credits.md)).
+- The chapter PDFs are git-ignored and intended for local/research use; they include a prepended credit page identifying the source book, authors, license, and source pages.

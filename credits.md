@@ -7,7 +7,15 @@ License URL: http://creativecommons.org/licenses/by-nc-nd/2.0/
 
 All chapter PDFs extracted from the original PDF are reproduced under the same CC BY-NC-ND 2.0 terms.
 
-Acknowledgements:
+Attribution inventory
+
+- Original repository code: MIT License (see [license.md](license.md)).
+- Book-derived content: CC BY-NC-ND 2.0.
+- Chapter PDFs: generated with prepended credit pages; book-derived.
+- Chapter docs, exercises, pseudocode, figures, and code comments: cite Sutton & Barto, 2nd ed., and the CC BY-NC-ND 2.0 source where derived.
+
+Acknowledgements
+
 - OpenChamber harness
 - OpenCode free models
 - OpenRouter Free Models Router
