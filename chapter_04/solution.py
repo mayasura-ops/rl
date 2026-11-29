@@ -981,6 +981,178 @@ def _draw_value_panels(fig, v: np.ndarray, ncols: int) -> None:
     ax_surf.set_title("v* surface")
 
 
+_GRID4_SIZE = 4
+_GRID4_TERMINALS = {(0, 0), (3, 3)}
+_GRID4_ACTIONS = {
+    "up": (-1, 0),
+    "down": (1, 0),
+    "left": (0, -1),
+    "right": (0, 1),
+}
+
+
+def _grid4_sweep(values: np.ndarray, gamma: float) -> np.ndarray:
+    """One synchronous iterative-policy-evaluation sweep on the 4x4 grid.
+
+    Book: Sutton & Barto (2nd ed.), Figure 4.1 (Chapter 4).
+    """
+    updated = values.copy()
+    for r in range(_GRID4_SIZE):
+        for c in range(_GRID4_SIZE):
+            if (r, c) in _GRID4_TERMINALS:
+                updated[r * _GRID4_SIZE + c] = 0.0
+                continue
+            total = 0.0
+            for dr, dc in _GRID4_ACTIONS.values():
+                nr, nc = r + dr, c + dc
+                if 0 <= nr < _GRID4_SIZE and 0 <= nc < _GRID4_SIZE:
+                    next_value = values[nr * _GRID4_SIZE + nc]
+                else:
+                    next_value = values[r * _GRID4_SIZE + c]
+                total += -1.0 + gamma * next_value
+            updated[r * _GRID4_SIZE + c] = total / len(_GRID4_ACTIONS)
+    return updated
+
+
+def small_gridworld_values(
+    k_values: tuple[int | None, ...] = (0, 1, 2, 3, 10, None),
+    gamma: float = 1.0,
+) -> dict[int | None, np.ndarray]:
+    """Values after k iterative-policy-evaluation sweeps (Fig. 4.1).
+
+    The book's 4x4 grid has terminal states in the upper-left and lower-right
+    corners, reward -1 on every transition, and an equiprobable random policy.
+    ``None`` denotes the converged (k = infinity) value function.
+
+    Book: Sutton & Barto (2nd ed.), Figure 4.1 (Chapter 4).
+    """
+    finite = [k for k in k_values if k is not None]
+    if any(k < 0 for k in finite):
+        raise ValueError("k values must be non-negative")
+    max_k = max(finite, default=0)
+    values = np.zeros(_GRID4_SIZE * _GRID4_SIZE, dtype=np.float64)
+    snapshots: dict[int | None, np.ndarray] = {}
+    for k in range(max_k + 1):
+        if k in k_values:
+            snapshots[k] = values.copy()
+        values = _grid4_sweep(values, gamma)
+    if None in k_values:
+        converged = values.copy()
+        for _ in range(100_000):
+            updated = _grid4_sweep(converged, gamma)
+            if np.max(np.abs(updated - converged)) < 1e-13:
+                converged = updated
+                break
+            converged = updated
+        snapshots[None] = converged
+    return snapshots
+
+
+def _grid4_greedy_actions(values: np.ndarray, r: int, c: int,
+                          gamma: float) -> list[str]:
+    """All greedy actions with respect to a 4x4 value function (for arrows)."""
+    q_values = {}
+    for action, (dr, dc) in _GRID4_ACTIONS.items():
+        nr, nc = r + dr, c + dc
+        if 0 <= nr < _GRID4_SIZE and 0 <= nc < _GRID4_SIZE:
+            next_value = values[nr * _GRID4_SIZE + nc]
+        else:
+            next_value = values[r * _GRID4_SIZE + c]
+        q_values[action] = -1.0 + gamma * next_value
+    best_value = max(q_values.values())
+    return [action for action, q_value in q_values.items()
+            if np.isclose(q_value, best_value, rtol=0.0, atol=1e-12)]
+
+
+def _format_grid4_value(value: float) -> str:
+    """Format a value to the book's two significant digits."""
+    if abs(value) >= 10.0:
+        return f"{value:.0f}"
+    return f"{value:.1f}"
+
+
+def plot_figure_4_1(
+    save_path: str | None = None,
+    show: bool = False,
+    gamma: float = 1.0,
+):
+    """Fig 4.1: convergence of iterative policy evaluation on a 4x4 grid.
+
+    The left grid in each row is the value function after k sweeps; the right
+    grid shows every greedy action (all arrows that achieve the maximum).
+
+    Book: Sutton & Barto (2nd ed.), Figure 4.1 (Chapter 4).
+
+    Args:
+        save_path: If set, save the figure to this path.
+        show: If True, call ``plt.show()``.
+        gamma: Discount factor (book Fig. 4.1 uses 1).
+    """
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    snapshots = small_gridworld_values(gamma=gamma)
+    labels = [0, 1, 2, 3, 10, None]
+    fig, axes = plt.subplots(6, 2, figsize=(7.6, 16.0))
+    for row, k in enumerate(labels):
+        values = snapshots[k]
+        value_ax, policy_ax = axes[row]
+        for ax in (value_ax, policy_ax):
+            ax.set_xlim(0, _GRID4_SIZE)
+            ax.set_ylim(_GRID4_SIZE, 0)
+            ax.set_aspect("equal")
+            ax.set_xticks([])
+            ax.set_yticks([])
+        row_label = "k = ∞" if k is None else f"k = {k}"
+        value_ax.set_ylabel(row_label, fontsize=9, rotation=0, labelpad=22,
+                            va="center")
+        if row == 0:
+            value_ax.set_title("$v_k$ for the\nrandom policy", fontsize=9)
+            policy_ax.set_title("greedy policy\nw.r.t. $v_k$", fontsize=9)
+        for r in range(_GRID4_SIZE):
+            for c in range(_GRID4_SIZE):
+                idx = r * _GRID4_SIZE + c
+                x, y = c + 0.5, r + 0.5
+                for ax in (value_ax, policy_ax):
+                    if (r, c) in _GRID4_TERMINALS:
+                        ax.add_patch(plt.Rectangle((c, r), 1, 1,
+                                                   color="#d9d9d9"))
+                    else:
+                        ax.add_patch(plt.Rectangle(
+                            (c, r), 1, 1, fill=False,
+                            edgecolor="#b0b0b0", linewidth=0.7,
+                        ))
+                if (r, c) in _GRID4_TERMINALS:
+                    value_ax.text(x, y, "0.0", ha="center", va="center",
+                                  fontsize=7.5)
+                    continue
+                value_ax.text(x, y, _format_grid4_value(values[idx]),
+                              ha="center", va="center", fontsize=7.5)
+                for action in _grid4_greedy_actions(values, r, c, gamma):
+                    dr, dc = _GRID4_ACTIONS[action]
+                    policy_ax.annotate(
+                        "",
+                        xy=(x + 0.24 * dc, y + 0.24 * dr),
+                        xytext=(x - 0.24 * dc, y - 0.24 * dr),
+                        arrowprops={"arrowstyle": "->", "color": "#1f4e79",
+                                    "linewidth": 0.9},
+                    )
+    fig.suptitle(
+        "S&B (2nd ed.), Fig. 4.1: iterative policy evaluation on a 4x4 gridworld\n"
+        "random policy, reward -1, $\\gamma=1$",
+        fontsize=11,
+    )
+    fig.tight_layout(rect=(0, 0, 1, 0.965))
+    if save_path is not None:
+        fig.savefig(save_path, dpi=150, bbox_inches="tight")
+    if show:
+        plt.show()
+    else:
+        plt.close(fig)
+    return fig, axes
+
+
 def plot_jacks_car_rental(
     save_path: str | None = None,
     show: bool = False,

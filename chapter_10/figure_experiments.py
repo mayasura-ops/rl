@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from chapter_09.solution import TileCoder, _tiling_feature_index
 from chapter_10.solution import (
     AccessControlQueue,
     mountain_car_features,
@@ -89,14 +90,27 @@ def run_nstep_mountain_car(
 
 def cost_to_go_grid(weights: np.ndarray, n_pos: int = 30,
                     n_vel: int = 30) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """-max_a q(s, a) over a position x velocity grid."""
+    """-max_a q(s, a) over a position x velocity grid.
+
+    The feature matrix for the whole grid is built in one pass and evaluated
+    with a single matrix product. This mirrors ``mountain_car_features`` (the
+    same 8 x 8 tile coder) without constructing a feature array per point.
+    """
     positions = np.linspace(-1.2, 0.5, n_pos)
     velocities = np.linspace(-0.07, 0.07, n_vel)
-    grid = np.zeros((n_pos, n_vel), dtype=np.float64)
-    for i, p in enumerate(positions):
-        for j, v in enumerate(velocities):
-            x = mountain_car_features(float(p), float(v))
-            grid[i, j] = -float(np.max(weights @ x))
+    coder = TileCoder((-1.2, 0.5), (-0.07, 0.07), tiles_per_tiling=8, n_tilings=8)
+    width = (coder.x_range[1] - coder.x_range[0]) / coder.tiles_per_tiling
+    height = (coder.y_range[1] - coder.y_range[0]) / coder.tiles_per_tiling
+    features = np.zeros((n_pos * n_vel, coder.n_features), dtype=np.float64)
+    k = 0
+    for p in positions:
+        for v in velocities:
+            for tiling in range(coder.n_tilings):
+                idx = _tiling_feature_index(coder, tiling, float(p), float(v), width, height)
+                features[k, idx] = 1.0
+            k += 1
+    q = features @ weights.T  # (grid points, actions)
+    grid = (-q.max(axis=1)).reshape(n_pos, n_vel)
     return positions, velocities, grid
 
 

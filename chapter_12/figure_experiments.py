@@ -49,18 +49,20 @@ def _rms(values: dict, true_values: dict, states: tuple) -> float:
 def _offline_lambda_sweep(values: dict, states: tuple, state_seq: list,
                           rewards: list[float], lam: float, alpha: float,
                           gamma: float, true_values: dict) -> float:
-    old = dict(values)
     g_next = 0.0
     targets: list[float] = [0.0] * len(rewards)
     for t in range(len(rewards) - 1, -1, -1):
-        s = state_seq[t]
-        boot = old.get(state_seq[t + 1], 0.0)
+        boot = values.get(state_seq[t + 1], 0.0)
         g = rewards[t] + gamma * ((1.0 - lam) * boot + lam * g_next)
         targets[t] = g  # one target per visit (not per state)
         g_next = g
-    for t in range(len(rewards)):
-        s = state_seq[t]
-        values[s] += alpha * (targets[t] - old[s])
+    # Replay updates against the values frozen at the start of the sweep.
+    old = np.array([values[s] for s in states], dtype=np.float64)
+    index = {s: i for i, s in enumerate(states)}
+    visited = np.array([index[s] for s in state_seq[:len(rewards)]], dtype=np.intp)
+    np.add.at(old, visited, alpha * (np.asarray(targets) - old[visited]))
+    for state, value in zip(states, old):
+        values[state] = float(value)
     return _rms(values, true_values, states)
 
 
@@ -69,15 +71,21 @@ def _td_lambda_sweep(values: dict, traces: dict, states: tuple,
                      state_seq: list, rewards: list[float], lam: float,
                      alpha: float, gamma: float, true_values: dict) -> float:
     """Online TD(lambda), accumulating traces (book box, Sec. 12.2)."""
+    index = {s: i for i, s in enumerate(states)}
+    v = np.array([values[s] for s in states], dtype=np.float64)
+    z = np.array([traces[s] for s in states], dtype=np.float64)
+    decay = gamma * lam
     for t in range(len(rewards)):
-        s = state_seq[t]
+        s = index[state_seq[t]]
         nxt = state_seq[t + 1]
-        boot = values.get(nxt, 0.0)
-        delta = rewards[t] + gamma * boot - values[s]
-        traces[s] += 1.0
-        for st in states:
-            values[st] += alpha * delta * traces[st]
-            traces[st] *= gamma * lam
+        boot = v[index[nxt]] if nxt in index else 0.0
+        delta = rewards[t] + gamma * boot - v[s]
+        z[s] += 1.0
+        v += alpha * delta * z
+        z *= decay
+    for state, value, trace in zip(states, v, z):
+        values[state] = float(value)
+        traces[state] = float(trace)
     return _rms(values, true_values, states)
 
 
@@ -86,19 +94,24 @@ def _true_online_sweep(values: dict, traces: dict, states: tuple,
                        state_seq: list, rewards: list[float], lam: float,
                        alpha: float, gamma: float, true_values: dict) -> float:
     """Tabular true online TD(lambda) (book Sec. 12.5, Eq. 12.15-12.16)."""
+    index = {s: i for i, s in enumerate(states)}
+    v = np.array([values[s] for s in states], dtype=np.float64)
+    z = np.array([traces[s] for s in states], dtype=np.float64)
+    decay = gamma * lam
     for t in range(len(rewards)):
-        s = state_seq[t]
+        s = index[state_seq[t]]
         nxt = state_seq[t + 1]
-        v_old = values[s]
-        v_next = values.get(nxt, 0.0)
+        v_old = v[s]
+        v_next = v[index[nxt]] if nxt in index else 0.0
         delta = rewards[t] + gamma * v_next - v_old
-        old_z_s = traces[s]
-        for st in states:
-            traces[st] *= gamma * lam
-        traces[s] += 1.0 - alpha * gamma * lam * old_z_s
-        for st in states:
-            values[st] += alpha * (delta + v_old - values[st]) * traces[st]
-        values[s] -= alpha * (v_old - values[s])
+        old_z_s = z[s]
+        z *= decay
+        z[s] += 1.0 - alpha * gamma * lam * old_z_s
+        v += alpha * (delta + v_old - v) * z
+        v[s] -= alpha * (v_old - v[s])
+    for state, value, trace in zip(states, v, z):
+        values[state] = float(value)
+        traces[state] = float(trace)
     return _rms(values, true_values, states)
 
 

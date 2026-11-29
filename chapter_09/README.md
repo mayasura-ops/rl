@@ -49,6 +49,13 @@ and remain repository settings, so the plots stay labelled illustrative.
 - `figures/fig_9_2_state_aggregation_td.png` — state aggregation with bootstrapping (Fig. 9.2)
 - `figures/fig_9_5_fourier_vs_polynomial.png` — Fourier vs polynomial bases (Fig. 9.5)
 - `figures/fig_9_10_tilings.png` — single vs multiple tilings (Fig. 9.10)
+- `figures/fig_9_3_fourier_1d.png` — 1D Fourier cosine features i=1..4 (Fig. 9.3)
+- `figures/fig_9_4_fourier_2d.png` — six 2D Fourier cosine features (Fig. 9.4)
+- `figures/fig_9_8_feature_width.png` — coarse-coding feature-width study
+  (Fig. 9.8; widths illustrative because the book shows them only graphically)
+- `figures/fig_9_11_tile_offsets.png` — uniform vs asymmetric tile-offset
+  generalization patterns (Fig. 9.11)
+- `figures/fig_9_13_rbf.png` — 1D Gaussian radial basis functions (Fig. 9.13)
 - `figures/example_9_1_wavelength_fourier.png` — Fourier-basis fit of cos(2*pi*x) for
   orders 0–5 (illustrative demonstration of Sections 9.2/9.4.5; not a claimed
   numbered book figure — see the book-identity note in `exercises.md`).

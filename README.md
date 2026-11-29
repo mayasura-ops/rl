@@ -64,6 +64,37 @@ important deviations are:
   printed log axes and 100-run averages in their `book` presets; the staged
   candidates were reviewed against the PDF and applied.
 
+## Numbered-figure audit
+
+`config/figure_inventory.json` tracks all **104** numbered figure labels in the
+17 local `chapter_XX/chapter_XX.pdf` files. Each entry records its chapter,
+label, PDF page, extracted caption, status and implementation pointer:
+
+- `already_implemented` (43) — chart already had a committed asset/runner spec.
+- `implemented_missing` (7) — reproducible chart added in this audit: Fig. 2.6
+  (`ch02.fig_2_6_parameter_study`), Fig. 4.1
+  (`ch04.fig_4_1_policy_evaluation`), and Figs. 9.3/9.4/9.8/9.11/9.13
+  (`ch09.fig_9_3`, `ch09.fig_9_4`, `ch09.fig_9_8`, `ch09.fig_9_11`,
+  `ch09.fig_9_13`). Their candidates were generated through
+  `scripts/figure_scale.py --stage`, visually reviewed against the PDF,
+  approved, and applied with `--apply`; committed PNGs are byte-identical to
+  the reviewed staged candidates.
+- `descoped` (54) — diagram, photograph, external case-study plot, or task
+  whose printed specification is incomplete. Each entry has a one-line,
+  PDF-cited reason; examples include Ch. 8 blocking/shortcut mazes (maze
+  coordinates not printed), Ch. 14 TD-model figures (stimulus timing/schedule
+  only graphical, microstimulus representation not implemented), and Ch. 15/16
+  experimental/case-study data (raw data absent from the text).
+
+Filename shifts are recorded in the inventory rather than renamed: book
+Fig. 6.3 is `fig_6_6_td_control_performance.png`; book Figs. 8.2/8.3/8.6–8.9
+are the `fig_8_3_*`/`fig_8_4_*`/`fig_8_7_*`–`fig_8_10_*` assets; book
+Figs. 11.5/11.6 are the `fig_11_6_*`/`fig_11_7_*` assets. Fig. 12.14 is a
+partial reproduction (Mountain Car and Random Walk panels only). Fig. 9.8 is
+labelled `illustrative` because the book prints the number of features,
+`alpha = 0.2/n` and example counts but shows the interval widths only
+graphically.
+
 ## Regenerating figures
 
 Every generator delegates to the shared runner in `scripts/figure_scale.py`:
@@ -73,7 +104,7 @@ python chapter_12/figures/generate_figures.py           # quick scale (safe defa
 python chapter_12/figures/generate_figures.py --scale book --jobs 8
 python chapter_12/figures/generate_figures.py --scale smoke --only ch12.random_walk
 python scripts/figure_scale.py --chapter 12 --scale book --refresh
-python scripts/figure_scale.py --list                   # all 48 registered figures
+python scripts/figure_scale.py --list                   # all 60 registered figures
 python scripts/figure_scale.py --audit                  # manifest / PNG coverage
 ```
 

@@ -1535,3 +1535,27 @@ def plot_figure_13_2(save_path: str | None = None, show: bool = False,
     else:
         plt.close(fig)
     return fig, ax1
+
+
+# ---------------------------------------------------------------------------
+# Experiment functions returning arrays (data/plot split for the shared runner)
+# ---------------------------------------------------------------------------
+
+def figure_13_1_data(seed: int = 0, n_mc: int = 2000) -> dict:
+    """Closed-form and Monte-Carlo short-corridor values (Fig. 13.1)."""
+    ps = np.linspace(0.02, 0.98, 200)
+    vals = [short_corridor_value(float(p)) for p in ps]
+    mc_ps = np.linspace(0.1, 0.9, 9)
+    mc_vals = [simulate_short_corridor(float(p), episodes=n_mc, seed=seed)
+               for p in mc_ps]
+    p_star, v_star = short_corridor_optimal_p()
+    return {"ps": ps, "vals": vals, "mc_ps": mc_ps, "mc_vals": mc_vals,
+            "p_star": p_star, "v_star": v_star}
+
+
+def figure_13_2_data(lr: float = 0.02, episodes: int = 1500,
+                     seed: int = 0) -> dict:
+    """REINFORCE learning history on the short corridor (Fig. 13.2)."""
+    _, history = run_short_corridor_reinforce(lr=lr, episodes=episodes, seed=seed)
+    p_star, _ = short_corridor_optimal_p()
+    return {**history, "p_star": p_star}

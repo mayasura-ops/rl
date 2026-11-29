@@ -107,3 +107,28 @@ def run_expected(mode: str, n_steps: int = 300, alpha: float = 0.01,
         w = w + delta_w
         traj.append(w.copy())
     return np.asarray(traj)
+
+
+# Initial weight vector used by the book's Baird-counterexample panels.
+INIT = np.array([1.0, 1.0, 1.0, 1.0, 1.0, 10.0])
+
+
+def figure_11_2_data(n_steps: int = 300, alpha: float = 0.01,
+                     seed: int = 0) -> dict:
+    """Expected-update trajectories for the two Fig. 11.2 panels."""
+    return {
+        "semi_gradient_td": run_expected("semi_gradient_td", n_steps, alpha, INIT),
+        "semi_gradient_dp": run_expected("semi_gradient_dp", n_steps, alpha, INIT),
+    }
+
+
+def figure_11_6_data(n_steps: int = 300, alpha: float = 0.01,
+                     seed: int = 0) -> dict:
+    """TDC trajectory on Baird's star (Fig. 11.6)."""
+    return {"traj": run_expected("tdc", n_steps, alpha, INIT)}
+
+
+def figure_11_7_data(n_steps: int = 300, alpha: float = 0.01,
+                     seed: int = 0) -> dict:
+    """One-step emphatic TD trajectory on Baird's star (Fig. 11.7)."""
+    return {"traj": run_expected("emphatic", n_steps, alpha, INIT)}

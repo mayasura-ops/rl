@@ -1,0 +1,1047 @@
+{
+  "version": 1,
+  "source": "Local extracted chapter PDFs chapter_XX/chapter_XX.pdf; captions and pages extracted from the PDF text layer.",
+  "figure_count": 104,
+  "figures": [
+    {
+      "chapter": 1,
+      "label": "1.1",
+      "pdf_page": 11,
+      "caption": "A sequence of tic-tac-toe moves. The solid black lines represent the moves taken during a game; the dashed lines represent moves that we (our reinforcement learning player) considered but did not make. The * indicates the move currently estimated to be the best. Our second move was an exploratory move, meaning that it was taken even though another sibling move, the one leading to e⇤, was ranked higher. Exploratory moves do not result in any learning, but each of our other moves does, causing updates as suggested by the red arrows in which estimated values are moved up the tree from later nodes",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 1.1 is a tic-tac-toe move-sequence schematic; no plotted data/axis."
+    },
+    {
+      "chapter": 2,
+      "label": "2.1",
+      "pdf_page": 5,
+      "caption": "An example bandit problem from the 10-armed testbed. The true value q⇤(a)o f each of the ten actions was selected according to a normal distribution with mean zero and unit variance, and then the actual rewards were selected according to a mean q⇤(a), unit-variance normal distribution, as suggested by these gray distributions.",
+      "status": "already_implemented",
+      "implementation_id": null,
+      "output": "chapter_02/figures/fig_2_1_testbed.png",
+      "note": "Legacy committed asset; no runner spec."
+    },
+    {
+      "chapter": 2,
+      "label": "2.2",
+      "pdf_page": 6,
+      "caption": "Average performance of \"-greedy action-value methods on the 10-armed testbed. These data are averages over 2000 runs with di↵erent bandit problems. All methods used sample averages as their action-value estimates.",
+      "status": "already_implemented",
+      "implementation_id": null,
+      "output": "chapter_02/figures/fig_2_2_epsilon_greedy.png",
+      "note": "Legacy committed asset; no runner spec."
+    },
+    {
+      "chapter": 2,
+      "label": "2.3",
+      "pdf_page": 11,
+      "caption": "The e↵ect of optimistic initial action-value estimates on the 10-armed testbed. Both methods used a constant step-size parameter, ↵ =0 .1.",
+      "status": "already_implemented",
+      "implementation_id": null,
+      "output": "chapter_02/figures/fig_2_3_optimistic_initial_values.png",
+      "note": "Legacy committed asset; no runner spec."
+    },
+    {
+      "chapter": 2,
+      "label": "2.4",
+      "pdf_page": 13,
+      "caption": "Average performance of UCB action selection on the 10-armed testbed. As shown, UCB generally performs better than \"-greedy action selection, except in the ﬁrst k steps, when it selects randomly among the as-yet-untried actions.",
+      "status": "already_implemented",
+      "implementation_id": null,
+      "output": "chapter_02/figures/fig_2_4_ucb.png",
+      "note": "Legacy committed asset; no runner spec."
+    },
+    {
+      "chapter": 2,
+      "label": "2.5",
+      "pdf_page": 15,
+      "caption": "Average performance of the gradient bandit algorithm with and without a reward baseline on the 10-armed testbed when the q⇤(a) are chosen to be near +4 rather than near zero. The Bandit Gradient Algorithm as Stochastic Gradient Ascent One can gain a deeper insight into the gradient bandit algorithm by understanding it as a stochastic approximation to gradient ascent. In exact gradient ascent, each action preference Ht(a) would be incremented in proportion to the increment’s e↵ect on performance: Ht+1(a) .= Ht(a)+ ↵ @ E [Rt]@Ht(a) , (2.13) where the measure of performance here is the expected r",
+      "status": "already_implemented",
+      "implementation_id": null,
+      "output": "chapter_02/figures/fig_2_5_gradient_bandit.png",
+      "note": "Legacy committed asset; no runner spec."
+    },
+    {
+      "chapter": 2,
+      "label": "2.6",
+      "pdf_page": 19,
+      "caption": "A parameter study of the various bandit algorithms presented in this chapter. Each point is the average reward obtained over 1000 steps with a particular algorithm at a particular setting of its parameter.",
+      "status": "implemented_missing",
+      "implementation_id": "ch02.fig_2_6_parameter_study",
+      "output": "chapter_02/figures/fig_2_6_parameter_study.png",
+      "note": "Book Fig. 2.6 caption/body: parameters varied by factors of two on a log axis; average reward over the first 1000 steps."
+    },
+    {
+      "chapter": 3,
+      "label": "3.1",
+      "pdf_page": 3,
+      "caption": "The agent–environment interaction in a Markov decision process. More speciﬁcally, the agent and environment interact at each of a sequence of discrete time steps, t =0 , 1, 2, 3,... .2 At each time step t, the agent receives some representation of the environment’s state, St 2S, and on that basis selects an action, At 2A(s).3 One time step later, in part as a consequence of its action, the agent receives a numerical reward, Rt+1 2R ⇢R, and ﬁnds itself in a new state, St+1.4 The MDP and agent together thereby give rise to a sequence or trajectory that begins like this: S0,A 0,R 1,S 1,A 1,R 2,S ",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 3.1 is the agent-environment interaction diagram; no plotted data/axis."
+    },
+    {
+      "chapter": 3,
+      "label": "3.2",
+      "pdf_page": 15,
+      "caption": "Gridworld example: exceptional reward dynamics (left) and state-value function for the equiprobable random policy (right). Suppose the agent selects all four actions with equal probability in all states. Figure 3.2 (right) shows the value function, v⇡ , for this policy, for the discounted reward case with \u0000 =0 .9. This value function was computed by solving the system of linear equations (3.14). Notice the negative values near the lower edge; these are the result of the high probability of hitting the edge of the grid there under the random policy. State A is the best state to be in under this",
+      "status": "already_implemented",
+      "implementation_id": "ch03.gridworld_example",
+      "output": "chapter_03/figures/fig_3_5_gridworld.png",
+      "note": "Local draft numbers the same gridworld figure as 3.2 and 3.5."
+    },
+    {
+      "chapter": 3,
+      "label": "3.3",
+      "pdf_page": 16,
+      "caption": "A golf example: the state-value func- tion for putting (upper) and the optimal action- value function for using the driver (lower). always uses the putter. The terminal state in-the-hole has a value of 0. From anywhere on the green we assume we can make a putt; these states have value \u00001. O↵ the green we cannot reach the hole by putting, and the value is lower. If we can reach the green from a state by putting, then that state must have value one less than the green’s value, that is, \u00002. For simplicity, let us assume we can putt very precisely and deterministically, but with a limited range. T",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 3.3 is a qualitative golf-putting contour sketch; the PDF prints no hole geometry, probabilities, or contour data."
+    },
+    {
+      "chapter": 3,
+      "label": "3.4",
+      "pdf_page": 15,
+      "caption": "Backup diagrams for (a)v⇡and (b)q⇡. the states of the environment. At each cell, four actions are possible: north, south,east,a n dwest, which deterministically cause the agent to move one cell in the respective direction on the grid. Actions that would take the agent o\u0000the grid leave its location unchanged, but also result in a reward of \u00001. Other actions result in a reward of 0, except those that move the agent out of the special states A and B. From state A, all four actions yield a reward of +10 and take the agent to A\u0000. From state B, all actions yield a reward of +5 and take the agent to ",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 3.4 is a pair of backup diagrams; no plotted data/axis."
+    },
+    {
+      "chapter": 3,
+      "label": "3.5",
+      "pdf_page": 15,
+      "caption": "Grid example: (a) exceptional reward dynamics; (b) state-value function for the equiprobable random policy.",
+      "status": "already_implemented",
+      "implementation_id": "ch03.gridworld_example",
+      "output": "chapter_03/figures/fig_3_5_gridworld.png",
+      "note": "Local draft numbers the same gridworld figure as 3.2 and 3.5."
+    },
+    {
+      "chapter": 4,
+      "label": "4.1",
+      "pdf_page": 6,
+      "caption": "Convergence of iterative policy evaluation on a small gridworld. The left column is the sequence of approximations of the state-value function for the random policy (all actions equally likely). The right column is the sequence of greedy policies corresponding to the value function estimates (arrows are shown for all actions achieving the maximum, and the numbers shown are rounded to two signiﬁcant digits). The last policy is guaranteed only to be an improvement over the random policy, but in this case it, and all policies after the third iteration, are optimal.",
+      "status": "implemented_missing",
+      "implementation_id": "ch04.fig_4_1_policy_evaluation",
+      "output": "chapter_04/figures/fig_4_1_policy_evaluation.png",
+      "note": "Book Fig. 4.1 prints the 4x4 gridworld, random policy, gamma=1, and k=0,1,2,3,10,infinity."
+    },
+    {
+      "chapter": 4,
+      "label": "4.2",
+      "pdf_page": 10,
+      "caption": "The sequence of policies found by policy iteration on Jack’s car rental problem, and the ﬁnal state-value function. The ﬁrst ﬁve diagrams show, for each number of cars at each location at the end of the day, the number of cars to be moved from the ﬁrst location to the second (negative numbers indicate transfers from the second location to the ﬁrst). Each successive policy is a strict improvement over the previous policy, and the last policy is optimal.",
+      "status": "already_implemented",
+      "implementation_id": "ch04.jacks_car_rental",
+      "output": "chapter_04/figures/fig_4_2_jacks_car_rental.png",
+      "note": ""
+    },
+    {
+      "chapter": 4,
+      "label": "4.3",
+      "pdf_page": 13,
+      "caption": "The solution to the gambler’s problem for ph =0 .4. The upper graph shows the value function found by successive sweeps of value iteration. The lower graph shows the ﬁnal policy. The reward is zero on all transi- tions except those on which the gam- bler reaches his goal, when it is +1. The state-value function then gives the probability of winning from each state. A policy is a mapping from levels of capital to stakes. The opti- mal policy maximizes the probability of reaching the goal. Let ph denote the probability of the coin coming up heads. If ph is known, then the entire problem is known",
+      "status": "already_implemented",
+      "implementation_id": "ch04.gamblers_problem",
+      "output": "chapter_04/figures/fig_4_3_gamblers_problem.png",
+      "note": ""
+    },
+    {
+      "chapter": 5,
+      "label": "5.1",
+      "pdf_page": 5,
+      "caption": "Approximate state-value functions for the blackjack policy that sticks only on 20 or 21, computed by Monte Carlo policy evaluation. Exercise 5.1 Consider the diagrams on the right in Figure 5.1. Why does the estimated value function jump up for the last two rows in the rear? Why does it drop o↵ for the whole last row on the left? Why are the frontmost values higher in the upper diagrams than in the lower? ⇤ Exercise 5.2 Suppose every-visit MC was used instead of ﬁrst-visit MC on the blackjack task. Would you expect the results to be very di↵erent? Why or why not? ⇤ Although we have complete kn",
+      "status": "already_implemented",
+      "implementation_id": "ch05.blackjack_value",
+      "output": "chapter_05/figures/fig_5_1_blackjack_value.png",
+      "note": ""
+    },
+    {
+      "chapter": 5,
+      "label": "5.2",
+      "pdf_page": 11,
+      "caption": "The optimal policy and state-value function for blackjack, found by Monte Carlo ES. The state-value function shown was computed from the action-value function found by Monte Carlo ES. 5.4 Monte Carlo Control without Exploring Starts How can we avoid the unlikely assumption of exploring starts? The only general way to ensure that all actions are selected inﬁnitely often is for the agent to continue to select them. There are two approaches to ensuring this, resulting in what we call on-policy methods and o↵-policy methods. On-policy methods attempt to evaluate or improve the policy that is used ",
+      "status": "already_implemented",
+      "implementation_id": "ch05.blackjack_optimal",
+      "output": "chapter_05/figures/fig_5_2_blackjack_optimal.png",
+      "note": ""
+    },
+    {
+      "chapter": 5,
+      "label": "5.3",
+      "pdf_page": 17,
+      "caption": "Weighted importance sampling produces lower error estimates of the value of a single blackjack state from o↵-policy episodes.",
+      "status": "already_implemented",
+      "implementation_id": "ch05.importance_sampling",
+      "output": "chapter_05/figures/fig_5_3_importance_sampling.png",
+      "note": ""
+    },
+    {
+      "chapter": 5,
+      "label": "5.4",
+      "pdf_page": 18,
+      "caption": "Ordinary importance sampling produces surprisingly unstable estimates on the one-state MDP shown inset (Example 5.5). The correct estimate here is 1 ( \u0000 =1 ) ,a n d ,e v e n though this is the expected value of a sample return (after importance sampling), the variance of the samples is inﬁnite, and the estimates do not converge to this value. These results are for o↵-policy ﬁrst-visit MC. The lower part of Figure 5.4 shows ten independent runs of the ﬁrst-visit MC algorithm using ordinary importance sampling. Even after millions of episodes, the estimates fail to converge to the correct value ",
+      "status": "already_implemented",
+      "implementation_id": "ch05.ordinary_is_unstable",
+      "output": "chapter_05/figures/fig_5_4_ordinary_is_unstable.png",
+      "note": ""
+    },
+    {
+      "chapter": 5,
+      "label": "5.5",
+      "pdf_page": 23,
+      "caption": "A couple of right turns for the racetrack task. episode continues. Before updating the car’s location at each time step, check to see if the projected path of the car intersects the track boundary. If it intersects the ﬁnish line, the episode ends; if it intersects anywhere else, the car is considered to have hit the track boundary and is sent back to the starting line. To make the task more challenging, with probability 0.1 at each time step the velocity increments are both zero, independently of the intended increments. Apply a Monte Carlo control method to this task to compute the optimal p",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 5.5 is a racetrack schematic (right turns); no numeric trajectory/data is printed."
+    },
+    {
+      "chapter": 6,
+      "label": "6.1",
+      "pdf_page": 6,
+      "caption": "Changes recommended in the driving home example by Monte Carlo methods (left) and TD methods (right). estimate that it will take another 25 minutes to get home, for a total of 50 minutes. As you wait in tra\u0000c, you already know that your initial estimate of 30 minutes was too optimistic. Must you wait until you get home before increasing your estimate for the initial state? According to the Monte Carlo approach you must, because you don’t yet know the true return. According to a TD approach, on the other hand, you would learn immediately, shifting your initial estimate from 30 minutes toward 50",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 6.1 is the driving-home state/prediction diagram; it prints example predictions, not a plotted dataset/axis."
+    },
+    {
+      "chapter": 6,
+      "label": "6.2",
+      "pdf_page": 10,
+      "caption": "Performance of TD(0) and constant- ↵ MC under batch training on the random walk task. Under batch training, constant- ↵ MC converges to values, V (s), that are sample averages of the actual re- turns experienced after visiting each state s. These are optimal estimates in the sense that they minimize the mean square error from the actual returns in the training set. In this sense it is surprising that the batch TD method was able to perform better according to the root mean square error measure shown in the ﬁgure to the right. How is it that batch TD was able to perform better than this optimal",
+      "status": "already_implemented",
+      "implementation_id": "ch06.fig_6_2_batch",
+      "output": "chapter_06/figures/fig_6_2_batch_updating.png",
+      "note": ""
+    },
+    {
+      "chapter": 6,
+      "label": "6.3",
+      "pdf_page": 16,
+      "caption": "Interim and asymptotic performance of TD control methods on the cli↵-walking task as a function of ↵. All algorithms used an \"-greedy policy with \" =0 .1. Asymptotic performance is an average over 100,000 episodes whereas interim performance is an average over the ﬁrst 100 episodes. These data are averages of over 50,000 and 10 runs for the interim and asymptotic cases respectively. The solid circles mark the best interim performance of each method. Adapted from van Seijen et al. (2009).",
+      "status": "already_implemented",
+      "implementation_id": "ch06.fig_6_6_td_control",
+      "output": "chapter_06/figures/fig_6_6_td_control_performance.png",
+      "note": "Repo filename is misleading: this asset is book Fig. 6.3 (cliff-walking interim/asymptotic performance)."
+    },
+    {
+      "chapter": 6,
+      "label": "6.4",
+      "pdf_page": 17,
+      "caption": "The backup diagrams for Q-learning and Expected Sarsa. over Sarsa over a wide range of values for the step-size parameter ↵. In cli↵ walking the state transitions are all deterministic and all randomness comes from the policy. In such cases, Expected Sarsa can safely set ↵ = 1 without su↵ering any degradation of asymptotic performance, whereas Sarsa can only perform well in the long run at a small value of ↵, at which short-term performance is poor. In this and other examples there is a consistent empirical advantage of Expected Sarsa over Sarsa. In these cli↵ walking results Expected Sarsa wa",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 6.4 is a pair of backup diagrams; no plotted data/axis."
+    },
+    {
+      "chapter": 6,
+      "label": "6.5",
+      "pdf_page": 18,
+      "caption": "Comparison of Q-learning and Double Q-learning on a simple episodic MDP (shown inset). Q-learning initially learns to take the left action much more often than the right action, and always takes it signiﬁcantly more often than the 5% minimum probability enforced by \"-greedy action selection with \" =0 .1. In contrast, Double Q-learning is essentially una↵ected by maximization bias. These data are averaged over 10,000 runs. The initial action-value estimates were zero. Any ties in \"-greedy action selection were broken randomly. mistake. Nevertheless, our control methods may favor left because of",
+      "status": "already_implemented",
+      "implementation_id": "ch06.fig_6_7_double_q",
+      "output": "chapter_06/figures/fig_6_7_double_q_learning.png",
+      "note": ""
+    },
+    {
+      "chapter": 7,
+      "label": "7.1",
+      "pdf_page": 3,
+      "caption": "The backup diagrams of n-step methods. These methods form a spectrum ranging from one-step TD methods to Monte Carlo methods. The methods that use n-step updates are still TD methods because they still change an earlier estimate based on how it di↵ers from a later estimate. Now the later estimate is not one step later, but n steps later. Methods in which the temporal di↵erence extends over n steps are called n-step TD methods . The TD methods introduced in the previous chapter all used one-step updates, which is why we called them one-step TD methods. More formally, consider the update of the ",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 7.1 is an n-step backup diagram; no plotted data/axis."
+    },
+    {
+      "chapter": 7,
+      "label": "7.2",
+      "pdf_page": 6,
+      "caption": "Performance of n-step TD methods as a function of ↵, for various values of n,o n a 19-state random walk task (Example 7.1). Exercise 7.3 Why do you think a larger random walk task (19 states instead of 5) was used in the examples of this chapter? Would a smaller walk have shifted the advantage to a di↵erent value of n? How about the change in left-side outcome from 0 to \u00001 made in the larger walk? Do you think that made any di↵erence in the best value of n? ⇤ 7.2 n-step Sarsa How can n-step methods be used not just for prediction, but for control? In this section we show how n-step methods can",
+      "status": "already_implemented",
+      "implementation_id": "ch07.fig_7_2",
+      "output": "chapter_07/figures/fig_7_2_n_step_td_alpha.png",
+      "note": ""
+    },
+    {
+      "chapter": 7,
+      "label": "7.3",
+      "pdf_page": 7,
+      "caption": "The backup diagrams for the spectrum of n-step methods for state–action values. They range from the one-step update of Sarsa(0) to the up-until-termination update of the Monte Carlo method. In between are the n-step updates, based on n steps of real rewards and the estimated value of the nth next state–action pair, all appropriately discounted. On the far right is the backup diagram for n-step Expected Sarsa.",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 7.3 is a backup diagram for n-step Sarsa; no plotted data/axis."
+    },
+    {
+      "chapter": 7,
+      "label": "7.4",
+      "pdf_page": 8,
+      "caption": "Gridworld example of the speedup of policy learning due to the use of n-step methods. The ﬁrst panel shows the path taken by an agent in a single episode, ending at a location of high reward, marked by the G. In this example the values were all initially 0, and all rewards were zero except for a positive reward at G. The arrows in the other two panels show which action values were strengthened as a result of this path by one-step and n-step Sarsa methods. The one-step method strengthens only the last action of the sequence of actions that led to the high reward, whereas then-step method streng",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 7.4 is a gridworld path/policy illustration; no quantitative plotted dataset is printed."
+    },
+    {
+      "chapter": 7,
+      "label": "7.5",
+      "pdf_page": 16,
+      "caption": "The backup diagrams of the three kinds of n-step action-value updates considered so far in this chapter (4-step case) plus the backup diagram of a fourth kind of update that uniﬁes them all. The label ‘ ⇢’ indicates half transitions on which importance sampling is required in the o↵-policy case. The fourth kind of update uniﬁes all the others by choosing on a state-by-state basis whether to sample ( \u0000t =1 )o rn o t( \u0000t =0 ) . And of course there would be many other possibilities, as suggested by the last diagram in the ﬁgure. To increase the possibilities even further we can consider a continu",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 7.5 is a backup diagram for n-step expected Sarsa; no plotted data/axis."
+    },
+    {
+      "chapter": 8,
+      "label": "8.1",
+      "pdf_page": 6,
+      "caption": "The general Dyna Architecture. Real experience, passing back and forth between the environment and the policy, a↵ects policy and value functions in much the same way as does simulated experience generated by the model of the environment. Conceptually, planning, acting, model-learning, and direct RL occur simultaneously and in parallel in Dyna agents. For concreteness and implementation on a serial computer, however, we fully specify the order in which they occur within a time step. In Dyna-Q, the acting, model-learning, and direct RL processes require little computation, and we assume they con",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 8.1 is the Dyna architecture diagram; no plotted data/axis."
+    },
+    {
+      "chapter": 8,
+      "label": "8.2",
+      "pdf_page": 8,
+      "caption": "A simple maze (inset) and the average learning curves for Dyna-Q agents varying in their number of planning steps ( n) per real step. The task is to travel from S to G as quickly as possible. Figure 8.3 shows why the planning agents found the solution so much faster than the nonplanning agent. Shown are the policies found by the n = 0 and n = 50 agents halfway through the second episode. Without planning ( n = 0), each episode adds only one additional step to the policy, and so only one step (the last) has been learned so far. With planning, again only one step is learned during the ﬁrst episo",
+      "status": "already_implemented",
+      "implementation_id": "ch08.fig_8_3_dyna_q",
+      "output": "chapter_08/figures/fig_8_3_dyna_q.png",
+      "note": "Repo filename is shifted: this asset is book Fig. 8.2 (Dyna-Q learning curves); the maze inset is omitted."
+    },
+    {
+      "chapter": 8,
+      "label": "8.3",
+      "pdf_page": 8,
+      "caption": "Policies found by planning and nonplanning Dyna-Q agents halfway through the second episode. The arrows indicate the greedy action in each state; if no arrow is shown for a state, then all of its action values were equal. The black square indicates the location of the agent.",
+      "status": "already_implemented",
+      "implementation_id": "ch08.fig_8_4_policies",
+      "output": "chapter_08/figures/fig_8_4_policies.png",
+      "note": "Repo filename is shifted: this asset is book Fig. 8.3 (policies halfway through episode 2)."
+    },
+    {
+      "chapter": 8,
+      "label": "8.4",
+      "pdf_page": 10,
+      "caption": "Average performance of Dyna agents on a blocking task. The left environment was used for the ﬁrst 1000 steps, the right environment for the rest. Dyna-Q+ is Dyna-Q with an exploration bonus that encourages exploration. Cumulative reward S G G S 0 3000 6000 Time steps 400 0 Dyna-Q+ Dyna-Q",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 8.4 plots Dyna agents on the blocking maze; the PDF gives no complete maze coordinates, so a faithful task cannot be instantiated."
+    },
+    {
+      "chapter": 8,
+      "label": "8.5",
+      "pdf_page": 10,
+      "caption": "Average performance of Dyna agents on a shortcut task. The left environment was used for the ﬁrst 3000 steps, the right environment for the rest.",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 8.5 plots Dyna agents on the shortcut maze; the PDF gives no complete maze coordinates, so a faithful task cannot be instantiated."
+    },
+    {
+      "chapter": 8,
+      "label": "8.6",
+      "pdf_page": 15,
+      "caption": "Backup diagrams for all the one-step updates considered in this book. other binary dimension is whether the updates are expected updates, consider- ing all possible events that might hap- pen, or sample updates, considering a single sample of what might happen. These three binary dimensions give rise to eight cases, seven of which corre- spond to speciﬁc algorithms, as shown in the ﬁgure to the right. (The eighth case does not seem to correspond to any useful update.) Any of these one- step updates can be used in planning methods. The Dyna-Q agents discussed earlier use q⇤ sample updates, but ",
+      "status": "already_implemented",
+      "implementation_id": "ch08.fig_8_7_backup",
+      "output": "chapter_08/figures/fig_8_7_backup_diagrams.png",
+      "note": "Repo filename is shifted: this asset is book Fig. 8.6 (backup diagrams)."
+    },
+    {
+      "chapter": 8,
+      "label": "8.7",
+      "pdf_page": 17,
+      "caption": "Comparison of e\u0000ciency of expected and sample updates. b successor states are equally likely and in which the error in the initial estimate is 1. The values at the next states are assumed correct, so the expected update reduces the error to zero upon its completion. In this case, sample updates reduce the error according to q b\u00001 bt where t is the number of sample updates that have been performed (assuming sample averages, i.e., ↵ =1 /t). The key observation is that for moderately large b the error falls dramatically with a tiny fraction of b updates. For these cases, many state–action pairs c",
+      "status": "already_implemented",
+      "implementation_id": "ch08.fig_8_8_update_efficiency",
+      "output": "chapter_08/figures/fig_8_8_update_efficiency.png",
+      "note": "Repo filename is shifted: this asset is book Fig. 8.7 (expected vs sample updates)."
+    },
+    {
+      "chapter": 8,
+      "label": "8.8",
+      "pdf_page": 19,
+      "caption": "Relative e\u0000ciency of updates dis- tributed uniformly across the state space versus focused on simulated on-policy trajectories, each starting in the same state. Results are for randomly generated tasks of two sizes and various branching factors, b. At any point in the planning process one can stop and exhaustively compute v˜⇡ (s0), the true value of the start state under the greedy policy, ˜⇡, given the cur- rent action-value function Q, as an indi- cation of how well the agent would do on a new episode on which it acted greed- ily (all the while assuming the model is correct). The upper part ",
+      "status": "already_implemented",
+      "implementation_id": "ch08.fig_8_9_trajectory",
+      "output": "chapter_08/figures/fig_8_9_trajectory_sampling.png",
+      "note": "Repo filename is shifted: this asset is book Fig. 8.8 (trajectory sampling)."
+    },
+    {
+      "chapter": 8,
+      "label": "8.9",
+      "pdf_page": 26,
+      "caption": "Heuristic search can be implemented as a sequence of one-step updates (shown here outlined in blue) backing up values from the leaf nodes toward the root. The ordering shown here is for a selective depth-ﬁrst search. 8.10 Rollout Algorithms Rollout algorithms are decision-time planning algorithms based on Monte Carlo control applied to simulated trajectories that all begin at the current environment state. They estimate action values for a given policy by averaging the returns of many simulated trajectories that start with each possible action and then follow the given policy. When the action-",
+      "status": "already_implemented",
+      "implementation_id": "ch08.fig_8_10_heuristic",
+      "output": "chapter_08/figures/fig_8_10_heuristic_search.png",
+      "note": "Repo filename is shifted: this asset is book Fig. 8.9 (heuristic search)."
+    },
+    {
+      "chapter": 8,
+      "label": "8.10",
+      "pdf_page": 29,
+      "caption": "Monte Carlo Tree Search. When the environment changes to a new state, MCTS executes as many iterations as possible before an action needs to be selected, incrementally building a tree whose root node represents the current state. Each iteration consists of the four operations Selection, Expansion (though possibly skipped on some iterations), Simulation, and Backup, as explained in the text and illustrated by the bold arrows in the trees. Adapted from Chaslot, Bakkes, Szita, and Spronck (2008).",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 8.10 is a Monte Carlo tree search schematic; no plotted data/axis."
+    },
+    {
+      "chapter": 8,
+      "label": "8.11",
+      "pdf_page": 33,
+      "caption": "A slice through the space of reinforcement learning methods, highlighting the two of the most important dimensions explored in Part I of this book: the depth and width of the updates. ranging from one-step TD updates to full-return Monte Carlo updates. Between these is a spectrum including methods based on n-step updates (and in Chapter 12 we will extend this to mixtures of n-step updates such as the \u0000-updates implemented by eligibility traces). Dynamic programming methods are shown in the extreme upper-right corner of the space because they involve one-step expected updates. The lower-right c",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 8.11 is a conceptual slice through MCTS state space; no plotted dataset/axis."
+    },
+    {
+      "chapter": 9,
+      "label": "9.1",
+      "pdf_page": 9,
+      "caption": "Function approximation by state aggregation on the 1000-state random walk task, using the gradient Monte Carlo algorithm (page 202). shown in the ﬁgure is typical of state aggregation; within each group, the approximate value is constant, and it changes abruptly from one group to the next. These approximate values are close to the global minimum of the VE (9.1). Some of the details of the approximate values are best appreciated by reference to the state distribution µ for this task, shown in the lower portion of the ﬁgure with a right-side scale. State 500, in the center, is the ﬁrst state of ",
+      "status": "already_implemented",
+      "implementation_id": "ch09.fig_9_1",
+      "output": "chapter_09/figures/fig_9_1_state_aggregation_mc.png",
+      "note": ""
+    },
+    {
+      "chapter": 9,
+      "label": "9.2",
+      "pdf_page": 13,
+      "caption": "Bootstrapping with state aggregation on the 1000-state random walk task. Left: Asymptotic values of semi-gradient TD are worse than the asymptotic Monte Carlo values in Figure 9.1. Right: Performance of n-step methods with state-aggregation are strikingly similar to those with tabular representations (cf. Figure 7.2). These data are averages over 100 runs.",
+      "status": "already_implemented",
+      "implementation_id": "ch09.fig_9_2",
+      "output": "chapter_09/figures/fig_9_2_state_aggregation_td.png",
+      "note": ""
+    },
+    {
+      "chapter": 9,
+      "label": "9.3",
+      "pdf_page": 17,
+      "caption": "One-dimensional Fourier cosine-basis features xi, i =1 , 2, 3, 4, for approximating functions over the interval [0 , 1]. After Konidaris et al. (2011). This same reasoning applies to the Fourier cosine series approximation in the multi- dimensional case as described in the box below. Suppose each state s corresponds to a vector of k numbers, s =( s1,s 2,. . . ,sk)>, with each si 2[0, 1]. The ith feature in the order- n Fourier cosine basis can then be written xi(s) = cos \u0000 ⇡ s>ci\u0000, (9.18) where ci =( ci1,...,c ik)>,w i t hcij 2{ 0,...,n } for j =1 ,...,k and i =1 ,..., (n+1)k. This deﬁnes a fe",
+      "status": "implemented_missing",
+      "implementation_id": "ch09.fig_9_3",
+      "output": "chapter_09/figures/fig_9_3_fourier_1d.png",
+      "note": "Book Fig. 9.3 prints the 1D Fourier cosine basis cos(pi*i*x), i=1..4."
+    },
+    {
+      "chapter": 9,
+      "label": "9.4",
+      "pdf_page": 18,
+      "caption": "A selection of six two-dimensional Fourier cosine features, each labeled by the vector ci that deﬁnes it ( s1 is the horizontal axis, and ci is shown with the index i omitted). After Konidaris et al. (2011). When using Fourier cosine features with a learning algorithm such as (9.7), semi- gradient TD(0), or semi-gradient Sarsa, it may be helpful to use a di↵erent step-size parameter for each feature. If ↵ is the basic step-size parameter, then Konidaris, Osentoski, and Thomas (2011) suggest setting the step-size parameter for feature xi to ↵i = ↵/ p (ci1)2 + ··· +( cik)2 (except when each cij ",
+      "status": "implemented_missing",
+      "implementation_id": "ch09.fig_9_4",
+      "output": "chapter_09/figures/fig_9_4_fourier_2d.png",
+      "note": "Book Fig. 9.4 prints the six 2D Fourier features c=(0,1),(1,0),(1,1),(0,5),(2,5),(5,2)."
+    },
+    {
+      "chapter": 9,
+      "label": "9.5",
+      "pdf_page": 19,
+      "caption": "Fourier basis vs polynomials on the 1000-state random walk. Shown are learning curves for the gradient Monte Carlo method with Fourier and polynomial bases of order 5, 10, and 20. The step-size parameters were roughly optimized for each case: ↵ =0 .0001 for the polynomial basis and ↵ =0 .00005 for the Fourier basis. The performance measure (y-axis) is the root mean square value error (9.1). 2There are families of polynomials more complicated than those we have discussed, for example, di↵erent families of orthogonal polynomials, and these might work better, but at present there is little experi",
+      "status": "already_implemented",
+      "implementation_id": "ch09.fig_9_5",
+      "output": "chapter_09/figures/fig_9_5_fourier_vs_polynomial.png",
+      "note": ""
+    },
+    {
+      "chapter": 9,
+      "label": "9.6",
+      "pdf_page": 20,
+      "caption": "Coarse coding. Generaliza- tion from state s to state s0 depends on the number of their features whose recep- tive ﬁelds (in this case, circles) overlap. These states have one feature in common, so there will be slight generalization be- tween them. Consider a task in which the natural repre- sentation of the state set is a continuous two- dimensional space. One kind of representation for this case is made up of features corresponding to circles in state space, as shown to the right. If the state is inside a circle, then the corresponding feature has the value 1 and is said to be present; othe",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 9.6 is a coarse-coding circle diagram; no plotted data/axis."
+    },
+    {
+      "chapter": 9,
+      "label": "9.7",
+      "pdf_page": 20,
+      "caption": "Generalization in linear function approximation methods is determined by the sizes and shapes of the features’ receptive ﬁelds. All three of these cases have roughly the same number and density of features.",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 9.7 shows receptive-field shapes schematically; no numeric field data is printed."
+    },
+    {
+      "chapter": 9,
+      "label": "9.8",
+      "pdf_page": 21,
+      "caption": "Example of feature width’s strong e↵ect on initial generalization (ﬁrst row) and weak e↵ect on asymptotic accuracy (last row).",
+      "status": "implemented_missing",
+      "implementation_id": "ch09.fig_9_8",
+      "output": "chapter_09/figures/fig_9_8_feature_width.png",
+      "note": "Book Fig. 9.8/Example 9.3 prints ~50 features, alpha=0.2/n, and examples 10..10240; widths are graphical only."
+    },
+    {
+      "chapter": 9,
+      "label": "9.9",
+      "pdf_page": 22,
+      "caption": "Multiple, overlapping grid-tilings on a limited two-dimensional space. These tilings are o↵set from one another by a uniform amount in each dimension. To get the strengths of coarse coding requires overlapping receptive ﬁelds, and by deﬁnition the tiles of a partition do not overlap. To get true coarse coding with tile coding, multiple tilings are used, each o↵set by a fraction of a tile width. A simple case with four tilings is shown on the right side of Figure 9.9. Every state, such as that indicated by the white spot, falls in exactly one tile in each of the four tilings. These four tiles c",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 9.9 is a multiple-tilings schematic; no plotted data/axis."
+    },
+    {
+      "chapter": 9,
+      "label": "9.10",
+      "pdf_page": 23,
+      "caption": "Why we use coarse coding. Shown are learning curves on the 1000-state random walk example for the gradient Monte Carlo algorithm with a single tiling and with multiple tilings. The space of 1000 states was treated as a single continuous dimension, covered with tiles each 200 states wide. The multiple tilings were o↵set from each other by 4 states. The step-size parameter was set so that the initial learning rate in the two cases was the same, ↵ =0 .0001 for the single tiling and ↵ =0 .0001/50 for the 50 tilings. be set in an easy, intuitive way. For example, choosing ↵ = 1n ,w h e r en is the ",
+      "status": "already_implemented",
+      "implementation_id": "ch09.fig_9_10",
+      "output": "chapter_09/figures/fig_9_10_tilings.png",
+      "note": ""
+    },
+    {
+      "chapter": 9,
+      "label": "9.11",
+      "pdf_page": 24,
+      "caption": "Why tile asymmetrical o↵sets are preferred in tile coding. Shown is the strength of generalization from a trained state, indicated by the small black plus, to nearby states, for the case of eight tilings. If the tilings are uniformly o↵set (above), then there are diagonal artifacts and substantial variations in the generalization, whereas with asymmetrically o↵set tilings the generalization is more spherical and homogeneous. Tilings in all cases are o↵set from each other by a fraction of a tile width in each dimension. If w denotes the tile width and n the number of tilings, then wn is a funda",
+      "status": "implemented_missing",
+      "implementation_id": "ch09.fig_9_11",
+      "output": "chapter_09/figures/fig_9_11_tile_offsets.png",
+      "note": "Book Fig. 9.11 prints eight tilings and offset vectors (1,1) and (1,3)."
+    },
+    {
+      "chapter": 9,
+      "label": "9.12",
+      "pdf_page": 25,
+      "caption": "Tilings need not be grids. They can be arbitrarily shaped and non-uniform, while still in many cases being computationally e\u0000cient to compute. In practice, it is often desirable to use di↵erent shaped tiles in di↵erent tilings. For example, one might use some vertical stripe tilings and some horizontal stripe tilings. This would encourage generalization along either dimension. However, with stripe tilings alone it is not possible to learn that a particular conjunction of horizontal and vertical coordinates has a distinctive value (whatever is learned for it will bleed into states with the same",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 9.12 shows irregular/stripe tiling schematics; no plotted data/axis."
+    },
+    {
+      "chapter": 9,
+      "label": "9.13",
+      "pdf_page": 26,
+      "caption": "One-dimensional radial basis functions.",
+      "status": "implemented_missing",
+      "implementation_id": "ch09.fig_9_13",
+      "output": "chapter_09/figures/fig_9_13_rbf.png",
+      "note": "Book Fig. 9.13 prints the one-dimensional Gaussian RBF basis."
+    },
+    {
+      "chapter": 9,
+      "label": "9.14",
+      "pdf_page": 29,
+      "caption": "A generic feedforward ANN with four input units, two output units, and two hidden layers. than a feedforward ANN. Although both feedforward and recurrent ANNs have been used in reinforcement learning, here we look only at the simpler feedforward case. The units (the circles in Figure 9.14) are typically semi-linear units, meaning that they compute a weighted sum of their input signals and then apply to the result a nonlinear function, called the activation function , to produce the unit’s output, or activation. Di↵erent activation functions are used, but they are typically S-shaped, or sigmoid",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 9.14 is a feedforward ANN schematic; no plotted data/axis."
+    },
+    {
+      "chapter": 9,
+      "label": "9.15",
+      "pdf_page": 32,
+      "caption": "Deep Convolutional Network. Republished with permission of Proceedings of the IEEE, from Gradient-based learning applied to document recognition, LeCun, Bottou, Bengio, and Ha↵ner, volume 86, 1998; permission conveyed through Copyright Clearance Center, Inc.",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 9.15 is an external DCNN photograph/diagram; no reproducible dataset is printed."
+    },
+    {
+      "chapter": 10,
+      "label": "10.1",
+      "pdf_page": 4,
+      "caption": "The Mountain Car task (upper left panel) and the cost-to-go function (\u0000maxa ˆq(s, a, w)) learned during one run. can build up enough inertia to carry it up the steep slope even though it is slowing down the whole way. This is a simple example of a continuous control task where things have to get worse in a sense (farther from the goal) before they can get better. Many control methodologies have great di\u0000culties with tasks of this kind unless explicitly aided by a human designer. The reward in this problem is \u00001 on all time steps until the car moves past its goal position at the top of the moun",
+      "status": "already_implemented",
+      "implementation_id": "ch10.fig_10_1",
+      "output": "chapter_10/figures/fig_10_1_cost_to_go.png",
+      "note": ""
+    },
+    {
+      "chapter": 10,
+      "label": "10.2",
+      "pdf_page": 5,
+      "caption": "Mountain Car learning curves for the semi-gradient Sarsa method with tile-coding function approximation and \"-greedy action selection. 1In particular, we used the tile-coding software, available at http://incompleteideas.net/tiles/ tiles3.html,w i t hiht=IHT(4096) and tiles(iht,8,[8*x/(0.5+1.2),8*xdot/(0.07+0.07)],[A]) to get the indices of the ones in the feature vector for state ( x, xdot)a n da c t i o nA. 2This data is actually from the “semi-gradient Sarsa( \u0000)” algorithm that we will not meet until Chapter 12, but semi-gradient Sarsa would behave similarly.",
+      "status": "already_implemented",
+      "implementation_id": "ch10.fig_10_2",
+      "output": "chapter_10/figures/fig_10_2_mountain_car_alpha.png",
+      "note": ""
+    },
+    {
+      "chapter": 10,
+      "label": "10.3",
+      "pdf_page": 7,
+      "caption": "Performance of one-step vs 8-step semi-gradient Sarsa on the Mountain Car task. Good step sizes were used: ↵ =0 .5/8 for n =1a n d ↵ =0 .3/8 for n =8 . 220 240 260 300 0 0.5 1 1.5 Mountain Car Steps per episode averaged over ﬁrst 50 episodes and 100 runs ↵× number of tilings (8) 280 n=1n=2 n=4 n=8 n=16 n=8 n=4 n=2 n=16 n=1",
+      "status": "already_implemented",
+      "implementation_id": "ch10.fig_10_3",
+      "output": "chapter_10/figures/fig_10_3_nstep_mountain_car.png",
+      "note": ""
+    },
+    {
+      "chapter": 10,
+      "label": "10.4",
+      "pdf_page": 7,
+      "caption": "E↵ect of the ↵ and n on early performance of n-step semi-gradient Sarsa and tile-coding function approximation on the Mountain Car task. As usual, an intermediate level of bootstrapping ( n = 4) performed best. These results are for selected ↵ values, on a log scale, and then connected by straight lines. The standard errors ranged from 0.5 (less than the line width) for n = 1 to about 4 for n = 16, so the main e↵ects are all statistically signiﬁcant. Exercise 10.1 We have not explicitly considered or given pseudocode for any Monte Carlo methods in this chapter. What would they be like? Why is ",
+      "status": "already_implemented",
+      "implementation_id": "ch10.fig_10_4",
+      "output": "chapter_10/figures/fig_10_4_alpha_n_grid.png",
+      "note": ""
+    },
+    {
+      "chapter": 10,
+      "label": "10.5",
+      "pdf_page": 11,
+      "caption": "The policy and value function found by di↵erential semi-gradient one-step Sarsa on the access-control queuing task after 2 million steps. The drop on the right of the graph is probably due to insu\u0000cient data; many of these states were never experienced. The value learned for ¯R was about 2 .31. (Note that priority 1 here is the lowest priority.)",
+      "status": "already_implemented",
+      "implementation_id": "ch10.fig_10_5",
+      "output": "chapter_10/figures/fig_10_5_access_control.png",
+      "note": ""
+    },
+    {
+      "chapter": 11,
+      "label": "11.1",
+      "pdf_page": 6,
+      "caption": "Baird’s counterexample. The approximate state-value function for this Markov process is of the form shown by the linear expressions inside each state. The solid action usually results in the seventh state, and the dashed action usually results in one of the other six states, each with equal probability. The reward is always zero.",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 11.1 is the Baird counterexample MDP diagram; no plotted data/axis."
+    },
+    {
+      "chapter": 11,
+      "label": "11.2",
+      "pdf_page": 7,
+      "caption": "Demonstration of instability on Baird’s counterexample. Shown are the evolution of the components of the parameter vector w of the two semi-gradient algorithms. The step size was ↵ =0 .01, and the initial weights were w =( 1, 1, 1, 1, 1, 1, 10, 1)>.",
+      "status": "already_implemented",
+      "implementation_id": "ch11.fig_11_2",
+      "output": "chapter_11/figures/fig_11_2_baird_divergence.png",
+      "note": ""
+    },
+    {
+      "chapter": 11,
+      "label": "11.3",
+      "pdf_page": 12,
+      "caption": "The geometry of linear value-function approximation. Shown is the three- dimensional space of all value functions over three states, while shown as a plane is the subspace of all value functions representable by a linear function approximator with parameter w =( w1,w 2)>. The true value function v⇡ is in the larger space and can be projected down (into the subspace, using a projection operator ⇧) to its best approximation in the value error (VE) sense. The best approximators in the Bellman error (BE), projected Bellman error (PBE), and temporal di↵erence error (TDE) senses are all potentially ",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 11.3 is a geometric value-function-approximation diagram; no plotted dataset/axis."
+    },
+    {
+      "chapter": 11,
+      "label": "11.4",
+      "pdf_page": 22,
+      "caption": "Causal relationships among the data distribution, MDPs, and various objectives. Left, Monte Carlo objectives: Two di↵erent MDPs can produce the same data distribution yet also produce di↵erent VEs, proving that the VE objective cannot be determined from data and is not learnable. However, all such VEs must have the same optimal parameter vector, w⇤! Moreover, this same w⇤ can be determined from another objective, the RE,w h i c his uniquely determined from the data distribution. Thus w⇤ and the RE are learnable even though the VEs are not. Right, Bootstrapping objectives: Two di↵erent MDPs can",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 11.4 is a causal-relationships diagram; no plotted data/axis."
+    },
+    {
+      "chapter": 11,
+      "label": "11.5",
+      "pdf_page": 25,
+      "caption": "The behavior of the TDC algorithm on Baird’s counterexample. On the left is shown a typical single run, and on the right is shown the expected behavior of this algorithm if the updates are done synchronously (analogous to (11.9), except for the two TDC parameter vectors). The step sizes were ↵ =0 .005 and \u0000 =0 .05.",
+      "status": "already_implemented",
+      "implementation_id": "ch11.fig_11_6",
+      "output": "chapter_11/figures/fig_11_6_tdc_baird.png",
+      "note": "Repo filename is shifted: this asset is book Fig. 11.5 (TDC on Baird)."
+    },
+    {
+      "chapter": 11,
+      "label": "11.6",
+      "pdf_page": 28,
+      "caption": "The behavior of the one-step Emphatic-TD algorithm in expectation on Baird’s counterexample. The step size was ↵ =0 .03. 11.9 Reducing Variance O↵-policy learning is inherently of greater variance than on-policy learning. This is not surprising; if you receive data less closely related to a policy, you should expect to learn less about the policy’s values. In the extreme, one may be able to learn nothing. You can’t expect to learn how to drive by cooking dinner, for example. Only if the target and behavior policies are related, if they visit similar states and take similar actions, should one ",
+      "status": "already_implemented",
+      "implementation_id": "ch11.fig_11_7",
+      "output": "chapter_11/figures/fig_11_7_emphatic_td_baird.png",
+      "note": "Repo filename is shifted: this asset is book Fig. 11.6 (emphatic TD on Baird)."
+    },
+    {
+      "chapter": 12,
+      "label": "12.1",
+      "pdf_page": 4,
+      "caption": "The backup diagram for TD( \u0000). If \u0000 = 0, then the overall update reduces to its ﬁrst component, the one-step TD update, whereas if \u0000 = 1, then the overall update reduces to its last component, the Monte Carlo update.",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 12.1 is an n-step backup diagram; no plotted data/axis."
+    },
+    {
+      "chapter": 12,
+      "label": "12.2",
+      "pdf_page": 5,
+      "caption": "Weighting given in the \u0000-return to each of the n-step returns. we want, we can separate these post-termination terms from the main sum, yielding G\u0000t =( 1 \u0000\u0000) T \u0000t\u00001X n=1 \u0000n\u00001Gt:t+n + \u0000T \u0000t\u00001Gt, (12.3) as indicated in the ﬁgures. This equation makes it clearer what happens when \u0000 = 1. In this case the main sum goes to zero, and the remaining term reduces to the conventional return. Thus, for \u0000 = 1, updating according to the \u0000-return is a Monte Carlo algorithm. On the other hand, if \u0000 = 0, then the \u0000-return reduces to Gt:t+1, the one-step return. Thus, for \u0000 = 0, updating according to the \u0000-retu",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 12.2 is a weighting/forward-backward diagram; no plotted data/axis."
+    },
+    {
+      "chapter": 12,
+      "label": "12.3",
+      "pdf_page": 6,
+      "caption": "19-state Random walk results (Example 7.1): Performance of the o↵-line \u0000-return algorithm alongside that of the n-step TD methods. In both case, intermediate values of the bootstrapping parameter ( \u0000 or n) performed best. The results with the o↵-line \u0000-return algorithm are slightly better at the best values of ↵ and \u0000,a n da th i g h ↵. The approach that we have been taking so far is what we call the theoretical, or forward, view of a learning algorithm. For each state visited, we look forward in time to all the future rewards and decide how best to combine them. We might imagine ourselves rid",
+      "status": "already_implemented",
+      "implementation_id": "ch12.random_walk",
+      "output": "chapter_12/figures/fig_12_3_offline_lambda_return.png",
+      "note": ""
+    },
+    {
+      "chapter": 12,
+      "label": "12.4",
+      "pdf_page": 7,
+      "caption": "The forward view. We decide how to update each state by looking forward to future rewards and states. 12.2 TD( \u0000) TD(\u0000) is one of the oldest and most widely used algorithms in reinforcement learning. It was the ﬁrst algorithm for which a formal relationship was shown between a more theoretical forward view and a more computationally-congenial backward view using eligibility traces. Here we will show empirically that it approximates the o↵-line \u0000-return algorithm presented in the previous section. TD(\u0000)i m p r o v e so v e rt h eo ↵ - l i n e\u0000-return algorithm in three ways. First it updates th",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 12.4 is a forward-view backup diagram; no plotted data/axis."
+    },
+    {
+      "chapter": 12,
+      "label": "12.5",
+      "pdf_page": 8,
+      "caption": "The backward or mechanistic view of TD(\u0000). Each update depends on the current TD error combined with the current eligibility traces of past events.",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 12.5 is a backward-view/eligibility-trace diagram; no plotted data/axis."
+    },
+    {
+      "chapter": 12,
+      "label": "12.6",
+      "pdf_page": 10,
+      "caption": "19-state Random walk results (Example 7.1): Performance of TD( \u0000)a l o n g s i d e that of the o↵-line \u0000-return algorithm. The two algorithms performed virtually identically at low (less than optimal) ↵ values, but TD( \u0000) was worse at high ↵ values. Linear TD( \u0000) has been proved to converge in the on-policy case if the step-size parameter is reduced over time according to the usual conditions (2.7). Just as discussed in Section 9.4, convergence is not to the minimum-error weight vector, but to a nearby weight vector that depends on \u0000. The bound on solution quality presented in that section (9.",
+      "status": "already_implemented",
+      "implementation_id": "ch12.random_walk",
+      "output": "chapter_12/figures/fig_12_6_td_lambda.png",
+      "note": ""
+    },
+    {
+      "chapter": 12,
+      "label": "12.7",
+      "pdf_page": 11,
+      "caption": "The backup diagram for Truncated TD( \u0000).",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 12.7 is a TD(lambda) backup diagram; no plotted data/axis."
+    },
+    {
+      "chapter": 12,
+      "label": "12.8",
+      "pdf_page": 14,
+      "caption": "19-state Random walk results (Example 7.1): Performance of online and o↵-line \u0000-return algorithms. The performance measure here is the VE at the end of the episode, which should be the best case for the o↵-line algorithm. Nevertheless, the online algorithm performs subtly better. For comparison, the \u0000 = 0 line is the same for both methods. 12.5 True Online TD( \u0000) The online \u0000-return algorithm just presented is currently the best performing temporal- di↵erence algorithm. It is an ideal which online TD( \u0000) only approximates. As presented, however, the online \u0000-return algorithm is very complex. I",
+      "status": "already_implemented",
+      "implementation_id": "ch12.random_walk",
+      "output": "chapter_12/figures/fig_12_8_true_online_td_lambda.png",
+      "note": ""
+    },
+    {
+      "chapter": 12,
+      "label": "12.9",
+      "pdf_page": 19,
+      "caption": "Sarsa(\u0000)’s backup diagram. Compare with Figure 12.1. Complete pseudocode for Sarsa( \u0000) with linear function approximation, binary features, and either accumulating or replacing traces is given in the box on the next page. This pseudocode highlights a few optimizations possible in the special case of binary features (features are either active (=1) or inactive (=0)).",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 12.9 is a Sarsa(lambda) backup diagram; no plotted data/axis."
+    },
+    {
+      "chapter": 12,
+      "label": "12.10",
+      "pdf_page": 21,
+      "caption": "Early performance on the Mountain Car task of Sarsa( \u0000) with replacing traces and n-step Sarsa (copied from Figure 10.4) as a function of the step size, ↵. of state–action feature vectors xt = x(St,A t) instead of state feature vectors xt = x(St). Pseudocode for the resulting e\u0000cient algorithm, called true online Sarsa( \u0000) is given in the box on the next page. The ﬁgure below compares the performance of various versions of Sarsa( \u0000) on the Mountain Car example. True Online TD(\u0000) 0 0.5 1 1.50 0.2 0.4 0.6 0.8 1 step−size RMS error TD(λ), accumulating traces − Task 1 λ = 0 λ = 0.975 λ = 1 λ = 0.9",
+      "status": "already_implemented",
+      "implementation_id": "ch12.mountain_car",
+      "output": "chapter_12/figures/fig_12_10_sarsa_lambda_mountain_car.png",
+      "note": ""
+    },
+    {
+      "chapter": 12,
+      "label": "12.11",
+      "pdf_page": 21,
+      "caption": "Summary comparison of Sarsa( \u0000) algorithms on the Mountain Car task. True online Sarsa( \u0000) performed better than regular Sarsa( \u0000) with both accumulating and replacing traces. Also included is a version of Sarsa( \u0000) with replacing traces in which, on each time step, the traces for the state and the actions not selected were set to zero.",
+      "status": "already_implemented",
+      "implementation_id": "ch12.mountain_car",
+      "output": "chapter_12/figures/fig_12_11_sarsa_lambda_variants.png",
+      "note": ""
+    },
+    {
+      "chapter": 12,
+      "label": "12.12",
+      "pdf_page": 28,
+      "caption": "The backup diagram for Watkins’s Q( \u0000). The series of component updates ends either with the end of the episode or with the ﬁrst nongreedy action, whichever comes ﬁrst. The concept of TB( \u0000) is straightforward. As shown in its backup diagram in Fig- ure 12.13, the tree-backup updates of each length (from Section 7.5) are weighted in the usual way dependent on the bootstrapping parameter \u0000. To get the detailed equations, with the right indices on the general bootstrapping and discounting parameters, it is best to start with a recursive form (12.20) for the \u0000-return using action values, and then",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 12.12 is a tree-backup diagram; no plotted data/axis."
+    },
+    {
+      "chapter": 12,
+      "label": "12.13",
+      "pdf_page": 29,
+      "caption": "The backup diagram for the \u0000 version of the Tree Backup algorithm. This, together with the usual parameter-update rule (12.7),d e ﬁ n e st h eT B (\u0000) algorithm. Like all semi-gradient algorithms, TB( \u0000) is not guaranteed to be stable when used with o↵-policy data and with a powerful function approximator. To obtain those assurances, TB(\u0000) would have to be combined with one of the methods presented in the next section. ⇤Exercise 12.14 How might Double Expected Sarsa be extended to eligibility traces? ⇤ 12.11 Stable O↵-policy Methods with Traces Several methods using eligibility traces have been",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 12.13 is a tree-backup eligibility diagram; no plotted data/axis."
+    },
+    {
+      "chapter": 12,
+      "label": "12.14",
+      "pdf_page": 33,
+      "caption": "The e↵ect of \u0000 on reinforcement learning performance in four di↵erent test problems. In all cases, performance is generally best (a lower number in the graph) at an intermediate value of \u0000. The two left panels are applications to simple continuous-state control tasks using the Sarsa( \u0000) algorithm and tile coding, with either replacing or accumulating traces (Sutton, 1996). The upper-right panel is for policy evaluation on a random walk task using TD( \u0000) (Singh and Sutton, 1996). The lower right panel is unpublished data for the pole-balancing task (Example 3.4) from an earlier study (Sutton, 1",
+      "status": "already_implemented",
+      "implementation_id": "ch12.fig_12_14",
+      "output": "chapter_12/figures/fig_12_14_lambda_effects.png",
+      "note": "Partial: Mountain Car and Random Walk panels are reproduced; Puddle World and Cart/Pole panels are omitted because the PDF prints no task specifications for them."
+    },
+    {
+      "chapter": 13,
+      "label": "13.1",
+      "pdf_page": 9,
+      "caption": "REINFORCE on the short-corridor gridworld (Example 13.1). With a good step size, the total reward per episode approaches the optimal value of the start state.",
+      "status": "already_implemented",
+      "implementation_id": "ch13.fig_13_1",
+      "output": "chapter_13/figures/fig_13_1_short_corridor_value.png",
+      "note": ""
+    },
+    {
+      "chapter": 13,
+      "label": "13.2",
+      "pdf_page": 11,
+      "caption": "Adding a baseline to REINFORCE can make it learn much faster, as illus- trated here on the short-corridor gridworld (Example 13.1). The step size used here for plain REINFORCE is that at which it performs best (to the nearest power of two; see Figure 13.1).",
+      "status": "already_implemented",
+      "implementation_id": "ch13.fig_13_2",
+      "output": "chapter_13/figures/fig_13_2_reinforce_short_corridor.png",
+      "note": ""
+    },
+    {
+      "chapter": 14,
+      "label": "14.1",
+      "pdf_page": 12,
+      "caption": "Three stimulus representations (in columns) sometimes used with the TD model. Each row represents one element of the stimulus representation. The three representations vary along a temporal generalization gradient, with no generalization between nearby time points in the complete serial compound (left column) and complete generalization between nearby time points in the presence representation (right column). The microstimulus representation occupies a middle ground. The degree of temporal generalization determines the temporal granularity with which US predictions are learned. Adapted with mi",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 14.1 is a stimulus-representation schematic; no plotted data/axis."
+    },
+    {
+      "chapter": 14,
+      "label": "14.2",
+      "pdf_page": 15,
+      "caption": "Temporal primacy overriding blocking in the TD model. in time (like CSA in the diagram to the right) so that its onset occurs before the onset of the blocking stimulus. This feature of the TD model’s behavior deserves atten- tion because it had not been observed at the time of the model’s introduction. Recall that in blocking, if an animal has already learned that one CS predicts a US, then learning that a newly-added second CS also predicts the US is much reduced, i.e., is blocked. But if the newly-added second CS begins earlier than the pretrained CS, then— according to the TD model—learning",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 14.2 is a TD-model simulation whose exact stimulus timing/pretraining schedule is only graphical; the text prints no unambiguous executable schedule."
+    },
+    {
+      "chapter": 14,
+      "label": "14.3",
+      "pdf_page": 16,
+      "caption": "Second-order conditioning with the TD model. strength decreases because the US does not occur in these higher-order conditioning tri- als. These are extinction trials for CSB because its predictive relationship to the US is disrupted so that its ability to act as a reinforcer decreases. This same pattern is seen in animal experiments. This extinc- tion of conditioned reinforcement in higher- order conditioning trials makes it di\u0000cult to demonstrate higher-order conditioning unless the original predictive relationships are periodically refreshed by occasionally inserting ﬁrst-order trials. The ",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 14.3 is a TD-model second-order-conditioning simulation; the exact timing/pretraining schedule is not printed in the text."
+    },
+    {
+      "chapter": 14,
+      "label": "14.4",
+      "pdf_page": 17,
+      "caption": "Time course of US prediction over the course of acquisition for the TD model with three di↵erent stimulus representations. Left: With the complete serial compound (CSC), the US prediction increases exponentially through the interval, peaking at the time of the US. At asymptote (trial 200), the US prediction peaks at the US intensity (1 in these simulations). Middle: With the presence representation, the US prediction converges to an almost constant level. This constant level is determined by the US intensity and the length of the CS–US interval. Right: With the microstimulus representation, at",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 14.4 requires the microstimulus representation, which the chapter describes only qualitatively; the existing TD model implements presence/CSC, not MS."
+    },
+    {
+      "chapter": 14,
+      "label": "14.5",
+      "pdf_page": 26,
+      "caption": "Model-based and model-free strategies to solve a hypothetical sequential action- selection problem. Top: a rat navigates a maze with distinctive goal boxes, each associated with a reward having the value shown. Lower left: a model-free strategy relies on stored action values for all the state–action pairs obtained over many learning trials. To make decisions the rat just has to select at each state the action with the largest action value for that state. Lower right: in a model-based strategy, the rat learns an environment model, consisting of knowledge of state–action-next-state transitions a",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 14.5 is a model-based/model-free strategy diagram; no plotted data/axis."
+    },
+    {
+      "chapter": 15,
+      "label": "15.1",
+      "pdf_page": 11,
+      "caption": "Spine of a striatal neuron showing input from both cortical and dopamine neurons. Axons of cortical neurons inﬂuence striatal neurons via corticostriatal synapses releasing the neurotransmitter glutamate at the tips of spines covering the dendrites of striatal neurons. An axon of a VTA or SNpc dopamine neuron is shown passing by the spine (from the lower right). “Dopamine varicosities” on this axon release dopamine at or near the spine stem, in an arrangement that brings together presynaptic input from cortex, postsynaptic activity of the striatal neuron, and dopamine, making it possible that ",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 15.1 is a neuron diagram; no plotted data/axis."
+    },
+    {
+      "chapter": 15,
+      "label": "15.2",
+      "pdf_page": 13,
+      "caption": "The response of dopamine neurons shifts from initial responses to primary reward to earlier predictive stimuli. These are plots of the number of action potentials produced by monitored dopamine neurons within small time intervals, averaged over all the monitored dopamine neurons (ranging from 23 to 44 neurons for these data). Top: dopamine neurons are activated by the unpredicted delivery of drop of apple juice. Middle: with learning, dopamine neurons developed responses to the reward-predicting trigger cue and lost responsiveness to the delivery of reward. Bottom: with the addition of an inst",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 15.2 plots external dopamine-neuron experimental recordings; the PDF prints no raw data."
+    },
+    {
+      "chapter": 15,
+      "label": "15.3",
+      "pdf_page": 14,
+      "caption": "The response of dopamine neurons drops below baseline shortly after the time when an expected reward fails to occur. Top: dopamine neurons are activated by the unpredicted delivery of a drop of apple juice. Middle: dopamine neurons respond to a conditioned stimulus (CS) that predicts reward and do not respond to the reward itself. Bottom: when the reward predicted by the CS fails to occur, the activity of dopamine neurons drops below baseline shortly after the time the reward is expected to occur. At the top of each of these panels is shown the average number of action potentials produced by m",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 15.3 plots external dopamine-neuron experimental recordings; the PDF prints no raw data."
+    },
+    {
+      "chapter": 15,
+      "label": "15.4",
+      "pdf_page": 16,
+      "caption": "The behavior of the TD error \u0000 during TD learning is consistent with features of the phasic activation of dopamine neurons. (Here \u0000 is the TD error available at time t,i . e . ,\u0000t\u00001). Top: a sequence of states, shown as an interval of regular predictors, is followed by a non-zero reward R?. Early in learning : the initial value function, V ,a n di n i t i a l\u0000, which at ﬁrst is equal to R?. Learning complete: the value function accurately predicts future reward, \u0000 is positive at the earliest predictive state, and \u0000 = 0 at the time of the non-zero reward. R? omitted:a t t h e time the predicted",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 15.4 is a conceptual TD-error timing diagram; no numeric simulation spec/data is printed."
+    },
+    {
+      "chapter": 15,
+      "label": "15.5",
+      "pdf_page": 21,
+      "caption": "Actor–critic ANN and a hypothetical neural implementation. a) Actor–critic algorithm as an ANN. The actor adjusts a policy based on the TD error \u0000 it receives from the critic; the critic adjusts state-value parameters using the same \u0000. The critic produces a TD error from the reward signal, R, and the current change in its estimate of state values. The actor does not have direct access to the reward signal, and the critic does not have direct access to the action. b) Hypothetical neural implementation of an actor–critic algorithm. The actor and the value-learning part of the critic are respecti",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 15.5 is an actor-critic network schematic; no plotted data/axis."
+    },
+    {
+      "chapter": 16,
+      "label": "16.1",
+      "pdf_page": 4,
+      "caption": "The TD-Gammon ANN network had two additional units in its ﬁnal layer to estimate the probability of each player’s winning in a special way called a “gammon” or “backgammon.”) The network consisted of a layer of input units, a layer of hidden units, and a ﬁnal output unit. The input to the network was a representation of a backgammon position, and the output was an estimate of the value of that position. In the ﬁrst version of TD-Gammon, TD-Gammon 0.0, backgammon posi- tions were represented to the network in a relatively direct way that involved little backgammon knowledge. It did, however, in",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 16.1 is a TD-Gammon network/architecture figure from an external system; no reproducible dataset/settings are printed."
+    },
+    {
+      "chapter": 16,
+      "label": "16.2",
+      "pdf_page": 9,
+      "caption": "The backup diagram for Samuel’s checkers player. However, Samuel’s learning method may have been missing an essential part of a sound temporal-di↵erence algorithm. Temporal-di↵erence learning can be viewed as a way of making a value function consistent with itself, and this we can clearly see in Samuel’s method. But also needed is a way of tying the value function to the true value of the states. We have enforced this via rewards and by discounting or giving a ﬁxed value to the terminal state. But Samuel’s method included no rewards and no special treatment of the terminal positions of games. ",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 16.2 is a Samuel checkers case-study figure; no reproducible dataset/settings are printed."
+    },
+    {
+      "chapter": 16,
+      "label": "16.3",
+      "pdf_page": 14,
+      "caption": "High-level view of the reinforcement learning DRAM controller. The scheduler is the reinforcement learning agent. Its environment is represented by features of the transaction queue, and its actions are commands to the DRAM system. ©2009 IEEE. Reprinted, with permission, from J. F. Mart ´ ınez and E. ˙Ipek, Dynamic multicore resource management: A machine learning approach, Micro, IEEE, 29 (5), p. 12.",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 16.3 is a high-level view of the external reinforcement-learning DRAM controller; no reproducible dataset/settings are printed."
+    },
+    {
+      "chapter": 16,
+      "label": "16.4",
+      "pdf_page": 16,
+      "caption": "Performances of four controllers over a suite of 9 simulated benchmark applications. The controllers are: the simplest ‘in-order’ controller, FR-FCFS, the learning controller RL, and the unrealizable Optimistic controller which ignores all timing and resource constraints to provide a performance upper bound. Performance, normalized to that of FR-FCFS, is the inverse of execution time. At far right is the geometric mean of performances over the 9 benchmark applications for each controller. Controller RL comes closest to the ideal performance. ©2009 IEEE. Reprinted, with permission, from J. F. M",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 16.4 plots performance of four external memory controllers over simulated benchmarks; no raw data/settings are printed."
+    },
+    {
+      "chapter": 16,
+      "label": "16.5",
+      "pdf_page": 24,
+      "caption": "Go capturing rule. Left: the three white stones are not surrounded because point X is unoccupied. Middle: if black places a stone on X, the three white stones are captured and removed from the board. Right: if white places a stone on point X ﬁrst, the capture is blocked. Methods that produce strong play for other games, such as chess, have not worked as well for Go. The search space for Go is signiﬁcantly larger than that of chess because Go has a larger number of legal moves per position than chess ( ⇡250 versus ⇡35) and Go games tend to involve more moves than chess games ( ⇡150 versus ⇡80).",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 16.5 is a Go capturing-rule diagram; no plotted data/axis."
+    },
+    {
+      "chapter": 16,
+      "label": "16.6",
+      "pdf_page": 26,
+      "caption": "AlphaGo pipeline. Adapted with permission from Macmillan Publishers Ltd: Nature,v o l .5 2 9 ( 7 5 8 7 ) ,p .4 8 5 ,©2016. Here is some more detail about AlphaGo’s ANNs and their training. The identically- structured SL and RL policy networks were similar to DQN’s deep convolutional network described in Section 16.5 for playing Atari games, except that they had 13 convolutional layers with the ﬁnal layer consisting of a soft-max unit for each point on the 19 ⇥19 Go board. The networks’ input was a 19 ⇥19 ⇥48 image stack in which each point on the Go board was represented by the values of 48 bi",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 16.6 is the external AlphaGo pipeline diagram; no reproducible dataset/settings are printed."
+    },
+    {
+      "chapter": 16,
+      "label": "16.7",
+      "pdf_page": 29,
+      "caption": "AlphaGo Zero self-play reinforcement learning. a) The program played many games against itself, one shown here as a sequence of board positions si, i =1 , 2,...,T ,w i t h moves ai, i =1 , 2,...,T ,a n dw i n n e rz.E a c h m o v eai was determined by action probabilities ⇡i returned by MCTS executed from root node si and guided by a deep convolutional network, here labeled f✓ ,w i t hl a t e s tw e i g h t s✓. Shown here for just one position s but repeated for all si, the network’s inputs were raw representations of board positions si (together with several past positions, though not shown h",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 16.7 is an AlphaGo Zero self-play case-study figure; no reproducible dataset/settings are printed."
+    },
+    {
+      "chapter": 16,
+      "label": "16.8",
+      "pdf_page": 34,
+      "caption": "Click through rate (CTR) versus life-time value (LTV). Each circle represents a user visit; black circles are visits at which the user clicks. Adapted from Theocharous et al. (2015). Testing the policies produced by the greedy and LTV approaches was done using a high conﬁdence o↵-policy evaluation method on a test data set consisting of real- world interactions with a bank website served by a random policy. As expected, results showed that greedy optimization performed best as measured by the CTR metric, while LTV optimization performed best as measured by the LTV metric. Furthermore— although",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 16.8 plots external personalized-web-services CTR/LTV data; no raw data/settings are printed."
+    },
+    {
+      "chapter": 16,
+      "label": "16.9",
+      "pdf_page": 35,
+      "caption": "Thermal soaring model: Left: snapshot of the vertical velocity ﬁeld of the simulated cube of air: in red (blue) is a region of large upward (downward) ﬂow. Right: diagram of powerless ﬂight showing bank angle µ and angle of attack ↵. Adapted with permission From PNAS vol. 113(22), p. E4879, 2016, Reddy, Celani, Sejnowski, and Vergassola, Learning to Soar in Turbulent Environments. The interface between the agent and the environment required deﬁning the agent’s actions, the state information the agent receives from the environment, and the reward signal. By experimenting with various possibilit",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 16.9 is an external thermal-soaring simulation snapshot; no reproducible dataset/settings are printed."
+    },
+    {
+      "chapter": 16,
+      "label": "16.10",
+      "pdf_page": 37,
+      "caption": "Sample thermal soaring trajectories, with arrows showing the direction ofﬂight from the same starting point (note that the altitude scales are shifted). Left: before learning: the agent selects actions randomly and the glider descends. Right: after learning: the glider gains altitude by following a spiral trajectory. Adapted with permission from PNAS vol. 113(22), p. E4879, 2016, Reddy, Celani, Sejnowski, and Vergassola, Learning to Soar in Turbulent Environments. best. The authors conjectured that because these features give information about the gradient of vertical wind velocity in two di↵e",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 16.10 shows external thermal-soaring trajectories; no raw data/settings are printed."
+    },
+    {
+      "chapter": 17,
+      "label": "17.1",
+      "pdf_page": 9,
+      "caption": "A conceptual agent architecture including a model, a planner, and a state-update function. The world in this case receives actions A and emits observations O. The observations and a copy of the action are used by the state-update function u to produce the new state. The new state is input to the policy and value function, producing the next action, and is also input to the planner (and to u). The information ﬂows most responsible for learning are shown by dashed lines that pass diagonally across the boxes that they change. The reward R directly changes the policy and value function. The action",
+      "status": "descoped",
+      "implementation_id": null,
+      "output": null,
+      "reason": "Fig. 17.1 is a conceptual frontiers/architecture diagram; no plotted data/axis."
+    }
+  ]
+}

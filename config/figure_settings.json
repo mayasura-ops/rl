@@ -1,0 +1,2666 @@
+{
+  "axis_audit": {
+    "chapter_01/figures/fig_1_2_gridworld.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "diagram / discrete view (no continuous axis scale)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_02/figures/fig_2_1_testbed.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_02/figures/fig_2_2_epsilon_greedy.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_02/figures/fig_2_3_optimistic_initial_values.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (heatmap or value axis)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_02/figures/fig_2_4_ucb.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_02/figures/fig_2_5_gradient_bandit.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_02/figures/fig_2_6_parameter_study.png": {
+      "decision": "book - parameters shown on a log scale in Fig. 2.6",
+      "limits": "x from 1/128 to 4 (printed tick values); y auto from averaged rewards",
+      "scale": "log x (base 2), linear y",
+      "source": "Local 2nd-edition PDF p. 19, Fig. 2.6 text: 'parameter values are varied by factors of two and presented on a log scale'.",
+      "status": "book",
+      "ticks": "x = 1/128, 1/64, 1/32, 1/16, 1/8, 1/4, 1/2, 1, 2, 4 (book tick values)"
+    },
+    "chapter_03/figures/fig_3_3_recycling_robot.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_03/figures/fig_3_5_gridworld.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "diagram / discrete view (no continuous axis scale)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_04/figures/fig_4_1_policy_evaluation.png": {
+      "decision": "unchanged - the book figure is a grid of values and arrows, not a plotted axis",
+      "limits": "grid cells 0..3; no continuous limits",
+      "scale": "discrete 4x4 grid views (no continuous axis)",
+      "source": "Local 2nd-edition PDF p. 6, Fig. 4.1 caption and Example 4.1 print the 4x4 grid, random policy and gamma=1.",
+      "status": "unchanged",
+      "ticks": "none (grid cell geometry)"
+    },
+    "chapter_04/figures/fig_4_2_jacks_car_rental.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_04/figures/fig_4_3_gamblers_problem.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_05/figures/fig_5_1_blackjack_value.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (heatmap or value axis)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_05/figures/fig_5_2_blackjack_optimal.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (heatmap or value axis)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_05/figures/fig_5_3_importance_sampling.png": {
+      "decision": "book-documented - unchanged",
+      "limits": "auto / code defaults",
+      "scale": "log x (episodes); linear y",
+      "source": "Fig. 5.3, PDF p.128: x 'Episodes (log scale)', y 'Mean square error (average over 100 runs)'; repo generator uses n_runs=100.",
+      "status": "unchanged",
+      "ticks": "episodes 1-10,000 (log), y auto"
+    },
+    "chapter_05/figures/fig_5_4_ordinary_is_unstable.png": {
+      "decision": "book-documented - unchanged",
+      "limits": "y 0-2.2; x log",
+      "scale": "log x (episodes); linear y 0-2.2",
+      "source": "Fig. 5.4, PDF p.129: x 'Episodes (log scale)', 'ten runs', inset millions of episodes; repo generator uses n_runs=10.",
+      "status": "unchanged",
+      "ticks": "episodes 1-10,000,000 (log)"
+    },
+    "chapter_06/figures/example_6_2_random_walk_td_mc.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_06/figures/fig_6_10_stochastic_wind.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_06/figures/fig_6_2_batch_updating.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_06/figures/fig_6_3_windy_sarsa.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_06/figures/fig_6_4_cliff_walking.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_06/figures/fig_6_6_td_control_performance.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_06/figures/fig_6_7_double_q_learning.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_06/figures/fig_6_9_king_moves.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_07/figures/fig_7_2_n_step_td_alpha.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_08/figures/example_8_2_blocking_maze.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "diagram / discrete view (no continuous axis scale)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_08/figures/example_8_3_shortcut_maze.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "diagram / discrete view (no continuous axis scale)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_08/figures/example_8_4_scaling.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_08/figures/example_8_5_rod.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "diagram / discrete view (no continuous axis scale)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_08/figures/example_8_6_rtdp_racetrack.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "diagram / discrete view (no continuous axis scale)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_08/figures/fig_8_10_heuristic_search.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_08/figures/fig_8_3_dyna_q.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_08/figures/fig_8_4_policies.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "diagram / discrete view (no continuous axis scale)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_08/figures/fig_8_7_backup_diagrams.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "diagram / discrete view (no continuous axis scale)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_08/figures/fig_8_8_update_efficiency.png": {
+      "decision": "justified - unchanged (mismatch flagged)",
+      "limits": "x 1-1e5; y 0-1.05",
+      "scale": "log x (computations); linear y 0-1.05",
+      "source": "Book Fig. 8.7 prints a linear x-axis (0/1b/2b computations); this illustrative formula plot uses log x over 1-1e5 and is not claimed as a book-faithful scale. Changing the data range is outside an axis-only correction.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_08/figures/fig_8_9_trajectory_sampling.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_09/figures/example_9_1_wavelength_fourier.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_09/figures/fig_9_10_tilings.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (heatmap or value axis)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_09/figures/fig_9_11_tile_offsets.png": {
+      "decision": "unchanged - the book shows generalization strength as shaded squares around a plus mark",
+      "limits": "local coordinates [-w, w] around each trained state; w = tile width",
+      "scale": "local grid heatmaps (no continuous axis printed)",
+      "source": "Local 2nd-edition PDF p. 24, Fig. 9.11 caption describes shaded generalization around a small black plus for eight tilings.",
+      "status": "unchanged",
+      "ticks": "none (shaded grid panels)"
+    },
+    "chapter_09/figures/fig_9_13_rbf.png": {
+      "decision": "unchanged - Fig. 9.13 prints one-dimensional Gaussian curves on linear axes",
+      "limits": "s = [0, 1], activation = [0, 1.12]",
+      "scale": "linear s and linear feature activation",
+      "source": "Local 2nd-edition PDF p. 26, Fig. 9.13 prints the Gaussian RBF formula and a 1D example over states.",
+      "status": "unchanged",
+      "ticks": "s = 0..1; activation = 0..1"
+    },
+    "chapter_09/figures/fig_9_1_state_aggregation_mc.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (heatmap or value axis)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_09/figures/fig_9_2_state_aggregation_td.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (heatmap or value axis)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_09/figures/fig_9_3_fourier_1d.png": {
+      "decision": "unchanged - Fig. 9.3 prints linear 0..1 x and -1..1 cosine curves",
+      "limits": "x = [0, 1], y = [-1.1, 1.1] to include y=-1 and y=1",
+      "scale": "linear x and linear y",
+      "source": "Local 2nd-edition PDF p. 17, Fig. 9.3 shows four cosine panels over s in [0,1] with values in [-1,1].",
+      "status": "unchanged",
+      "ticks": "x = 0, 1; y = -1, 0, 1"
+    },
+    "chapter_09/figures/fig_9_4_fourier_2d.png": {
+      "decision": "unchanged - Fig. 9.4 prints two-dimensional cosine features over [0,1]^2",
+      "limits": "s1, s2 = [0, 1]",
+      "scale": "linear s1/s2 heatmaps (no log axis)",
+      "source": "Local 2nd-edition PDF p. 18, Fig. 9.4 prints s1 horizontal, s2 vertical, both over [0,1].",
+      "status": "unchanged",
+      "ticks": "0 and 1 on both axes"
+    },
+    "chapter_09/figures/fig_9_5_fourier_vs_polynomial.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_09/figures/fig_9_8_feature_width.png": {
+      "decision": "unchanged - Fig. 9.8 plots the learned function over a linear state interval",
+      "limits": "x = [0, 1], y = [-0.15, 1.15] for desired function in {0,1}",
+      "scale": "linear state x and linear learned value y",
+      "source": "Local 2nd-edition PDF p. 21, Fig. 9.8/Example 9.3 prints a square-wave target over the feature extent; widths are graphical only.",
+      "status": "unchanged",
+      "ticks": "x = 0..1; y = 0, 1"
+    },
+    "chapter_10/figures/example_10_1_access_control.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (heatmap or value axis)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_10/figures/example_10_2_mountain_car.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_10/figures/fig_10_1_cost_to_go.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_10/figures/fig_10_2_mountain_car_alpha.png": {
+      "decision": "book-documented - corrected (log y, book ticks, 500 episodes, 100-run average)",
+      "limits": "y 90-1100; x 0-500 (book-scale candidate)",
+      "scale": "log y; linear x",
+      "source": "Barto & Sutton 2nd ed., Fig. 10.2, PDF p.246: 'log scale', 'averaged over 100 runs', y ticks 100/200/400/1000, x to 500.",
+      "status": "corrected",
+      "ticks": "y 100/200/400/1000; x auto"
+    },
+    "chapter_10/figures/fig_10_3_nstep_mountain_car.png": {
+      "decision": "book-documented - corrected (log y, book ticks, 500 episodes, 100-run average)",
+      "limits": "y 90-1100; x 0-500 (book-scale candidate)",
+      "scale": "log y; linear x",
+      "source": "Barto & Sutton 2nd ed., Fig. 10.3, PDF p.248: 'log scale', 'averaged over 100 runs', y ticks 100/200/400/1000, x to 500; alpha=0.5/8 (n=1), 0.3/8 (n=8).",
+      "status": "corrected",
+      "ticks": "y 100/200/400/1000; x auto"
+    },
+    "chapter_10/figures/fig_10_4_alpha_n_grid.png": {
+      "decision": "book-documented - corrected (log x, 100-run average of first 50 episodes)",
+      "limits": "y auto (book's 220-300 range does not fit this repo's ~193-200 grid); x log over the plotted alpha grid",
+      "scale": "log x (alpha); linear y",
+      "source": "Fig. 10.4 (PDF p.270): selected alpha values on a log x-axis, y averaged over first 50 episodes and 100 runs. The book's y ticks 220/240/260/280/300 belong to its own run; this repo's averaged grid lies near 193-200, so a fixed book y-range would clip the data. Only the printed log-alpha scale is claimed.",
+      "status": "corrected",
+      "ticks": "x uses the actual alpha x 8 values; y auto"
+    },
+    "chapter_10/figures/fig_10_5_access_control.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (heatmap or value axis)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_11/figures/example_11_1_divergence.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_11/figures/example_11_2_mspbe.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_11/figures/fig_11_2_baird_divergence.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_11/figures/fig_11_6_tdc_baird.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_11/figures/fig_11_7_emphatic_td_baird.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_12/figures/example_12_1_td_lambda_random_walk.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_12/figures/example_12_2_watkins_q_lambda.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_12/figures/fig_12_10_sarsa_lambda_mountain_car.png": {
+      "decision": "justified - unchanged",
+      "limits": "auto",
+      "scale": "linear; auto limits",
+      "source": "Book Fig. 12.10 is an alpha x tilings grid averaged over first 50 episodes and 100 runs; the repo panel is steps-per-episode over training, so the book's axis does not apply.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_12/figures/fig_12_11_sarsa_lambda_variants.png": {
+      "decision": "justified - unchanged",
+      "limits": "auto",
+      "scale": "linear; auto limits",
+      "source": "Book Fig. 12.11 is an alpha x tilings comparison averaged over first 20 episodes and 100 runs; the repo panel compares trace variants on steps-per-episode, so the book's axis does not apply.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_12/figures/fig_12_14_lambda_effects.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (no explicit scale setting)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_12/figures/fig_12_3_offline_lambda_return.png": {
+      "decision": "justified - unchanged",
+      "limits": "y 0-1.2",
+      "scale": "linear, y clipped to 0-1.2",
+      "source": "Book Fig. 12.3 prints y ticks 0.25-0.55, but the repo's high-alpha curves diverge to ~1e70; clipping at 1.2 keeps a readable range without hiding the fact that this implementation is not book-faithful at large alpha.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_12/figures/fig_12_6_td_lambda.png": {
+      "decision": "justified - unchanged",
+      "limits": "y 0-1.2",
+      "scale": "linear, y clipped to 0-1.2",
+      "source": "Book Fig. 12.6 prints y ticks 0.25-0.55; repo TD(lambda) curves diverge at high alpha, so the 0-1.2 clip is retained and the figure stays illustrative.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_12/figures/fig_12_8_true_online_td_lambda.png": {
+      "decision": "justified - unchanged",
+      "limits": "y 0-1.2",
+      "scale": "linear, y clipped to 0-1.2",
+      "source": "Book Fig. 12.8 prints y ticks 0.25-0.55; repo true-online curves are not on that scale for all alpha, so the clip is retained and fidelity is not claimed.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_13/figures/example_13_1_policy_gradient_demo.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "linear / auto (heatmap or value axis)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_13/figures/fig_13_1_short_corridor_value.png": {
+      "decision": "justified - unchanged",
+      "limits": "y top -6.0; x auto",
+      "scale": "linear; y upper limit -6.0",
+      "source": "Book Fig. 13.1 plots total reward over episodes with y ticks -10..-80; this repo panel plots closed-form start-state value (range about -202..-11.7), so the book's reward axis does not apply and the -6.0 upper limit does not clip the data.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_13/figures/fig_13_2_reinforce_short_corridor.png": {
+      "decision": "justified - unchanged",
+      "limits": "auto",
+      "scale": "linear; auto limits",
+      "source": "Book Fig. 13.2 plots total reward averaged over 100 runs with y ticks -10..-80; the repo panel plots learned right-probability and implied value, so the book's reward axis does not apply to the plotted quantity.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_14/figures/fig_14_conditioning_blocking.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "diagram / discrete view (no continuous axis scale)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_15/figures/fig_15_5_dopamine_td_error.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "diagram / discrete view (no continuous axis scale)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_16/figures/fig_16_1_td_gammon_learning.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "diagram / discrete view (no continuous axis scale)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_16/figures/fig_16_applications_demo.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "diagram / discrete view (no continuous axis scale)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    },
+    "chapter_17/figures/fig_17_frontiers_demo.png": {
+      "decision": "unchanged - no printed axis scale applies to the plotted quantity",
+      "limits": "matplotlib auto / code defaults; full recorded data range preserved",
+      "scale": "diagram / discrete view (no continuous axis scale)",
+      "source": "Local 2nd-edition PDF audit found no axis-scale/tick instruction for this panel; repo plotting code keeps automatic limits rather than an invented range.",
+      "status": "unchanged",
+      "ticks": "auto"
+    }
+  },
+  "figures": {
+    "ch02.fig_2_6_parameter_study": {
+      "chapter": 2,
+      "fidelity": "book",
+      "label": "Fig. 2.6 parameter study of bandit algorithms",
+      "outputs": [
+        "fig_2_6_parameter_study.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "c59ede72910bfeca",
+          "png_sha256": {
+            "fig_2_6_parameter_study.png": "2183c0e0199dd7004f8b8755f2e5dbcb2e50537a03a97a524b443e9d6cd05ae4"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "runs": 200
+          },
+          "status": "approved"
+        }
+      },
+      "source": "Book Fig. 2.6 caption/body: parameters varied by factors of two on a log axis, average reward over the first 1000 steps (local PDF p. 19)."
+    },
+    "ch03.gridworld_example": {
+      "chapter": 3,
+      "fidelity": "illustrative",
+      "label": "Example 3.5 gridworld",
+      "outputs": [
+        "fig_3_5_gridworld.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "2a2d843d9cff3254",
+          "png_sha256": {
+            "fig_3_5_gridworld.png": "08478daf0388eaffe525d0f540c620663e0227634c02445d064af47869347da3"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {},
+          "status": "verified-quick"
+        }
+      },
+      "source": ""
+    },
+    "ch03.recycling_robot": {
+      "chapter": 3,
+      "fidelity": "illustrative",
+      "label": "Fig. 3.3 recycling robot",
+      "outputs": [
+        "fig_3_3_recycling_robot.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "9de779abf9911f48",
+          "png_sha256": {
+            "fig_3_3_recycling_robot.png": "1b2ee23d6a99f8792d2e2adb2ac3340c0698531e480f909c9bd1ac55faedcf4a"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "seed": 0
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Book Fig. 3.3 prints no settings/data; illustrative diagram."
+    },
+    "ch04.fig_4_1_policy_evaluation": {
+      "chapter": 4,
+      "fidelity": "book",
+      "label": "Fig. 4.1 iterative policy evaluation convergence",
+      "outputs": [
+        "fig_4_1_policy_evaluation.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "fb280b4be665934f",
+          "png_sha256": {
+            "fig_4_1_policy_evaluation.png": "0a14cbf6f7d1900cb413dbedde812f35360c166377003335871eb1e19e3c1016"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {},
+          "status": "approved"
+        }
+      },
+      "source": "Book Fig. 4.1 prints the 4x4 gridworld, random policy, gamma=1, and k=0,1,2,3,10,infinity (local PDF p. 6)."
+    },
+    "ch04.gamblers_problem": {
+      "chapter": 4,
+      "fidelity": "illustrative",
+      "label": "Fig. 4.3 gambler's problem",
+      "outputs": [
+        "fig_4_3_gamblers_problem.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "ab72bc80c047e2dd",
+          "png_sha256": {
+            "fig_4_3_gamblers_problem.png": "5d082ed52c7f8282ab40b62e654f297b0f0a86c1f4f6130556e435d27ef6d87f"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {},
+          "status": "verified-quick"
+        }
+      },
+      "source": "Book Fig. 4.3 prints no reproducible numeric settings."
+    },
+    "ch04.jacks_car_rental": {
+      "chapter": 4,
+      "fidelity": "illustrative",
+      "label": "Fig. 4.2 Jack's car rental",
+      "outputs": [
+        "fig_4_2_jacks_car_rental.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "7f6a6d6b94d5a6ae",
+          "png_sha256": {
+            "fig_4_2_jacks_car_rental.png": "62c0352cd5265a1c61ba01a98b927b4ab93f4b74eaf545abe6f503f923b2c872"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {},
+          "status": "verified-quick"
+        }
+      },
+      "source": "Book Fig. 4.2 prints no reproducible numeric settings."
+    },
+    "ch05.blackjack_optimal": {
+      "chapter": 5,
+      "fidelity": "illustrative",
+      "label": "Fig. 5.2 Blackjack optimal policy",
+      "outputs": [
+        "fig_5_2_blackjack_optimal.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "d80098186c74972a",
+          "png_sha256": {
+            "fig_5_2_blackjack_optimal.png": "9779f1c02fe0f6916b20c2e9088114e86bd3ff7d966484fd16b7ddaa98fe9414"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "n_episodes": 500000
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Chapter README records 500k MC episodes; illustrative reproduction."
+    },
+    "ch05.blackjack_value": {
+      "chapter": 5,
+      "fidelity": "illustrative",
+      "label": "Fig. 5.1 Blackjack value functions",
+      "outputs": [
+        "fig_5_1_blackjack_value.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "3aba72e7ceb5a94e",
+          "png_sha256": {
+            "fig_5_1_blackjack_value.png": "769a23f909843ae9b4786908237420501b0c6a8cdbe85ed3a09f3caf7238a9fe"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {},
+          "status": "verified-quick"
+        }
+      },
+      "source": "Book Fig. 5.1 prints no numeric settings; illustrative."
+    },
+    "ch05.importance_sampling": {
+      "chapter": 5,
+      "fidelity": "illustrative",
+      "label": "Fig. 5.3 importance sampling",
+      "outputs": [
+        "fig_5_3_importance_sampling.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "9336327b0d290126",
+          "png_sha256": {
+            "fig_5_3_importance_sampling.png": "dd5497257a5ef79c0d6529086941208b617deeb09393e9c2a5aef96d2ce36573"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "n_runs": 100
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Reference value uses 200k first-visit MC episodes; book reports ~-0.277."
+    },
+    "ch05.ordinary_is_unstable": {
+      "chapter": 5,
+      "fidelity": "illustrative",
+      "label": "Fig. 5.4 ordinary importance sampling is unstable",
+      "outputs": [
+        "fig_5_4_ordinary_is_unstable.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "83e21d54c75f19bb",
+          "png_sha256": {
+            "fig_5_4_ordinary_is_unstable.png": "6351e46825b790fbc87db678066d70d37b0353e905a10d75d02b61d35ac2eb36"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "max_episodes": 1000000,
+            "n_runs": 10
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Ordinary importance sampling has infinite variance in the book; illustrative."
+    },
+    "ch06.example_6_2": {
+      "chapter": 6,
+      "fidelity": "book",
+      "label": "Example 6.2 random walk TD vs MC",
+      "outputs": [
+        "example_6_2_random_walk_td_mc.png"
+      ],
+      "scales": {
+        "book": {
+          "cache_key": "cf14e9f1dfa30f07",
+          "png_sha256": {
+            "example_6_2_random_walk_td_mc.png": "673435eed2f5d126ef78e48bff483c1119263f70e35f758aac57b33c32da95e4"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "alpha": 0.1,
+            "episodes": 100,
+            "repeats": 100
+          },
+          "status": "approved"
+        },
+        "quick": {
+          "cache_key": "d3b9e54ec4276d95",
+          "png_sha256": {
+            "example_6_2_random_walk_td_mc.png": "5e2a2f3f765c5bc7c5aaffd2c7a97fbf5dbde40234d508f753f9242380f4e736"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "alpha": 0.1,
+            "episodes": 100,
+            "repeats": 30
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Example 6.2: book averages over 100 repetitions (chapter README)."
+    },
+    "ch06.fig_6_10_stochastic_wind": {
+      "chapter": 6,
+      "fidelity": "illustrative",
+      "label": "Exercise 6.10 stochastic wind",
+      "outputs": [
+        "fig_6_10_stochastic_wind.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "d55c21b312a0bbd6",
+          "png_sha256": {
+            "fig_6_10_stochastic_wind.png": "fe15edb458eb193ad0311ab45e38470682df68cc1b2977a4b714846938d14e6b"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "n_episodes": 1500
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": ""
+    },
+    "ch06.fig_6_2_batch": {
+      "chapter": 6,
+      "fidelity": "illustrative",
+      "label": "Fig. 6.2 batch updating",
+      "outputs": [
+        "fig_6_2_batch_updating.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "d9edf236b9a07374",
+          "png_sha256": {
+            "fig_6_2_batch_updating.png": "5ca8e954ed0c74739efe05857a386834555ea15fdc94e9109bf533ef951d9e9f"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "n_walks": 50,
+            "repeats": 30
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Fig. 6.2: book averages over 100 repetitions (chapter README)."
+    },
+    "ch06.fig_6_3_windy": {
+      "chapter": 6,
+      "fidelity": "illustrative",
+      "label": "Fig. 6.3 windy gridworld Sarsa",
+      "outputs": [
+        "fig_6_3_windy_sarsa.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "ff64109f529103c7",
+          "png_sha256": {
+            "fig_6_3_windy_sarsa.png": "b0a1136707923caf71c3b4eec7ebc582e81d6b33b9122b27c020e4d876f21117"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "n_episodes": 2000
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": ""
+    },
+    "ch06.fig_6_4_cliff": {
+      "chapter": 6,
+      "fidelity": "illustrative",
+      "label": "Fig. 6.4 cliff walking",
+      "outputs": [
+        "fig_6_4_cliff_walking.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "f93b777a69c26cde",
+          "png_sha256": {
+            "fig_6_4_cliff_walking.png": "0e9f4833a62f01d86886cd4f80bd5f0ac1bdaee6ed0f8e7a4c295f3e3c5f4b9f"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "n_episodes": 300
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": ""
+    },
+    "ch06.fig_6_6_td_control": {
+      "chapter": 6,
+      "fidelity": "illustrative",
+      "label": "Fig. 6.6 TD control performance (ambiguous settings)",
+      "outputs": [
+        "fig_6_6_td_control_performance.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "9b7d06cd6ce91866",
+          "png_sha256": {
+            "fig_6_6_td_control_performance.png": "8fb3e9339106886053ba564cc9a625059dc8541147afa92df9386a6bc368981a"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "n_episodes": 1000,
+            "repeats": 3
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Book prints '50,000/10' ambiguously; left illustrative (no guess)."
+    },
+    "ch06.fig_6_7_double_q": {
+      "chapter": 6,
+      "fidelity": "book",
+      "label": "Fig. 6.7 double Q-learning",
+      "outputs": [
+        "fig_6_7_double_q_learning.png"
+      ],
+      "scales": {
+        "book": {
+          "cache_key": "3f6ea2216799c618",
+          "png_sha256": {
+            "fig_6_7_double_q_learning.png": "99fabc046b4c56983428c239b315a2e702a2b686610213186c816098440dbf5c"
+          },
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "settings": {
+            "n_episodes": 200,
+            "repeats": 1250,
+            "smooth_window": 10
+          },
+          "status": "approved"
+        },
+        "quick": {
+          "cache_key": "61554941aada205d",
+          "png_sha256": {
+            "fig_6_7_double_q_learning.png": "ad3e86e40120dd51879eb145c799761dc13ac496e8fe325153de464c8167940c"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "n_episodes": 200,
+            "repeats": 100,
+            "smooth_window": 10
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Fig. 6.7: book averaged over 10,000 runs (8 seeds x 1250)."
+    },
+    "ch06.fig_6_9_king_moves": {
+      "chapter": 6,
+      "fidelity": "illustrative",
+      "label": "Exercise 6.9 king moves",
+      "outputs": [
+        "fig_6_9_king_moves.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "a11b8721502088f2",
+          "png_sha256": {
+            "fig_6_9_king_moves.png": "713a4db63359fd645a3fc5398bf02292d7a5a7a12b12254819e3b3b2b3f78e8c"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "n_episodes": 1000
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": ""
+    },
+    "ch07.fig_7_2": {
+      "chapter": 7,
+      "fidelity": "book",
+      "label": "Fig. 7.2 n-step TD prediction",
+      "outputs": [
+        "fig_7_2_n_step_td_alpha.png"
+      ],
+      "scales": {
+        "book": {
+          "cache_key": "8871480788593f3e",
+          "png_sha256": {
+            "fig_7_2_n_step_td_alpha.png": "0ea94a17828b0296c1278ae1bbe0cc811943112c5a8c391d57d44282b4521d43"
+          },
+          "seeds": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "settings": {
+            "alphas": [
+              0.0,
+              0.1,
+              0.2,
+              0.30000000000000004,
+              0.4,
+              0.5,
+              0.6000000000000001,
+              0.7000000000000001,
+              0.8,
+              0.9,
+              1.0
+            ],
+            "n_episodes": 10,
+            "ns": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32,
+              64,
+              128,
+              256,
+              512
+            ],
+            "repeats": 25
+          },
+          "status": "approved"
+        },
+        "quick": {
+          "cache_key": "ae8526b83f96305c",
+          "png_sha256": {
+            "fig_7_2_n_step_td_alpha.png": "913857b55e99fd8cb3564758f3c54ce5138546c9f33b5fe5cf4868eea6bfdca6"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "alphas": [
+              0.0,
+              0.1,
+              0.2,
+              0.30000000000000004,
+              0.4,
+              0.5,
+              0.6000000000000001,
+              0.7000000000000001,
+              0.8,
+              0.9,
+              1.0
+            ],
+            "n_episodes": 10,
+            "ns": [
+              1,
+              2,
+              4,
+              8,
+              16,
+              32,
+              64,
+              128,
+              256,
+              512
+            ],
+            "repeats": 100
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Fig. 7.2: 100 repetitions printed; alpha grid is a repo choice."
+    },
+    "ch08.example_8_2_blocking": {
+      "chapter": 8,
+      "fidelity": "illustrative",
+      "label": "Example 8.2 blocking maze (not Fig. 8.5)",
+      "outputs": [
+        "example_8_2_blocking_maze.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "bb63dfc4afa8bb24",
+          "png_sha256": {
+            "example_8_2_blocking_maze.png": "057abb8d596742c5a09b3f94750638e7e3c9d2ea467545dc9a8c2824b8498339"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "runs": 5
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Fig. 8.5 layout not printed; kept as example_8_2 (illustrative)."
+    },
+    "ch08.example_8_3_shortcut": {
+      "chapter": 8,
+      "fidelity": "illustrative",
+      "label": "Example 8.3 shortcut maze (not Fig. 8.6)",
+      "outputs": [
+        "example_8_3_shortcut_maze.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "0c5686322066d9f4",
+          "png_sha256": {
+            "example_8_3_shortcut_maze.png": "95860f7689a229ef4ee7ee616d771cc6eea3f6a3d699aaacfd65ea008eef81df"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "runs": 5
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Fig. 8.6 layout not printed; kept as example_8_3 (illustrative)."
+    },
+    "ch08.example_8_4_scaling": {
+      "chapter": 8,
+      "fidelity": "illustrative",
+      "label": "Example 8.4 scaling",
+      "outputs": [
+        "example_8_4_scaling.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "1d9954c892e9bab7",
+          "png_sha256": {
+            "example_8_4_scaling.png": "baeaec8ff86acaaaa0bc6ff9d11f140a064bef924c1b6c2bd01688911d34b0d4"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "max_steps": 1200,
+            "repeats": 3
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": ""
+    },
+    "ch08.example_8_5_rod": {
+      "chapter": 8,
+      "fidelity": "illustrative",
+      "label": "Example 8.5 rod",
+      "outputs": [
+        "example_8_5_rod.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "2814e43eb4454fc1",
+          "png_sha256": {
+            "example_8_5_rod.png": "0879901de6aed98ddd7d5848946d63ae0f4211e80e4d867b6e5e00061d6095b0"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {},
+          "status": "verified-quick"
+        }
+      },
+      "source": ""
+    },
+    "ch08.example_8_6_rtdp": {
+      "chapter": 8,
+      "fidelity": "illustrative",
+      "label": "Example 8.6 RTDP racetrack",
+      "outputs": [
+        "example_8_6_rtdp_racetrack.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "4eefa22c8c0c180b",
+          "png_sha256": {
+            "example_8_6_rtdp_racetrack.png": "175d9165a307db8935bf5454511eb925e2f3da87f9dd08294a2826455df9ab02"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {},
+          "status": "verified-quick"
+        }
+      },
+      "source": "Small racetrack (707 states) vs the book's 9,115; illustrative."
+    },
+    "ch08.fig_8_10_heuristic": {
+      "chapter": 8,
+      "fidelity": "illustrative",
+      "label": "Fig. 8.10 heuristic search",
+      "outputs": [
+        "fig_8_10_heuristic_search.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "b80dcece198a8798",
+          "png_sha256": {
+            "fig_8_10_heuristic_search.png": "896cb2f69703c5b6be77e5c98f9194bdb15a71aaa8102c4e3fbc7d9a180db41e"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {},
+          "status": "verified-quick"
+        }
+      },
+      "source": ""
+    },
+    "ch08.fig_8_3_dyna_q": {
+      "chapter": 8,
+      "fidelity": "illustrative",
+      "label": "Fig. 8.3 Dyna-Q maze",
+      "outputs": [
+        "fig_8_3_dyna_q.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "13bbff5d434ba549",
+          "png_sha256": {
+            "fig_8_3_dyna_q.png": "c0ee4175cf10661cb5c46ef0e06da14beb8b6c7ed82591a18abad867f8cb6b31"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "n_episodes": 30,
+            "runs": 10
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Example 8.1 maze coordinates are not printed; illustrative."
+    },
+    "ch08.fig_8_4_policies": {
+      "chapter": 8,
+      "fidelity": "illustrative",
+      "label": "Fig. 8.4 policies halfway through episode 2",
+      "outputs": [
+        "fig_8_4_policies.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "8e6c84403f61b09f",
+          "png_sha256": {
+            "fig_8_4_policies.png": "d5d737455be79aac519843b1d595a726843b8ab42ee480321ecb43d7404376c4"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {},
+          "status": "verified-quick"
+        }
+      },
+      "source": ""
+    },
+    "ch08.fig_8_7_backup": {
+      "chapter": 8,
+      "fidelity": "illustrative",
+      "label": "Fig. 8.7 backup diagrams",
+      "outputs": [
+        "fig_8_7_backup_diagrams.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "aab3691cd76d6473",
+          "png_sha256": {
+            "fig_8_7_backup_diagrams.png": "f9e5454466f9140807d81970c92934b7e62888b2c3b9791199dfcf7df07f083d"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {},
+          "status": "verified-quick"
+        }
+      },
+      "source": ""
+    },
+    "ch08.fig_8_8_update_efficiency": {
+      "chapter": 8,
+      "fidelity": "illustrative",
+      "label": "Fig. 8.8 expected vs sample updates",
+      "outputs": [
+        "fig_8_8_update_efficiency.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "9feb965314f40207",
+          "png_sha256": {
+            "fig_8_8_update_efficiency.png": "296d32fdb121c221662a736a25d4e4e96d3019f23868f972cdd0264475a2b6cb"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {},
+          "status": "verified-quick"
+        }
+      },
+      "source": ""
+    },
+    "ch08.fig_8_9_trajectory": {
+      "chapter": 8,
+      "fidelity": "illustrative",
+      "label": "Fig. 8.9 trajectory sampling",
+      "outputs": [
+        "fig_8_9_trajectory_sampling.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "8d39a3a8babe330b",
+          "png_sha256": {
+            "fig_8_9_trajectory_sampling.png": "db9beec28a6e1e176fe88ed54974a73c26ab4afa3b0bcfb506d3a0b463732408"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "tasks": 10
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Trajectory-sampling reward model is not printed; illustrative."
+    },
+    "ch09.example_9_1_wavelength": {
+      "chapter": 9,
+      "fidelity": "illustrative",
+      "label": "Example 9.1 wavelength / Fourier basis",
+      "outputs": [
+        "example_9_1_wavelength_fourier.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "6baa0f198eea44d7",
+          "png_sha256": {
+            "example_9_1_wavelength_fourier.png": "5ddca63c054c15dafa012062543364a241bf384cb2eb6ac8321e33158d9517fc"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {},
+          "status": "verified-quick"
+        }
+      },
+      "source": ""
+    },
+    "ch09.fig_9_1": {
+      "chapter": 9,
+      "fidelity": "book",
+      "label": "Fig. 9.1 state aggregation MC",
+      "outputs": [
+        "fig_9_1_state_aggregation_mc.png"
+      ],
+      "scales": {
+        "book": {
+          "cache_key": "c65ae97258ddbd42",
+          "png_sha256": {
+            "fig_9_1_state_aggregation_mc.png": "fd791df5b7936e9f2fe7a09f0243cc8717772c4aae54fabf65de12a8eb943dcc"
+          },
+          "seeds": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "settings": {
+            "episodes": 30,
+            "n_states": 1000
+          },
+          "status": "approved"
+        },
+        "quick": {
+          "cache_key": "50cdef6fedae40b7",
+          "png_sha256": {
+            "fig_9_1_state_aggregation_mc.png": "6496168cee106bde31be82574401b30f6688da12901f0265e0b844372573aad1"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "episodes": 30,
+            "n_states": 100
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Fig. 9.1 caption: 1000-state random walk (local PDF)."
+    },
+    "ch09.fig_9_10": {
+      "chapter": 9,
+      "fidelity": "book",
+      "label": "Fig. 9.10 single vs multiple tilings",
+      "outputs": [
+        "fig_9_10_tilings.png"
+      ],
+      "scales": {
+        "book": {
+          "cache_key": "e47fd4ff44d02342",
+          "png_sha256": {
+            "fig_9_10_tilings.png": "57789ddb38ed5ca96d2be73aec739a9dfe24c371e5846956e646526cfb40aeb9"
+          },
+          "seeds": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "settings": {
+            "episodes": 15,
+            "n_states": 1000
+          },
+          "status": "approved"
+        },
+        "quick": {
+          "cache_key": "e1fc3c269af41d55",
+          "png_sha256": {
+            "fig_9_10_tilings.png": "9c138fcac70c357c8c249dac71002cc3a2c545c9ad1dfd1a7eeaccc947e9d20e"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "episodes": 15,
+            "n_states": 100
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Fig. 9.10 caption: 1000-state random walk (local PDF)."
+    },
+    "ch09.fig_9_11": {
+      "chapter": 9,
+      "fidelity": "book",
+      "label": "Fig. 9.11 tile-offset generalization patterns",
+      "outputs": [
+        "fig_9_11_tile_offsets.png"
+      ],
+      "scales": {
+        "book": {
+          "cache_key": "c6b8c5218dd5199a",
+          "png_sha256": {
+            "fig_9_11_tile_offsets.png": "649f76a9ded1449628ee04feff448686c21b0f591db91bdd642970de2d459cab"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "n_points": 121,
+            "n_tilings": 8,
+            "tiles_per_tiling": 4
+          },
+          "status": "approved"
+        },
+        "quick": {
+          "cache_key": "49b53739c91ef737",
+          "png_sha256": {
+            "fig_9_11_tile_offsets.png": "a87fe768576fc7c6093f3f298571a8c85ba5c4b915fd34052d7d9c49ce0adb47"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "n_points": 81,
+            "n_tilings": 8,
+            "tiles_per_tiling": 4
+          },
+          "status": "staged"
+        }
+      },
+      "source": "Book Fig. 9.11 prints eight tilings and offset vectors (1,1) and (1,3) (local PDF p. 24)."
+    },
+    "ch09.fig_9_13": {
+      "chapter": 9,
+      "fidelity": "book",
+      "label": "Fig. 9.13 one-dimensional radial basis functions",
+      "outputs": [
+        "fig_9_13_rbf.png"
+      ],
+      "scales": {
+        "book": {
+          "cache_key": "dc415e1d73b0b01b",
+          "png_sha256": {
+            "fig_9_13_rbf.png": "e01e9603be56e7870864157174e8ef2eb955f5af03371a46b075b11bacb44544"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "n_points": 1000
+          },
+          "status": "approved"
+        },
+        "quick": {
+          "cache_key": "4a5a48b5f14e06c6",
+          "png_sha256": {
+            "fig_9_13_rbf.png": "fc3da0a837877ffb0754a7de557025159f0231ee36428dc2012772c190a361a3"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "n_points": 500
+          },
+          "status": "staged"
+        }
+      },
+      "source": "Book Fig. 9.13 prints the one-dimensional Gaussian RBF basis (local PDF p. 26)."
+    },
+    "ch09.fig_9_2": {
+      "chapter": 9,
+      "fidelity": "book",
+      "label": "Fig. 9.2 state aggregation TD",
+      "outputs": [
+        "fig_9_2_state_aggregation_td.png"
+      ],
+      "scales": {
+        "book": {
+          "cache_key": "ec14c151291f33d6",
+          "png_sha256": {
+            "fig_9_2_state_aggregation_td.png": "5c3d6ded245f74718829efb690e0ca39800fe5d6beab6994727f1a8351160255"
+          },
+          "seeds": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "settings": {
+            "episodes": 12,
+            "n_states": 1000,
+            "repeats": 3
+          },
+          "status": "approved"
+        },
+        "quick": {
+          "cache_key": "51abd44fb46a75e6",
+          "png_sha256": {
+            "fig_9_2_state_aggregation_td.png": "8b5b82d53390827c6e4c4048061c5d302500c69e8d8a30ca970b8e49457f194c"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "episodes": 12,
+            "n_states": 100,
+            "repeats": 3
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Fig. 9.2 caption: 1000-state random walk (local PDF)."
+    },
+    "ch09.fig_9_3": {
+      "chapter": 9,
+      "fidelity": "book",
+      "label": "Fig. 9.3 one-dimensional Fourier basis",
+      "outputs": [
+        "fig_9_3_fourier_1d.png"
+      ],
+      "scales": {
+        "book": {
+          "cache_key": "b97451a9c6429b32",
+          "png_sha256": {
+            "fig_9_3_fourier_1d.png": "c14954947b2043aa8695f452aec2e94b5ce2f63c9a65bb85f76a3de26de6d27a"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "n_points": 1000
+          },
+          "status": "approved"
+        },
+        "quick": {
+          "cache_key": "9dea0712502485ca",
+          "png_sha256": {
+            "fig_9_3_fourier_1d.png": "e47a879c939699eec9c9fbf636c42de2b6527a5fd263a54557d6a0dd4ad3a741"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "n_points": 500
+          },
+          "status": "staged"
+        }
+      },
+      "source": "Book Fig. 9.3 prints the 1D Fourier cosine basis cos(pi*i*x), i=1..4 (local PDF p. 17)."
+    },
+    "ch09.fig_9_4": {
+      "chapter": 9,
+      "fidelity": "book",
+      "label": "Fig. 9.4 two-dimensional Fourier features",
+      "outputs": [
+        "fig_9_4_fourier_2d.png"
+      ],
+      "scales": {
+        "book": {
+          "cache_key": "1955dc542fd8ab90",
+          "png_sha256": {
+            "fig_9_4_fourier_2d.png": "bb3bf1b275b6346bc5df04d39051a19e7de92f40add295c2c50dc9a036785f9d"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "n_points": 201
+          },
+          "status": "approved"
+        },
+        "quick": {
+          "cache_key": "7e0695f26ed7b245",
+          "png_sha256": {
+            "fig_9_4_fourier_2d.png": "9aee48911b3011a08629ee76f6fca6a4336ffb3262ce75a06c03f6d1cc2416be"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "n_points": 101
+          },
+          "status": "staged"
+        }
+      },
+      "source": "Book Fig. 9.4 prints the six 2D Fourier features c=(0,1),(1,0),(1,1),(0,5),(2,5),(5,2) (local PDF p. 18)."
+    },
+    "ch09.fig_9_5": {
+      "chapter": 9,
+      "fidelity": "book",
+      "label": "Fig. 9.5 Fourier vs polynomials",
+      "outputs": [
+        "fig_9_5_fourier_vs_polynomial.png"
+      ],
+      "scales": {
+        "book": {
+          "cache_key": "b89b053602094c8e",
+          "png_sha256": {
+            "fig_9_5_fourier_vs_polynomial.png": "9fadb07e5a7d1a48241412a84c93b6e6b5ba0cf8e5494ea0d7b059c579ee2c9a"
+          },
+          "seeds": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "settings": {
+            "episodes": 15,
+            "n_states": 1000
+          },
+          "status": "approved"
+        },
+        "quick": {
+          "cache_key": "b70ad4cd4fbed6bf",
+          "png_sha256": {
+            "fig_9_5_fourier_vs_polynomial.png": "d0f465453d21b28a421ad737c24cf36c442b41745c5c537885a2f20156313be4"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "episodes": 15,
+            "n_states": 100
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Fig. 9.5 caption: 1000-state random walk (local PDF)."
+    },
+    "ch09.fig_9_8": {
+      "chapter": 9,
+      "fidelity": "illustrative",
+      "label": "Fig. 9.8 coarse-coding feature width",
+      "outputs": [
+        "fig_9_8_feature_width.png"
+      ],
+      "scales": {
+        "book": {
+          "cache_key": "6e2bed4972886622",
+          "png_sha256": {
+            "fig_9_8_feature_width.png": "a69003ce06ead0b678df2804b02b6e55085e31ac863557424d5fd47c1e3019c8"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "examples": [
+              10,
+              40,
+              160,
+              640,
+              2560,
+              10240
+            ],
+            "n_eval": 500,
+            "n_features": 50
+          },
+          "status": "approved"
+        },
+        "quick": {
+          "cache_key": "66e100c577b6c3c7",
+          "png_sha256": {
+            "fig_9_8_feature_width.png": "e7acd9e14460cb4d189bcd7bafa429b0cf56857563dcf278b5c34e1f768fbb21"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "examples": [
+              10,
+              40,
+              160,
+              640
+            ],
+            "n_eval": 300,
+            "n_features": 50
+          },
+          "status": "staged"
+        }
+      },
+      "source": "Book Fig. 9.8/Example 9.3 prints ~50 interval features, alpha=0.2/n, and example counts 10..10240; the exact narrow/medium/broad widths are graphical only, so widths 0.04/0.12/0.32 are illustrative."
+    },
+    "ch10.example_10_1_access_control": {
+      "chapter": 10,
+      "fidelity": "illustrative",
+      "label": "Example 10.1 access-control average reward",
+      "outputs": [
+        "example_10_1_access_control.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "2a836c6495567f1f",
+          "png_sha256": {
+            "example_10_1_access_control.png": "101696c2c12eba1f73e57da89b045ae109d704920da84fb95e083f91049bffc6"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {},
+          "status": "verified-quick"
+        }
+      },
+      "source": ""
+    },
+    "ch10.example_10_2_mountain_car": {
+      "chapter": 10,
+      "fidelity": "illustrative",
+      "label": "Example 10.2 Mountain Car Sarsa",
+      "outputs": [
+        "example_10_2_mountain_car.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "9ed04e4217c1a73f",
+          "png_sha256": {
+            "example_10_2_mountain_car.png": "70148f7491edc781569fc51d8f5bd7217da7a22a436c9b47323e63d5df3fd4b4"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {},
+          "status": "verified-quick"
+        }
+      },
+      "source": ""
+    },
+    "ch10.fig_10_1": {
+      "chapter": 10,
+      "fidelity": "illustrative",
+      "label": "Fig. 10.1 Mountain Car cost-to-go",
+      "outputs": [
+        "fig_10_1_cost_to_go.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "0d77538ac2e171cb",
+          "png_sha256": {
+            "fig_10_1_cost_to_go.png": "3ca02a6639f63c6c9b0b553625e754e7912c181d1d946a0a879b04b7b4486874"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "episodes": 300
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Book Fig. 10.1 prints no episode numbers; illustrative."
+    },
+    "ch10.fig_10_2": {
+      "chapter": 10,
+      "fidelity": "book",
+      "label": "Fig. 10.2 Mountain Car alpha curves",
+      "outputs": [
+        "fig_10_2_mountain_car_alpha.png"
+      ],
+      "scales": {
+        "book": {
+          "cache_key": "f8af841e95e01661",
+          "png_sha256": {
+            "fig_10_2_mountain_car_alpha.png": "30f30e3e9c2d75ae8bfb5e523896987092d7660d2b5d7e9261f04ac2f706f8ea"
+          },
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99
+          ],
+          "settings": {
+            "episodes": 500
+          },
+          "status": "approved"
+        },
+        "quick": {
+          "cache_key": "3da34ce2ba2d096f",
+          "png_sha256": {
+            "fig_10_2_mountain_car_alpha.png": "4fb9b46851475e3767713bc15ed131f9acfa7d07465615e3dc708774517fe815"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "episodes": 300
+          },
+          "status": "staged"
+        }
+      },
+      "source": "Fig. 10.2 (PDF p.246): log y-axis, ticks 100/200/400/1000, x to 500 episodes, averaged over 100 runs. Book footnote notes the printed data used semi-gradient Sarsa(lambda); this repo uses semi-gradient Sarsa."
+    },
+    "ch10.fig_10_3": {
+      "chapter": 10,
+      "fidelity": "book",
+      "label": "Fig. 10.3 n-step Mountain Car",
+      "outputs": [
+        "fig_10_3_nstep_mountain_car.png"
+      ],
+      "scales": {
+        "book": {
+          "cache_key": "547185f1fb9a272e",
+          "png_sha256": {
+            "fig_10_3_nstep_mountain_car.png": "5ab04533cc4ff598bd5b3bc17429977f7c105c42579de4be27a08473b20cd3fd"
+          },
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99
+          ],
+          "settings": {
+            "episodes": 500
+          },
+          "status": "approved"
+        },
+        "quick": {
+          "cache_key": "38ad660bc6d10378",
+          "png_sha256": {
+            "fig_10_3_nstep_mountain_car.png": "687722b59d98308f630fbc6576eef97481df91500a96d5055cd1e301eb507ed1"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "episodes": 300
+          },
+          "status": "staged"
+        }
+      },
+      "source": "Fig. 10.3 (PDF p.248): log y-axis, ticks 100/200/400/1000, x to 500 episodes, averaged over 100 runs; alpha=0.5/8 (n=1) and 0.3/8 (n=8)."
+    },
+    "ch10.fig_10_4": {
+      "chapter": 10,
+      "fidelity": "book",
+      "label": "Fig. 10.4 alpha x n grid",
+      "outputs": [
+        "fig_10_4_alpha_n_grid.png"
+      ],
+      "scales": {
+        "book": {
+          "cache_key": "7aca805892438016",
+          "png_sha256": {
+            "fig_10_4_alpha_n_grid.png": "aeb3057454cd2373fec5a98ab315d2c8385951b9a1cf78f76ba9441191adcfc0"
+          },
+          "seeds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99
+          ],
+          "settings": {
+            "episodes": 50
+          },
+          "status": "approved"
+        },
+        "quick": {
+          "cache_key": "4eed7be15d428fb7",
+          "png_sha256": {
+            "fig_10_4_alpha_n_grid.png": "2afcdea7aaca55f08482578149347ad9ad643d9dc29aaae771d6f85ad0785f1c"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "episodes": 50
+          },
+          "status": "staged"
+        }
+      },
+      "source": "Fig. 10.4 (PDF p.270): selected alpha values on a log x-axis; y = steps in first 50 episodes averaged over 100 runs; y ticks 220/240/260/280/300."
+    },
+    "ch10.fig_10_5": {
+      "chapter": 10,
+      "fidelity": "book",
+      "label": "Fig. 10.5 access-control queuing",
+      "outputs": [
+        "fig_10_5_access_control.png"
+      ],
+      "scales": {
+        "book": {
+          "cache_key": "b67bed3e5f78c8f7",
+          "png_sha256": {
+            "fig_10_5_access_control.png": "b1deebf68dfa1a9d916e0775d78527600328a594eeeae9db21c08a126b02d1c4"
+          },
+          "seeds": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "settings": {
+            "n_steps": 500000
+          },
+          "status": "approved"
+        },
+        "quick": {
+          "cache_key": "a92640b5356a4829",
+          "png_sha256": {
+            "fig_10_5_access_control.png": "2af2403d6b9516d22ab1f27d5b64058fc871fdf4dac897c5fc553f8853962a9c"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "n_steps": 20000
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Fig. 10.5: book uses 2M access-control steps (4 seeds x 500k)."
+    },
+    "ch11.example_11_1_divergence": {
+      "chapter": 11,
+      "fidelity": "illustrative",
+      "label": "Example 11.1 divergence",
+      "outputs": [
+        "example_11_1_divergence.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "001ef2ac002d548d",
+          "png_sha256": {
+            "example_11_1_divergence.png": "9b175947b2fa48b6f11cdbf255631218a7bfcd3c8f7efe6f3d16bf619ee64c37"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {},
+          "status": "verified-quick"
+        }
+      },
+      "source": ""
+    },
+    "ch11.example_11_2_mspbe": {
+      "chapter": 11,
+      "fidelity": "illustrative",
+      "label": "Example 11.2 MSPBE",
+      "outputs": [
+        "example_11_2_mspbe.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "3cabc794ad7de49c",
+          "png_sha256": {
+            "example_11_2_mspbe.png": "21bee0f929cc53bd64070aa42742b72c40d2fb44722141e341f8a7c5ed0c3224"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {},
+          "status": "verified-quick"
+        }
+      },
+      "source": ""
+    },
+    "ch11.fig_11_2": {
+      "chapter": 11,
+      "fidelity": "illustrative",
+      "label": "Fig. 11.2 Baird divergence",
+      "outputs": [
+        "fig_11_2_baird_divergence.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "3f14f14427ef6899",
+          "png_sha256": {
+            "fig_11_2_baird_divergence.png": "4c2eb206c89c07c368154a2e012939b7461c028dd2dedbd5a6379a43599f3128"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "alpha": 0.01,
+            "n_steps": 300
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Book uses sampled updates; expected updates are illustrative."
+    },
+    "ch11.fig_11_6": {
+      "chapter": 11,
+      "fidelity": "illustrative",
+      "label": "Fig. 11.6 TDC on Baird's counterexample",
+      "outputs": [
+        "fig_11_6_tdc_baird.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "75d7dd2893477ecf",
+          "png_sha256": {
+            "fig_11_6_tdc_baird.png": "6139e2fb78026bf0970a49908972987b4a12977c66989166e6bfa286541b5b82"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "alpha": 0.01,
+            "n_steps": 300
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Expected-update TDC reproduction; illustrative."
+    },
+    "ch11.fig_11_7": {
+      "chapter": 11,
+      "fidelity": "illustrative",
+      "label": "Fig. 11.7 one-step emphatic TD",
+      "outputs": [
+        "fig_11_7_emphatic_td_baird.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "7ba3cd4c91744605",
+          "png_sha256": {
+            "fig_11_7_emphatic_td_baird.png": "8818a4ce61e5f16c6c85ad21d86800a741e14f465dd3027b7186dd2883ed1fb1"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "alpha": 0.01,
+            "n_steps": 300
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Expected-update emphatic TD reproduction; illustrative."
+    },
+    "ch12.example_12_1_td_lambda": {
+      "chapter": 12,
+      "fidelity": "illustrative",
+      "label": "Example 12.1 TD(lambda) random walk",
+      "outputs": [
+        "example_12_1_td_lambda_random_walk.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "205387d2c2984f1e",
+          "png_sha256": {
+            "example_12_1_td_lambda_random_walk.png": "0cba7ca2afcd88cf5cef5695348f0f9b7fec9b4244c4f51a4c50e55dd75014cb"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "n_episodes": 100,
+            "runs": 50
+          },
+          "status": "asset-preserved"
+        }
+      },
+      "source": "Legacy illustrative PNG: original settings/title are not reproducible."
+    },
+    "ch12.example_12_2_watkins_q_lambda": {
+      "chapter": 12,
+      "fidelity": "illustrative",
+      "label": "Example 12.2 Watkins Q(lambda) random walk",
+      "outputs": [
+        "example_12_2_watkins_q_lambda.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "483d293db4aae0f5",
+          "png_sha256": {
+            "example_12_2_watkins_q_lambda.png": "52ae8804261f8b5d602aa6eff75541b7c2ce2df7a435fde75e3d875556401bce"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "n_episodes": 150,
+            "runs": 20
+          },
+          "status": "asset-preserved"
+        }
+      },
+      "source": "Legacy illustrative PNG: original settings/title are not reproducible."
+    },
+    "ch12.fig_12_14": {
+      "chapter": 12,
+      "fidelity": "illustrative",
+      "label": "Fig. 12.14 lambda effects (partial)",
+      "outputs": [
+        "fig_12_14_lambda_effects.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "c29a468adc683792",
+          "png_sha256": {
+            "fig_12_14_lambda_effects.png": "e1f0abbc8adfb614287e0b0908ddd6100e6daf26fdbd0e3234162ec59cf9d395"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "car_episodes": 200,
+            "n_episodes": 10,
+            "repeats": 5
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Only 2 of 4 book panels are reproducible; illustrative partial."
+    },
+    "ch12.mountain_car": {
+      "chapter": 12,
+      "fidelity": "illustrative",
+      "label": "Figs. 12.10/12.11 Mountain Car",
+      "outputs": [
+        "fig_12_10_sarsa_lambda_mountain_car.png",
+        "fig_12_11_sarsa_lambda_variants.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "d20efaf873ab78f0",
+          "png_sha256": {
+            "fig_12_10_sarsa_lambda_mountain_car.png": "9ce89e87b8d74e766dacf48cde8ff5b9407883ad60a66ecfce1c9f1b29295d88",
+            "fig_12_11_sarsa_lambda_variants.png": "270c7e780e00106c08e371b7b475f36ba9bd7177253579b9b6393a9c732bf5e0"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "episodes": 200
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Mountain Car task settings are not printed; illustrative."
+    },
+    "ch12.random_walk": {
+      "chapter": 12,
+      "fidelity": "book",
+      "label": "Figs. 12.3/12.6/12.8 random walk",
+      "outputs": [
+        "fig_12_3_offline_lambda_return.png",
+        "fig_12_6_td_lambda.png",
+        "fig_12_8_true_online_td_lambda.png"
+      ],
+      "scales": {
+        "book": {
+          "cache_key": "9b682699c08c06a8",
+          "png_sha256": {
+            "fig_12_3_offline_lambda_return.png": "f89e6f113304f749faf23b7b4ca15bbf309f5cc4f47afc4b997756541cd53b4d",
+            "fig_12_6_td_lambda.png": "745a9c25c20f579d7690182993e80e880ef8bd161d417124797643fc41df87d8",
+            "fig_12_8_true_online_td_lambda.png": "a2c0eaf6f40609c0b30da242fac566c25f8f6039c6c15d7866bc2250c68da748"
+          },
+          "seeds": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "settings": {
+            "n_episodes": 100,
+            "repeats": 25
+          },
+          "status": "approved"
+        },
+        "quick": {
+          "cache_key": "22abacd7bf60c014",
+          "png_sha256": {
+            "fig_12_3_offline_lambda_return.png": "1bf04fb40768b4688b70887eb413260754d8b4a82d6ed99a2f65620169a254e6",
+            "fig_12_6_td_lambda.png": "e11685ab5f86f5d952eda676d256e4581d99a83d3be7d89ce8fa534e54de08dd",
+            "fig_12_8_true_online_td_lambda.png": "0fb40245996fa42585212163c7d0db804f4439fb68ae4e358271a97d9b9d643a"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "n_episodes": 10,
+            "repeats": 5
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Book averages over 100 repetitions (chapter README)."
+    },
+    "ch13.example_13_1_policy_gradient": {
+      "chapter": 13,
+      "fidelity": "illustrative",
+      "label": "Example 13.1 policy-gradient comparison",
+      "outputs": [
+        "example_13_1_policy_gradient_demo.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "7aebd0497885d6a0",
+          "png_sha256": {
+            "example_13_1_policy_gradient_demo.png": "b1c6c7783905ddf9508caa18f28a38504cd5f2decb7347d21290ba406da27b0f"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "episodes": 200,
+            "runs": 30
+          },
+          "status": "asset-preserved"
+        }
+      },
+      "source": "Legacy illustrative PNG: original episode count/title are not reproducible."
+    },
+    "ch13.fig_13_1": {
+      "chapter": 13,
+      "fidelity": "illustrative",
+      "label": "Fig. 13.1 short corridor value",
+      "outputs": [
+        "fig_13_1_short_corridor_value.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "2c13142b176a122c",
+          "png_sha256": {
+            "fig_13_1_short_corridor_value.png": "314062ed275d0e551819b247367777b700420ff35e55587d072a362632e70834"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "n_mc": 2000
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": ""
+    },
+    "ch13.fig_13_2": {
+      "chapter": 13,
+      "fidelity": "illustrative",
+      "label": "Fig. 13.2 REINFORCE short corridor",
+      "outputs": [
+        "fig_13_2_reinforce_short_corridor.png"
+      ],
+      "scales": {
+        "quick": {
+          "cache_key": "0a90b1e397b9fb1b",
+          "png_sha256": {
+            "fig_13_2_reinforce_short_corridor.png": "7ab4e88d8ab2a90a740191334f116bde4e9167312d018ddc0ab32b7821c6a8a1"
+          },
+          "seeds": [
+            0
+          ],
+          "settings": {
+            "episodes": 800
+          },
+          "status": "verified-quick"
+        }
+      },
+      "source": "Book figure identity/settings unverified; illustrative."
+    }
+  },
+  "version": 1
+}

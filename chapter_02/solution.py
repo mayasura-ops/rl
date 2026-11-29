@@ -1677,6 +1677,183 @@ def run_gradient_bandit_experiment(
     return results
 
 
+_PARAMETER_EPSILONS = (1 / 128, 1 / 64, 1 / 32, 1 / 16, 1 / 8, 1 / 4)
+_PARAMETER_UCB_C = (1 / 32, 1 / 16, 1 / 8, 1 / 4, 1 / 2, 1.0, 2.0, 4.0)
+_PARAMETER_GRADIENT_ALPHAS = (1 / 32, 1 / 16, 1 / 8, 1 / 4, 1 / 2, 1.0, 2.0, 4.0)
+_PARAMETER_Q0 = (1 / 4, 1 / 2, 1.0, 2.0, 4.0)
+_PARAMETER_SEED_STRIDE = 1009
+_PARAMETER_PARAM_BLOCK = 3_000_000
+_PARAMETER_BLOCK = 1_000_000_000
+
+
+def _parameter_study_gradient_trial(
+    k: int,
+    steps: int,
+    alpha: float,
+    trial_seed: int,
+    avg_r: np.ndarray,
+) -> None:
+    """Add one gradient-bandit trial to a parameter-study reward sum.
+
+    The parameter study in Fig. 2.6 uses the same stationary 10-armed testbed
+    as the other algorithms (q*(a) ~ N(0, 1)); the gradient rule itself is
+    Algorithm 2.5 with the sample-average reward baseline.
+
+    Book: Sutton & Barto (2nd ed.), Figure 2.6 (Chapter 2).
+    """
+    rng = np.random.default_rng(trial_seed)
+    bandit = BanditProblem(k=k, seed=trial_seed)
+    preferences = np.zeros(k, dtype=np.float64)
+    reward_bar = 0.0
+    for t in range(steps):
+        probs = _softmax_probs(preferences)
+        action = int(rng.choice(k, p=probs))
+        reward = bandit.step(action)
+        avg_r[t] += reward
+        one_hot = np.zeros(k, dtype=np.float64)
+        one_hot[action] = 1.0
+        preferences += alpha * (reward - reward_bar) * (one_hot - probs)
+        reward_bar += (reward - reward_bar) / (t + 1)
+
+
+def run_parameter_study(
+    k: int = 10,
+    steps: int = 1000,
+    runs: int = 200,
+    seed: int = 0,
+):
+    """Parameter study of the chapter's bandit algorithms (Fig. 2.6).
+
+    Each point is the average reward over the first ``steps`` steps, averaged
+    over independent 10-armed testbed runs.  The book varies the parameters by
+    factors of two and uses a logarithmic horizontal axis; the exact parameter
+    ranges below follow the plotted points in Fig. 2.6.
+
+    Book: Sutton & Barto (2nd ed.), Figure 2.6 (Chapter 2).
+
+    Args:
+        k: Number of arms in the testbed.
+        steps: Number of steps averaged for each parameter value.
+        runs: Independent testbed runs per parameter value.
+        seed: Base seed for reproducible runs.
+
+    Returns:
+        Mapping from algorithm name to ``parameters`` and ``average_reward``.
+    """
+    if runs <= 0:
+        raise ValueError("runs must be positive")
+
+    def run_seed(algorithm: int, parameter: int, run: int) -> int:
+        return (
+            seed
+            + algorithm * _PARAMETER_BLOCK
+            + parameter * _PARAMETER_PARAM_BLOCK
+            + run * _PARAMETER_SEED_STRIDE
+        )
+
+    results = {}
+
+    epsilon_rewards = []
+    for p_idx, epsilon in enumerate(_PARAMETER_EPSILONS):
+        avg_r, _ = _average_testbed_runs(
+            k, steps, runs,
+            lambda r, p_idx=p_idx: run_seed(0, p_idx, r),
+            _epsilon_greedy_selector(epsilon),
+            0.0,
+            None,
+        )
+        epsilon_rewards.append(float(np.mean(avg_r / runs)))
+    results["epsilon-greedy"] = {
+        "parameters": np.asarray(_PARAMETER_EPSILONS, dtype=np.float64),
+        "average_reward": np.asarray(epsilon_rewards, dtype=np.float64),
+    }
+
+    ucb_rewards = []
+    for p_idx, c in enumerate(_PARAMETER_UCB_C):
+        avg_r, _ = _average_testbed_runs(
+            k, steps, runs,
+            lambda r, p_idx=p_idx: run_seed(1, p_idx, r),
+            _ucb_experiment_selector("ucb", c, 0.1),
+            0.0,
+            None,
+        )
+        ucb_rewards.append(float(np.mean(avg_r / runs)))
+    results["UCB"] = {
+        "parameters": np.asarray(_PARAMETER_UCB_C, dtype=np.float64),
+        "average_reward": np.asarray(ucb_rewards, dtype=np.float64),
+    }
+
+    gradient_rewards = []
+    for p_idx, alpha in enumerate(_PARAMETER_GRADIENT_ALPHAS):
+        avg_r = np.zeros(steps, dtype=np.float64)
+        for run in range(runs):
+            _parameter_study_gradient_trial(
+                k, steps, alpha, run_seed(2, p_idx, run), avg_r
+            )
+        gradient_rewards.append(float(np.mean(avg_r / runs)))
+    results["gradient bandit"] = {
+        "parameters": np.asarray(_PARAMETER_GRADIENT_ALPHAS, dtype=np.float64),
+        "average_reward": np.asarray(gradient_rewards, dtype=np.float64),
+    }
+
+    optimistic_rewards = []
+    for p_idx, q_init in enumerate(_PARAMETER_Q0):
+        avg_r, _ = _average_testbed_runs(
+            k, steps, runs,
+            lambda r, p_idx=p_idx: run_seed(3, p_idx, r),
+            _epsilon_greedy_selector(0.0),
+            q_init,
+            0.1,
+        )
+        optimistic_rewards.append(float(np.mean(avg_r / runs)))
+    results["greedy, optimistic init"] = {
+        "parameters": np.asarray(_PARAMETER_Q0, dtype=np.float64),
+        "average_reward": np.asarray(optimistic_rewards, dtype=np.float64),
+    }
+    return results
+
+
+def plot_figure_2_6(
+    save_path: str | None = None,
+    show: bool = False,
+    runs: int = 200,
+    seed: int = 0,
+):
+    """Fig 2.6: parameter study of the chapter's bandit algorithms.
+
+    Book: Sutton & Barto (2nd ed.), Figure 2.6 (Chapter 2).
+
+    Args:
+        save_path: If set, save the figure to this path.
+        show: If True, call ``plt.show()``.
+        runs: Independent testbed runs per parameter value.
+        seed: Base seed for reproducible runs.
+    """
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    results = run_parameter_study(runs=runs, seed=seed)
+    fig, ax = plt.subplots(figsize=(8.0, 5.0))
+    for label, data in results.items():
+        ax.plot(data["parameters"], data["average_reward"], "o-",
+                markersize=3.5, linewidth=1.3, label=label)
+    ax.set_xscale("log", base=2)
+    ax.set_xlabel(r"Parameter ($\epsilon$, $c$, $\alpha$, or $Q_0$; log scale)")
+    ax.set_ylabel("Average reward over first 1,000 steps")
+    ax.set_title("S&B (2nd ed.), Fig. 2.6: parameter study of bandit algorithms")
+    ax.grid(True, which="both", alpha=0.25)
+    ax.legend(fontsize=8)
+    fig.tight_layout()
+    if save_path is not None:
+        fig.savefig(save_path, dpi=150, bbox_inches="tight")
+    if show:
+        plt.show()
+    else:
+        plt.close(fig)
+    return fig, ax
+
+
 def plot_figure_2_1(save_path: str | None = None, show: bool = False, seed: int = 0):
     """Fig 2.1: An example bandit problem (10-armed testbed), Sec. 2.3.
 

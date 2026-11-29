@@ -43,6 +43,9 @@ uv.lock
 # Root utility scripts and local-only artifacts (never publish)
 check_*.py
 test_*.py
+extract_chapters.py
+verify_chapters.py
+chapter_*/chapter_*.pdf
 write_state.py
 verify_package.py
 feedback.txt
@@ -63,3 +66,20 @@ Thumbs.db
 # Re-include chapter-local test suites (must come after `test_*.py` above).
 !chapter_*/tests/
 !chapter_*/tests/*.py
+
+# Figure regeneration infrastructure (shared runner, manifest, its tests).
+!config/
+config/*
+!config/figure_settings.json
+!config/figure_inventory.json
+!scripts/
+scripts/*
+!scripts/figure_scale.py
+!tests/
+tests/*
+!tests/test_rl_envs.py
+!tests/test_figure_scale.py
+!tests/test_figure_inventory.py
+
+# Generated figure caches: per-seed NPZ chunks and staged book-scale candidates.
+chapter_*/figures/.cache/

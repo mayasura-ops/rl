@@ -23,6 +23,12 @@ API reproduces an algorithm when it only illustrates part of it.
 | Ch 8 §8.7 ex 8.6 | RTDP vs value iteration on a racetrack | `chapter_08/rtdp.py` using the shared `rl_envs.racetrack` |
 | Ch 8 figures | Verified Fig. 8.3/8.4/8.7–8.10; blocking & shortcut as `example_8_2_*`/`example_8_3_*` (not Fig. 8.5/8.6); Examples 8.4–8.6 | `chapter_08/figures/generate_figures.py` |
 | Ch 9 figs 9.1/9.2/9.5/9.10 | Reduced-scale reproductions | `chapter_09/figure_experiments.py`, `chapter_09/figures/generate_figures.py` |
+| Ch 2 fig 2.6 | Parameter study of ε-greedy, UCB, gradient bandit and optimistic greedy (1000-step average reward, factors-of-two parameter grids) | `chapter_02.solution.run_parameter_study` / `plot_figure_2_6`, `ch02.fig_2_6_parameter_study` |
+| Ch 4 fig 4.1 | Iterative policy evaluation on the 4×4 gridworld (k=0/1/2/3/10/∞ values and all greedy actions) | `chapter_04.solution.small_gridworld_values` / `plot_figure_4_1`, `ch04.fig_4_1_policy_evaluation` |
+| Ch 9 figs 9.3/9.4/9.13 | Fourier cosine and Gaussian RBF basis functions from the printed formulas | `chapter_09.figure_experiments.figure_9_3_data` / `figure_9_4_data` / `figure_9_13_data`, `ch09.fig_9_3` / `ch09.fig_9_4` / `ch09.fig_9_13` |
+| Ch 9 fig 9.8 | Coarse-coding feature-width learning curves (~50 interval features, α=0.2/n, 10–10240 examples; widths illustrative) | `chapter_09.figure_experiments.figure_9_8_data`, `ch09.fig_9_8` |
+| Ch 9 fig 9.11 | Tile-coding generalization patterns for displacement vectors (1,1) and (1,3) | `chapter_09.figure_experiments.figure_9_11_data`, `ch09.fig_9_11` |
+| All numbered figures | 104-entry tracked inventory with PDF page/caption and one-line descope reasons | `config/figure_inventory.json`, `tests/test_figure_inventory.py` |
 | Ch 10 figs 10.1–10.5 | Reduced-scale reproductions, incl. n-step semi-gradient Sarsa | `chapter_10/figure_experiments.py`, `chapter_10/figures/generate_figures.py` |
 | Ch 11 figs 11.2/11.6/11.7 | Expected-update Baird-star reproductions (TDC, emphatic TD) | `chapter_11/figure_experiments.py`, `chapter_11/figures/generate_figures.py` |
 | Ch 12 figs 12.3/12.6/12.8/12.10/12.11/12.14 | Reduced-scale reproductions | `chapter_12/figure_experiments.py`, `chapter_12/figures/generate_figures.py` |
@@ -31,6 +37,14 @@ API reproduces an algorithm when it only illustrates part of it.
 ---
 
 ## Descoped items (with justification)
+
+All **54 descoped numbered figures** are enumerated in
+`config/figure_inventory.json` with their PDF page, extracted caption and a
+one-line reason. They fall into these classes: architecture/backup/neural
+schematics (no axis or numeric data), external experimental/case-study plots
+(no raw data or settings in the text), mazes/tasks whose coordinates are not
+printed, and the Chapter 14 TD-model figures whose exact stimulus timing or
+microstimulus representation is not executable from the printed text.
 
 ### Chapter 5 — Monte Carlo Methods
 
@@ -99,31 +113,48 @@ Documented per chapter in `chapter_XX/README.md`. Summary:
   in phase 1 (the opposite of the book), so those outputs are named
   `example_8_2_*`/`example_8_3_*` and are never cited as Fig. 8.5/8.6.
   Example 8.6 uses a small racetrack (707 states) rather than the book's 9,115.
-- Ch 9/10/11: figure identities verified from the local PDF, but all
-  reproductions use reduced scales (100 vs 1000 random-walk states, fewer
-  Mountain Car episodes, 20k vs 2M access-control steps). Baird-counterexample
-  panels use expected (full-distribution) updates rather than the book's
-  sampled transitions; the expected semi-gradient TD update here is stable,
-  while the DP-style expected update diverges — only the latter reproduces
-  the book's instability panel.
-- Ch 12: reduced-scale random-walk and Mountain Car experiments (5 repetitions
-  vs 100). Fig. 12.14 reproduces only two of the book's four panels; the
-  Cart/Pole and Puddle World panels are empty with an explicit notice. Earlier
+- Ch 9/10/11: figure identities verified from the local PDF. At `book` scale
+  the 1000-state walk (Figs. 9.1/9.2/9.5/9.10) and 2M-step access-control
+  experiment (Fig. 10.5) use the printed values; episode counts are not
+  printed and remain repository settings. The default `quick` scale uses 100
+  walk states and 20k steps. Baird-counterexample panels use expected
+  (full-distribution) rather than sampled updates, so they stay illustrative;
+  the expected semi-gradient TD update here is stable, while the DP-style
+  expected update diverges — only the latter reproduces the book's
+  instability panel.
+- Ch 12: at `book` scale the random-walk figures use the printed 100
+  repetitions; `quick` uses 5. Mountain Car settings are not printed.
+  Fig. 12.14 reproduces only two of the book's four panels; the Cart/Pole and
+  Puddle World panels are empty with an explicit notice. Earlier
   formula-generated stand-ins were removed — no fabricated data is plotted.
-- Ch 3/4/5/6/7/9/10/11/13: reduced episode/run counts; figures are labeled
-  illustrative where exact book settings are unavailable.
+- Ch 3/4/5/6/7/8/11/13 (and Ch 6 Fig. 6.6): run counts or task definitions are
+  not printed (or are ambiguous, e.g. Ch 6 §"50,000/10"), so figures stay
+  labelled illustrative at every scale. The `fidelity`, `source` and per-scale
+  settings for each figure are recorded in `config/figure_settings.json`.
+- Axis scales: all 74 committed figure PNGs have an `axis_audit` record in the
+  same manifest. Ch 10 Figs. 10.2/10.3 (log y, 100/200/400/1000 ticks, x to
+  500, 100-run average) and Fig. 10.4 (log α, 100-run average of the first 50
+  episodes) now carry the book's printed scale at `book` scale; their staged
+  candidates were visually compared with the PDF and applied after explicit
+  sign-off. Other charts keep their scales with a
+  recorded rationale — notably Ch 12's clipped RMS axis (the repo's
+  high-α curves diverge) and Ch 13 panels whose plotted quantity differs from
+  the book's reward curves. No committed PNG was replaced without review.
+  Applied PNGs are byte-identical to the reviewed staged candidates.
 
 ## Verification
 
 - `python -m pytest -q` — run from the repository root: **678 passed**, including
   all chapter-local test suites (now tracked in Git) and the shared `rl_envs`
   tests. A fresh checkout from tracked files only passes the same suite.
-- `python chapter_XX/figures/generate_figures.py` — regenerate a chapter's PNGs.
-  Every generator uses absolute paths and is independent of the working directory.
-  All ten generators were rerun after the readability refactor: only
-  `fig_6_10_stochastic_wind.png` and `fig_8_4_policies.png` differ from the
-  committed versions, and both change again on a second identical run — they
-  are unseeded illustrative plots, not regressions.
+- `python chapter_XX/figures/generate_figures.py` — regenerate a chapter's PNGs
+  at `quick` scale. `--scale smoke|book`, `--only`, `--jobs` and `--refresh`
+  are available on every generator (see `scripts/figure_scale.py`). All eleven
+  generators were rerun: only `fig_6_10_stochastic_wind.png` and
+  `fig_8_4_policies.png` differ from the committed versions, and both change
+  again on a second identical run — they are unseeded illustrative plots, not
+  regressions. `python scripts/figure_scale.py --audit` verifies that every
+  tracked PNG has a manifest settings/seed/status entry.
 - `python -m ruff check .` — clean under the tracked `ruff.toml` (real defects:
   undefined names, unused imports/variables, import order, whitespace). The
   stricter untracked `pyproject.toml` profile is not used for the public repo.

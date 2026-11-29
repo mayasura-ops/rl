@@ -28,6 +28,18 @@ tabular Q-learning on small MDPs.
   (`run_descending_bonus_bandit`, `q_learning_descending_bonus`), small MDP
   (`make_small_gridworld`)
 
+## Figures
+
+- `figures/fig_2_6_parameter_study.png` — book Fig. 2.6 parameter study:
+  average reward over the first 1000 steps for ε-greedy, UCB, gradient bandit
+  and greedy with optimistic initialization. Implemented by
+  `run_parameter_study` / `plot_figure_2_6` and registered as
+  `ch02.fig_2_6_parameter_study` in `config/figure_settings.json`. The book
+  prints the parameter grids and averaging window; the number of independent
+  runs is a repository setting (quick=200, book=2000). Regenerate with
+  `python chapter_02/figures/generate_figures.py`. Figs. 2.1–2.5 remain legacy
+  committed assets.
+
 ## Book Reference
 - Section 2.2: The k-armed bandit problem; Section 2.3: Action values and sample averages / ε-greedy;
   Section 2.4: Incremental implementation / non-stationary step sizes; Section 2.5: Tracking a
