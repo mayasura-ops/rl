@@ -162,13 +162,202 @@ Shared environments and agents reused across chapters live in the tracked `rl_en
 
 Plot-generating helpers (e.g. `plot_*` / `figure_*` functions) are provided in the chapter implementation modules where applicable. They save figures when called with a `save_path` and include docstring/comments referencing the relevant Sutton & Barto (2nd ed.) sections/figures and any simplifications.
 
+## Notebooks (Chapter 2 pilot)
+
+Chapter 2 is the pilot for self-contained Jupyter notebooks that become the
+authoritative learning artifacts for a chapter. Layout:
+
+- `notebooks/environments/bandit_testbed.ipynb` — the k-armed testbed, with
+  **Fig. 2.1** inline.
+- `notebooks/chapter_02/bandits.ipynb` — each algorithm described and implemented
+  inline, with **Figs. 2.2, 2.3 and 2.5** created immediately after the algorithm
+  they demonstrate.
+- `notebooks/chapter_02/comparison.ipynb` — cross-algorithm comparisons and
+  parameter studies: **Figs. 2.4 and 2.6**.
+- `notebooks/chapter_02/legacy_tests/` — the archived, no-longer-primary
+  `chapter_02/tests/` suite (imports `chapter_02.solution` for reference only).
+
+**Chart placement rule:** a chart demonstrating a single algorithm is created
+inline in that algorithm's notebook section; a chart that compares algorithms or
+sweeps parameters goes in `comparison.ipynb`. There is deliberately no standalone
+`figures.ipynb`. Notebooks are self-contained inline copies (no imports from
+`chapter_02` or `rl_envs`) and are the source of truth going forward; the older
+`chapter_02/*.py` files remain for the root test suite and are allowed to drift.
+Inline notebook charts are rendered in committed outputs, are demonstrations
+rather than byte-identical reproductions, and write **no PNG files** — they are
+therefore outside the `figure_scale.py --audit` manifest (the "every committed
+figure PNG" statement above applies only to PNGs under `chapter_*/figures/`).
+A few extra charts illustrate agent executions (non-stationary drift,
+contextual-bandit learning, gridworld Q-learning progress and an exploration-rule
+comparison); they are labelled "illustrative (not a book figure)", follow the same
+placement rule and are not registered in the figure manifest. The notebooks also
+carry the numbered pseudocode from `chapter_02/pseudocode.py` as markdown cells
+and explain every function parameter inline, so no cross-references into the
+`.py` files are needed to read them.
+
+Smoke check (manual; the repository has no CI):
+
+```bash
+bash scripts/run_notebooks.sh           # non-destructive: outputs to a temp dir
+bash scripts/run_notebooks.sh --inplace # intentionally refresh committed outputs
+```
+
+Every notebook uses the `python3` kernel and is executed with
+`jupyter nbconvert --execute` (invoked as `python -m nbconvert` so it works even
+when the Jupyter scripts are not on `PATH`); the script stops at the first error.
+
+## Notebooks (Chapter 1)
+
+Chapter 1 (book Ch. 1, "What is Reinforcement Learning?") follows the same
+self-contained notebook pattern:
+
+- `notebooks/environments/gridworld.ipynb` — the §1.3 4×4 gridworld inline, one
+  seeded episode, and **Fig. 1.2** as an inline book-labelled diagram/schematic.
+- `notebooks/chapter_01/introduction.ipynb` — the six core concepts, Exercises
+  1.1–1.5 with short worked answers, the three numbered pseudocode blocks from
+  `chapter_01/pseudocode.py` (each with its two markdown explanation cells), a
+  §4.1 value-iteration preview, and two illustrative charts (a seeded episode
+  trace and discounted return vs γ for one fixed trajectory).
+- `notebooks/chapter_01/comparison.ipynb` — a seeded random-vs-hand-coded return
+  comparison and a γ sweep. These are non-book comparisons and live here rather
+  than inline with the environment.
+- `notebooks/chapter_01/legacy_tests/` — the archived `chapter_01/tests/` suite
+  (reference only). The root `tests/` suite is unchanged.
+
+**Figures, chart rule and source of truth.** Fig. 1.2 is a book *diagram*: it
+keeps the label "Sutton & Barto (2nd ed.), Fig. 1.2" and is rendered as an inline
+schematic, since the book prints no numeric data for it. Every other chart is
+titled "Illustrative (not a book figure)". A chart demonstrating one environment
+or algorithm is created inline in that section; parameter studies and
+multi-policy comparisons go in `comparison.ipynb`. All charts are rendered inline
+in committed notebook outputs: **no PNG files** are written, no
+`config/figure_settings.json` entries are added, and `scripts/figure_scale.py` is
+unchanged — the audit above still applies only to `chapter_*/figures/` PNGs. The
+notebooks are self-contained inline copies (no imports from `chapter_01` or
+`rl_envs`) and are the authoritative learning artifacts; the `chapter_01/*.py`
+files remain for the root test suite and are allowed to drift. There is
+deliberately no standalone `figures.ipynb`. Use the smoke check from the previous
+section to re-execute all notebooks.
+
+## Notebooks (Chapter 3)
+
+Chapter 3 (book Ch. 3, "Finite Markov Decision Processes") follows the same
+self-contained notebook pattern:
+
+- `notebooks/environments/finite_mdp.ipynb` — the inline `FiniteMDP`, the
+  recycling-robot and 5×5 gridworld factories, one seeded episode per task,
+  and **Fig. 3.3** (recycling robot) and **Fig. 3.5** (gridworld value panels)
+  rendered inline. Fig. 3.5 keeps its "illustrative panel" label.
+- `notebooks/chapter_03/mdp_foundations.ipynb` — Algorithms 3.1–3.4 (MDP
+  definition, returns, softmax policy and Bellman backups/exact solves) with
+  verbatim numbered pseudocode, worked Exercise 3.1/3.4/3.5/3.7/3.9/3.10/3.11/
+  3.12/3.13/3.14/3.16 writeups, self-checks, and two illustrative charts
+  (softmax probability vs temperature, Bellman-residual decay).
+- `notebooks/chapter_03/comparison.ipynb` — illustrative comparisons of
+  iterative policy evaluation vs value iteration on the 5×5 gridworld
+  (policy agreement, value RMSE, iteration counts) and a γ sweep.
+- `notebooks/chapter_03/legacy_tests/` — the archived `chapter_03/tests/`
+  suite (reference only). The root `tests/` suite is unchanged.
+
+**Figures, chart rule and source of truth.** Book figures 3.3 and 3.5 keep the
+"Sutton & Barto (2nd ed.), Fig. X.Y" label and live only in the environment
+notebook; all comparison and parameter-sweep charts are titled
+"Illustrative (not a book figure)" and live in `comparison.ipynb` or beside the
+single algorithm they demonstrate. Everything is rendered inline in committed
+outputs: **no PNG files, no `config/figure_settings.json` entries and no
+`scripts/figure_scale.py` changes**, so the audit above still applies only to
+`chapter_*/figures/` PNGs. The notebooks are self-contained inline copies (no
+imports from `chapter_03` or `rl_envs`) and are the authoritative learning
+artifacts; `chapter_03/*.py` files remain for the root test suite and may drift.
+There is deliberately no standalone `figures.ipynb`. Use the smoke check from
+the Chapter 2 section to re-execute all notebooks.
+
+## Notebooks (Chapter 4)
+
+Chapter 4 (book Ch. 4, "Dynamic Programming") follows the same self-contained
+notebook pattern:
+
+- `notebooks/environments/dp_tasks.ipynb` — the inline `JacksCarRentalMDP` with
+  exact Poisson tails, the gambler's chain and the small 4×4 gridworld, one
+  seeded transition per task, and **Fig. 4.2** (car-rental policy sequence and
+  value panels) rendered inline. Fig. 4.2 keeps its "illustrative
+  demonstration" label; the Exercise 4.5 parking-fee/free-shuttle variant is a
+  modification, not the book's Fig. 4.2 result.
+- `notebooks/chapter_04/dynamic_programming.ipynb` — Algorithms 4.1–4.4
+  (policy evaluation in-place/Jacobi, policy improvement, policy iteration,
+  value iteration) and Exercise 4.1 (gambler's problem), each with verbatim
+  numbered pseudocode, a plain-language explanation cell, inline
+  implementations, self-checks and "Try it yourself" cells; **Fig. 4.1** and
+  **Fig. 4.3** plus two illustrative charts (Bellman-error convergence and the
+  gambler's γ sensitivity) are rendered inline.
+- `notebooks/chapter_04/comparison.ipynb` — illustrative value-vs-policy
+  iteration (iterations and runtime vs threshold), an expected-vs-sampled
+  backup diagnostic, and the Exercise 4.5 modified car-rental comparison.
+- `notebooks/chapter_04/legacy_tests/` — the archived `chapter_04/tests/`
+  suite (reference only). The root `tests/` suite is unchanged.
+
+**Figures, chart rule and source of truth.** Book figures 4.1–4.3 keep the
+"Sutton & Barto (2nd ed.), Fig. X.Y" label; Figs. 4.2/4.3 stay illustrative per
+the chapter README, and cross-method or parameter-sweep charts are titled
+"Illustrative (not a book figure)". Everything is rendered inline in committed
+outputs: **no PNG files, no `config/figure_settings.json` entries and no
+`scripts/figure_scale.py` changes**, so the audit above still applies only to
+`chapter_*/figures/` PNGs. The notebooks are self-contained inline copies (no
+imports from `chapter_04` or `rl_envs`) and are the authoritative learning
+artifacts; `chapter_04/*.py` files remain for the root test suite and may
+drift. Jack's car rental runs at reduced sweeps, with book-scale settings
+documented in the notebooks. There is deliberately no standalone
+`figures.ipynb`. Use the smoke check from the Chapter 2 section to re-execute
+all notebooks.
+
+## Notebooks (Chapter 5)
+
+Chapter 5 (book Ch. 5, "Monte Carlo methods") follows the same self-contained
+notebook pattern:
+
+- `notebooks/environments/mc_tasks.ipynb` — the inline `BlackjackEnv`, a
+  **minimal inline copy** of `RacetrackEnv` (Exercises 5.8/5.9) and
+  `OneStateIsEnv` (Example 5.5), one seeded episode and return per task, plus
+  an illustrative racetrack trace. No book figure is owned here.
+- `notebooks/chapter_05/monte_carlo.ipynb` — Algorithms 5.1 (first-/every-visit
+  prediction), 5.3 (on-policy ε-greedy control), 5.4/5.5 (weighted and
+  ordinary importance sampling), Monte Carlo ES with the exploring-starts
+  flag, and Exercise 5.1. Each has verbatim numbered pseudocode, a
+  plain-language explanation cell, an inline implementation, self-checks and
+  a "Try it yourself" cell. **Fig. 5.1** (Blackjack value functions) and
+  **Fig. 5.2** (optimal policy/value) are rendered inline, together with an
+  illustrative learning curve and visit-count heatmap.
+- `notebooks/chapter_05/comparison.ipynb` — **Fig. 5.3** (importance-sampling
+  error) and **Fig. 5.4** (ordinary-IS instability) plus first-vs-every-visit
+  and weighted-vs-ordinary IS comparisons; ratios are logged and clipped and
+  the infinite-variance example is documented.
+- `notebooks/chapter_05/legacy_tests/` — the archived `chapter_05/tests/`
+  suite (reference only). The root `tests/` suite is unchanged.
+
+**Figures, chart rule and source of truth.** Book figures 5.1–5.4 keep the
+"Sutton & Barto (2nd ed.), Fig. X.Y" labels and remain illustrative
+demonstrations per the chapter README; extra charts are titled "Illustrative
+(not a book figure)". Everything is rendered inline in committed outputs:
+**no PNG files, no `config/figure_settings.json` entries and no
+`scripts/figure_scale.py` changes**, so the audit above still applies only to
+`chapter_*/figures/` PNGs. The notebooks are self-contained inline copies (no
+imports from `chapter_05` or `rl_envs`) and are the authoritative learning
+artifacts; `chapter_05/*.py` files remain for the root test suite and may
+drift. Episode counts are capped for the smoke run with book-scale settings
+documented in the notebooks. There is deliberately no standalone
+`figures.ipynb`. Use the smoke check from the Chapter 2 section to re-execute
+all notebooks.
+
 ## Installation
 
 Requires Python 3. Install dependencies from the repository root:
 
 ```bash
-pip install numpy pytest ruff matplotlib
+pip install numpy pytest ruff matplotlib jupyter nbconvert ipykernel
 ```
+
+`jupyter`, `nbconvert` and `ipykernel` are needed for the notebook smoke checks in
+the Notebooks sections above (Chapters 1–5).
 
 To reproduce experiment/example demonstration plots, also install `matplotlib`:
 
@@ -195,8 +384,9 @@ python -m ruff check chapter_XX/
 Examples:
 
 ```bash
-python -m pytest chapter_02/tests/ -v
-python -m pytest chapter_04/tests/ -v
+python -m pytest tests/ -v       # root suite (chapter_02/tests/ is now archived)
+python -m pytest notebooks/chapter_04/legacy_tests/ -v  # archived reference tests
+python -m pytest notebooks/chapter_05/legacy_tests/ -v  # archived reference tests
 python -m ruff check chapter_02/
 ```
 

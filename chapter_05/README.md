@@ -38,6 +38,36 @@ All are illustrative demonstrations, not pixel-identical redraws:
 - `figures/fig_5_3_importance_sampling.png` — Fig. 5.3: ordinary vs weighted IS MSE on one blackjack state
 - `figures/fig_5_4_ordinary_is_unstable.png` — Fig. 5.4: ordinary IS in the one-state example (10 runs, vectorized)
 
+## Notebooks
+
+The self-contained notebooks are now the authoritative learning artifacts.
+They paste in `BlackjackEnv`, a minimal inline copy of `RacetrackEnv` and
+`OneStateIsEnv`, and all algorithms; they import nothing from `chapter_05` or
+`rl_envs`, and there is deliberately no standalone `figures.ipynb`.
+
+- `../notebooks/environments/mc_tasks.ipynb` — the three inline tasks, one
+  seeded episode and return per task, and an illustrative racetrack trace.
+  No book figure is owned here.
+- `../notebooks/chapter_05/monte_carlo.ipynb` — Algorithms 5.1, 5.3–5.5,
+  Monte Carlo ES (exploring-starts flag) and Exercise 5.1, each with verbatim
+  numbered pseudocode, an explanation cell, inline code, self-checks and a
+  "Try it yourself" cell. **Fig. 5.1** and **Fig. 5.2** are rendered inline,
+  alongside an illustrative value-learning curve and visit-count heatmap.
+- `../notebooks/chapter_05/comparison.ipynb` — **Fig. 5.3** and **Fig. 5.4**,
+  first-vs-every-visit and weighted-vs-ordinary IS comparisons, with logged
+  and clipped ratios and the infinite-variance example.
+- `../notebooks/chapter_05/legacy_tests/` — the archived, no-longer-primary
+  `chapter_05/tests/` suite (reference only; root `tests/` is unchanged).
+
+**Figure map.** Fig. 5.1/5.2 → `monte_carlo.ipynb`; Fig. 5.3/5.4 →
+`comparison.ipynb`. Book figures keep the "Sutton & Barto (2nd ed.), Fig. X.Y"
+labels and the illustrative caveats above (reduced episode counts, altered
+episode seeds and a smaller racetrack); every other chart is labelled
+"Illustrative (not a book figure)". All charts are committed inline outputs:
+no new PNGs, no `config/figure_settings.json` entries and no changes to
+`scripts/figure_scale.py`. The `chapter_05/*.py` files remain for the root
+test suite and may drift from the notebooks.
+
 ## Book Reference
 - Section 5.1: MC prediction — two box algorithms (first-visit), every-visit variant
 - Section 5.3: Monte Carlo ES and the GPI pattern for MC control
@@ -76,10 +106,14 @@ All are illustrative demonstrations, not pixel-identical redraws:
 
 ## Quick Start
 ```bash
-python -m pytest chapter_05/tests/ -v
-python -m pytest
+# Notebook smoke check (non-destructive) and in-place refresh of outputs
+bash scripts/run_notebooks.sh
+bash scripts/run_notebooks.sh --inplace
+
+# Archived reference tests (moved to notebooks/chapter_05/legacy_tests/)
+python -m pytest notebooks/chapter_05/legacy_tests/ -v
+python -m pytest tests/ -q
 ruff check chapter_05/
-python scripts/run_quality_gates.py 05
 ```
 
 ---
