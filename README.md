@@ -348,6 +348,47 @@ documented in the notebooks. There is deliberately no standalone
 `figures.ipynb`. Use the smoke check from the Chapter 2 section to re-execute
 all notebooks.
 
+## Notebooks (Chapter 6)
+
+Chapter 6 (book Ch. 6, "Temporal-difference learning") follows the same
+self-contained notebook pattern:
+
+- `notebooks/environments/td_tasks.ipynb` — inline `RandomWalkEnv` with the
+  exact values of Example 6.2, `WindyGridWorld` in its standard, king's-moves
+  (9-action) and stochastic-wind variants, `CliffWalkingEnv` and
+  `MaximizationBiasMDP`; one seeded step/episode per task plus an illustrative
+  task map. No book figure is owned here.
+- `notebooks/chapter_06/td_prediction.ipynb` — Algorithm 6.1 (TD(0)), Algorithm
+  6.3 (TD(λ) with accumulating/replacing traces), constant-α MC, batch TD/MC
+  (Example 6.3) and Exercise 6.1. Each has verbatim numbered pseudocode, a
+  plain-language explanation cell, an inline implementation, self-checks and
+  a "Try it yourself" cell, plus an illustrative single-run value trajectory.
+- `notebooks/chapter_06/td_control.ipynb` — Sarsa (Algorithm 6.4), Q-learning
+  (Algorithm 6.2), Expected Sarsa and Double Q-learning, with **Figs. 6.3,
+  6.4, 6.7, 6.9 and 6.10** rendered inline under their example sections and an
+  illustrative episode-length curve. Each windy-gridworld caption names the
+  standard, king's-moves or stochastic-wind variant.
+- `notebooks/chapter_06/comparison.ipynb` — **Fig. 6.2** (batch TD vs MC), the
+  averaged Example 6.2 TD-vs-MC study, **Fig. 6.6** (α sweep of Sarsa /
+  Q-learning / Expected Sarsa on cliff walking), and an illustrative cliff
+  reward comparison. Reduced run counts versus book-scale settings are
+  documented in each chart's interpretation paragraph.
+- `notebooks/chapter_06/legacy_tests/` — the archived `chapter_06/tests/`
+  suite (reference only). The root `tests/` suite is unchanged.
+
+**Figures, chart rule and source of truth.** Book figures keep the
+"Sutton & Barto (2nd ed.), Fig. X.Y" label; extra charts are titled
+"Illustrative (not a book figure)". Everything is rendered inline in committed
+outputs: **no PNG files, no `config/figure_settings.json` entries and no
+`scripts/figure_scale.py` changes**, so the audit above still applies only to
+`chapter_*/figures/` PNGs. The notebooks are self-contained inline copies (no
+imports from `chapter_06` or `rl_envs`) and are the authoritative learning
+artifacts; `chapter_06/*.py` files remain for the root test suite and may
+drift. Episode/run counts are capped for the smoke run with book-scale
+settings documented in the notebooks. There is deliberately no standalone
+`figures.ipynb`. Use the smoke check from the Chapter 2 section to re-execute
+all notebooks.
+
 ## Installation
 
 Requires Python 3. Install dependencies from the repository root:
@@ -357,7 +398,7 @@ pip install numpy pytest ruff matplotlib jupyter nbconvert ipykernel
 ```
 
 `jupyter`, `nbconvert` and `ipykernel` are needed for the notebook smoke checks in
-the Notebooks sections above (Chapters 1–5).
+the Notebooks sections above (Chapters 1–6).
 
 To reproduce experiment/example demonstration plots, also install `matplotlib`:
 
@@ -387,6 +428,7 @@ Examples:
 python -m pytest tests/ -v       # root suite (chapter_02/tests/ is now archived)
 python -m pytest notebooks/chapter_04/legacy_tests/ -v  # archived reference tests
 python -m pytest notebooks/chapter_05/legacy_tests/ -v  # archived reference tests
+python -m pytest notebooks/chapter_06/legacy_tests/ -v  # archived reference tests
 python -m ruff check chapter_02/
 ```
 
