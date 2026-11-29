@@ -8,8 +8,8 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 
-# Book / copyrighted artifacts (keep local, never track)
-Barto_Sutton_Book.pdf
+# Book-derived chapter extracts (keep local, never track)
+# The original book PDF is tracked verbatim for source/attribution.
 RL_book_djvu.txt
 chapters/
 

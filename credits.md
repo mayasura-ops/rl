@@ -5,6 +5,8 @@ Copyright © 2018, 2020 Richard S. Sutton and Andrew G. Barto
 License: Creative Commons Attribution-NonCommercial-NoDerivs 2.0 Generic (CC BY-NC-ND 2.0)
 License URL: http://creativecommons.org/licenses/by-nc-nd/2.0/
 
+The original book PDF (Barto_Sutton_Book.pdf) is included verbatim in this repository under the CC BY-NC-ND 2.0 terms.
+
 All chapter PDFs extracted from the original PDF are reproduced under the same CC BY-NC-ND 2.0 terms.
 
 Attribution inventory

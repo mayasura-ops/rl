@@ -203,5 +203,6 @@ python -m ruff check chapter_02/
 ## Legal and attribution
 
 - Repository code is original and released under the MIT License (see [license.md](license.md)).
+- The original book PDF (`Barto_Sutton_Book.pdf`) is included verbatim under CC BY-NC-ND 2.0.
 - Book-derived content, including the extracted chapter PDFs, is derived from Sutton & Barto, *Reinforcement Learning: An Introduction*, 2nd ed., and is licensed under CC BY-NC-ND 2.0 (see [credits.md](credits.md)).
 - The chapter PDFs are git-ignored and intended for local/research use; they include a prepended credit page identifying the source book, authors, license, and source pages.
