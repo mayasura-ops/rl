@@ -389,6 +389,53 @@ settings documented in the notebooks. There is deliberately no standalone
 `figures.ipynb`. Use the smoke check from the Chapter 2 section to re-execute
 all notebooks.
 
+## Notebooks (Chapter 10)
+
+Chapter 10 (book Ch. 10, "On-policy Control with Approximation") follows the
+same self-contained notebook pattern:
+
+- `notebooks/environments/control_tasks.ipynb` — inline `MountainCarEnv` and
+  `AccessControlQueue` with their position/velocity bounds, gravity/thrust
+  constants, queue capacities, arrival probabilities and `+8`/`+1` service
+  rewards; one seeded transition sequence per task plus an illustrative
+  queue trace. No book figure is owned here.
+- `notebooks/chapter_10/control_with_approximation.ipynb` — Book Step 10.1
+  (Algorithm 10.1, episodic semi-gradient Sarsa with tile coding) and
+  Book Steps 10.2/10.3 (average-reward differential Sarsa), each with
+  verbatim numbered pseudocode and a plain-language explanation before the
+  code; owns **Sutton & Barto (2nd ed.), Fig. 10.1** (cost-to-go) plus the
+  Example 10.1 and 10.2 charts, both labelled "Illustrative (not a book
+  figure)".
+- `notebooks/chapter_10/comparison.ipynb` — owns **Sutton & Barto (2nd ed.),
+  Fig. 10.2** (α sweep), **Fig. 10.3** (n = 1 vs 8), **Fig. 10.4** (α × n
+  grid) and **Fig. 10.5** (access-control policy/value study). Fig. 10.5's
+  book setting of **2,000,000 steps is explicitly reduced** to 4,000 here;
+  the 100-run averaging and log axes of Figs. 10.2–10.4 are likewise reduced.
+- `notebooks/chapter_10/legacy_tests/` — the archived `chapter_10/tests/`
+  suite (reference only). The root `tests/` suite is unchanged.
+
+**Figures, chart rule and source of truth.** Numbered book figures keep the
+"Sutton & Barto (2nd ed.), Fig. X.Y" label in the notebook title and live only
+in the notebook named above; all other charts are labelled "Illustrative (not
+a book figure)". Charts are inline in committed outputs: **no PNG files, no
+`config/figure_settings.json` entries and no `scripts/figure_scale.py`
+changes**. These notebooks are self-contained inline copies (no imports from
+`chapter_10` or `rl_envs`) and are the authoritative learning artifacts;
+`chapter_10/*.py` remain for the root test suite and may drift. Reruns are
+seeded by the central `SEED / RUNS / STEPS / SCALE` block; book-scale figures
+are documented but capped for smoke runs. `bash scripts/run_notebooks.sh`
+re-executes **every** notebook, so back up other chapters' outputs before
+using `--inplace`. There is deliberately no standalone `figures.ipynb`.
+
+**Smoke Quick Start.**
+
+```bash
+bash scripts/run_notebooks.sh                  # non-destructive; temp outputs
+bash scripts/run_notebooks.sh --inplace        # intentionally refresh outputs
+python scripts/figure_scale.py --audit
+python -m pytest tests/ -q
+```
+
 ## Installation
 
 Requires Python 3. Install dependencies from the repository root:
@@ -398,7 +445,7 @@ pip install numpy pytest ruff matplotlib jupyter nbconvert ipykernel
 ```
 
 `jupyter`, `nbconvert` and `ipykernel` are needed for the notebook smoke checks in
-the Notebooks sections above (Chapters 1–6).
+the Notebooks sections above (Chapters 1–10).
 
 To reproduce experiment/example demonstration plots, also install `matplotlib`:
 
