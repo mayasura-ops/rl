@@ -712,6 +712,57 @@ python scripts/figure_scale.py --audit
 python -m pytest tests/ -q
 ```
 
+## Notebooks (Chapter 15)
+
+Chapter 15 (book Ch. 15, "Neuroscience") follows the same self-contained
+notebook pattern:
+
+- `notebooks/environments/dopamine.ipynb` — the inline cue/reward trial
+  sequence, ITI/CSC model state, `reward_indicators`, `cue_reward_trial`,
+  `_run_and_summarize_trial` and `simulate_conditioning`; one seeded trial
+  with its reward prediction error. No book figure is owned here.
+- `notebooks/chapter_15/dopamine_models.ipynb` — Algorithm 15.1
+  (`PhasicDopamineModel`, TD-error Eqs. 14.4–14.6) and Algorithm 15.2
+  (`simulate_conditioning_trace`, acquisition/extinction/reacquisition), each
+  preceded by its verbatim numbered pseudocode and a plain-language
+  explanation. Owns the chapter's simplified **Sutton & Barto (2nd ed.),
+  Fig. 15.5** (phasic dopamine / TD error) rendered inline under the model
+  with biological-simplification caveats, plus an illustrative δ(t) heatmap,
+  reward-time raster and conditioning trace. Theory-only topics stay descoped
+  with a link to the chapter's Scope.
+- `notebooks/chapter_15/comparison.ipynb` — TD-error traces for rewarded vs
+  omitted-reward trials and for early vs late training; every chart is
+  labelled "Illustrative (not a book figure)". No book figure is owned here.
+- `notebooks/chapter_15/legacy_tests/` — the archived `chapter_15/tests/`
+  suite (reference only). The root `tests/` suite is unchanged.
+
+**Figures, chart rule and source of truth.** The inline Fig. 15.5 panel keeps
+the book label attached to the chapter's simplified
+`fig_15_5_dopamine_td_error.png` demonstration and is an illustrative
+reconstruction, not a pixel-level reproduction; the printed Fig. 15.5 is an
+actor–critic ANN schematic with no numeric data. All behavioural data in
+these notebooks are **toy simulations, not experimental neuroscience**.
+Single-model and book-labelled charts live beside their algorithm, while
+condition comparisons live in `comparison.ipynb`. Every chart is rendered
+inline: **no PNG files, no `config/figure_settings.json` entries and no
+`scripts/figure_scale.py` changes**, so the audit above still applies only to
+`chapter_*/figures/` PNGs. The notebooks are self-contained inline copies (no
+imports from `chapter_15` or `rl_envs`) and are the authoritative learning
+artifacts; `chapter_15/*.py` remain for the root test suite and may drift.
+There is deliberately no standalone `figures.ipynb`. Re-execution is seeded
+by the central `SEED / RUNS / STEPS / SCALE` block with 20 states and 40–50
+trials; `bash scripts/run_notebooks.sh` re-executes **every** notebook, so
+back up other chapters' outputs before `--inplace`.
+
+**Smoke Quick Start.**
+
+```bash
+bash scripts/run_notebooks.sh                  # non-destructive; temp outputs
+bash scripts/run_notebooks.sh --inplace        # intentionally refresh outputs
+python scripts/figure_scale.py --audit
+python -m pytest tests/ -q
+```
+
 ## Installation
 
 Requires Python 3. Install dependencies from the repository root:
