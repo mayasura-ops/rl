@@ -389,6 +389,136 @@ settings documented in the notebooks. There is deliberately no standalone
 `figures.ipynb`. Use the smoke check from the Chapter 2 section to re-execute
 all notebooks.
 
+## Notebooks (Chapter 7)
+
+Chapter 7 (book Ch. 7, "n-step bootstrapping") follows the same self-contained
+notebook pattern:
+
+- `notebooks/environments/random_walk_19.ipynb` — the inline 19-state walk
+  (`A`..`S`, start `J`, terminal rewards −1/+1, exact values −0.9…+0.9), the
+  `_sample_walks` shared-walk sampler, one seeded walk and its return, and an
+  illustrative exact-value line. No book figure is owned here.
+- `notebooks/chapter_07/n_step_methods.ipynb` — Book Steps 7.1 (n-step TD
+  prediction), 7.2 (n-step Sarsa), 7.5 (n-step Tree Backup) and 12.2-acc
+  (Sarsa(λ)), each with verbatim numbered pseudocode, a plain-language
+  explanation, an inline implementation and self-checks; Exercises 7.1–7.8
+  are mapped honestly, with 7.4–7.8 marked theory-only. Two illustrative
+  charts (the n-step target sequence and an n-step Sarsa learning curve) are
+  rendered inline.
+- `notebooks/chapter_07/comparison.ipynb` — **Fig. 7.2** (RMS error vs α for
+  several n) and its shared-walk protocol, with the repository's α grid
+  (α = 0, 0.1, …, 1.0) documented explicitly.
+- `notebooks/chapter_07/legacy_tests/` — the archived `chapter_07/tests/`
+  suite (reference only). The root `tests/` suite is unchanged.
+
+**Figures, chart rule and source of truth.** Fig. 7.2 keeps the
+"Sutton & Barto (2nd ed.), Fig. 7.2" label and lives **only** in
+`comparison.ipynb`; extra charts are titled "Illustrative (not a book
+figure)". Everything is rendered inline in committed outputs: **no PNG files,
+no `config/figure_settings.json` entries and no `scripts/figure_scale.py`
+changes**, so the audit above still applies only to `chapter_*/figures/` PNGs.
+The notebooks are self-contained inline copies (no imports from `chapter_07`
+or `rl_envs`) and are the authoritative learning artifacts; `chapter_07/*.py`
+files remain for the root test suite and may drift. Repetition counts are
+capped for the smoke run with book-scale settings documented in the notebooks.
+There is deliberately no standalone `figures.ipynb`. Use the smoke check from
+the Chapter 2 section to re-execute all notebooks.
+
+## Notebooks (Chapter 8)
+
+Chapter 8 (book Ch. 8, "Planning and Learning with Tabular Methods") follows
+the same self-contained notebook pattern:
+
+- `notebooks/environments/planning_tasks.ipynb` — the inline stochastic
+  gridworld, `ChangingGridworld` with a barrier swap, the 20×20 rod MDP
+  (36 orientations, 4 actions) and the small racetrack; one seeded transition
+  each, plus explicit maze/rod reconstruction caveats. No book figure here.
+- `notebooks/chapter_08/planning.ipynb` — book-step §§8.1/8.3 distribution
+  models, §8.2 Tabular Dyna-Q / Dyna-Q+, Exercise 8.4 selection-only bonus,
+  §8.4 `PriorityQueue` + prioritized sweeping, and §8.5 expected updates;
+  renders **Sutton & Barto (2nd ed.), Fig. 8.3** (Dyna maze),
+  **Fig. 8.7** (backup diagrams) and Examples 8.4/8.5 inline. Two extra charts
+  (planning backups vs episode, scaled-maze solved-path trace) are labelled
+  "Illustrative (not a book figure)".
+- `notebooks/chapter_08/decision_time_planning.ipynb` — §8.6 trajectory
+  sampling, §8.7 RTDP vs value iteration on a small racetrack (Example 8.6),
+  and §8.8 heuristic search with **Sutton & Barto (2nd ed.), Fig. 8.10**
+  rendered inline.
+- `notebooks/chapter_08/comparison.ipynb` — **Sutton & Barto (2nd ed.),
+  Fig. 8.8** (expected/sample update efficiency) and **Fig. 8.9**
+  (trajectory sampling), plus the blocking/shortcut maze comparisons
+  (`example_8_2`, `example_8_3`). These two mazes are explicitly **illustrative,
+  not book Figs. 8.5/8.6**: the reconstructed layout reverses the book's
+  phase-1 ordering and Dyna-Q+ behaves differently here.
+- `notebooks/chapter_08/legacy_tests/` — the archived `chapter_08/tests/`
+  suite (reference only). The root `tests/` suite is unchanged.
+
+**Figures, chart rule and source of truth.** Numbered book figures keep the
+"Sutton & Barto (2nd ed.), Fig. X.Y" label in the notebook title and live only
+in the notebook named above. Examples 8.4–8.6 and all extra charts are labelled
+"Illustrative (not a book figure)". Charts are inline in committed outputs:
+**no PNG files, no `config/figure_settings.json` entries and no
+`scripts/figure_scale.py` changes**. The notebooks are self-contained inline
+copies (no imports from `chapter_08` or `rl_envs`) and are the authoritative
+learning artifacts; `chapter_08/*.py` (including `rod.py` and `rtdp.py`)
+remain for the root test suite and may drift. Reruns are seeded by the central
+`SEED / RUNS / STEPS / SCALE` block; book-scale settings are documented but
+capped for smoke runs. `bash scripts/run_notebooks.sh` re-executes **every**
+notebook, so back up Chapters 1–7 outputs before using `--inplace`. There is
+deliberately no standalone `figures.ipynb`.
+
+**Smoke Quick Start.**
+
+```bash
+bash scripts/run_notebooks.sh                  # non-destructive; temp outputs
+bash scripts/run_notebooks.sh --inplace        # intentionally refresh outputs
+python scripts/figure_scale.py --audit
+python -m pytest tests/ -q
+```
+
+## Notebooks (Chapter 9)
+
+Chapter 9 (book Ch. 9, "On-policy Prediction with Approximation") follows the
+same self-contained notebook pattern:
+
+- `notebooks/environments/features.ipynb` — inline `fourier_features`,
+  `TileCoder`, RBF helpers and `WavelengthTask`; owns the feature-basis
+  visualizations **Sutton & Barto (2nd ed.), Fig. 9.3, Fig. 9.4, Fig. 9.10,
+  Fig. 9.11 and Fig. 9.13**.
+- `notebooks/chapter_09/value_approximation.ipynb` — Book Steps 9.2
+  (constant-α MC), 9.3–9.4 (semi-gradient TD(0)), 9.4.5 (Fourier) and 9.6
+  (VE/RMS) with Example 9.1; owns **Sutton & Barto (2nd ed.), Fig. 9.1 and
+  Fig. 9.2** plus "Illustrative (not a book figure)" RMS/weight diagnostics.
+- `notebooks/chapter_09/comparison.ipynb` — owns **Sutton & Barto (2nd ed.),
+  Fig. 9.5** (Fourier vs polynomial) and **Fig. 9.8** (feature-width study),
+  plus an illustrative TD(0)-vs-MC step-size sweep. Fig. 9.8's numeric widths
+  are explicitly illustrative because the book prints them only graphically.
+- `notebooks/chapter_09/legacy_tests/` — the archived `chapter_09/tests/`
+  suite (reference only). The root `tests/` suite is unchanged.
+
+**Figures, chart rule and source of truth.** Numbered book figures keep the
+"Sutton & Barto (2nd ed.), Fig. X.Y" label in the notebook title and live only
+in the notebook named above; extra charts are labelled "Illustrative (not a
+book figure)". Charts are inline in committed outputs: **no PNG files, no
+`config/figure_settings.json` entries and no `scripts/figure_scale.py`
+changes**. These notebooks are self-contained inline copies (no imports from
+`chapter_09` or `rl_envs`) and are the authoritative learning artifacts;
+`chapter_09/*.py` remain for the root test suite and may drift. Reruns are
+seeded by the central `SEED / RUNS / STEPS / SCALE` block; book-scale feature
+counts, tilings and runs are documented but capped for smoke runs.
+`bash scripts/run_notebooks.sh` re-executes **every** notebook, so back up
+other chapters' outputs before using `--inplace`. There is deliberately no
+standalone `figures.ipynb`.
+
+**Smoke Quick Start.**
+
+```bash
+bash scripts/run_notebooks.sh                  # non-destructive; temp outputs
+bash scripts/run_notebooks.sh --inplace        # intentionally refresh outputs
+python scripts/figure_scale.py --audit
+python -m pytest tests/ -q
+```
+
 ## Notebooks (Chapter 10)
 
 Chapter 10 (book Ch. 10, "On-policy Control with Approximation") follows the
@@ -436,6 +566,152 @@ python scripts/figure_scale.py --audit
 python -m pytest tests/ -q
 ```
 
+## Notebooks (Chapter 11)
+
+Chapter 11 (book Ch. 11, "Off-policy Methods with Approximation") follows the
+same self-contained notebook pattern:
+
+- `notebooks/environments/baird.ipynb` — the inline asymmetric seven-state
+  star, behavior/target distributions, `Phi`, `D`, `Pi` and the **exact**
+  `projected_bellman_solution`; one seeded sampled transition and an
+  illustrative stationary-distribution chart. No book figure is owned here.
+- `notebooks/chapter_11/off_policy_approximation.ipynb` — Algorithm 11.1
+  (`SemiGradientOffPolicyAgent`), Example 11.1, MSPBE / gradient descent and
+  the repository's TDC and emphatic-TD variants, each preceded by verbatim
+  numbered pseudocode and a plain-language explanation. Owns **Sutton &
+  Barto (2nd ed.), Fig. 11.2, Fig. 11.6 and Fig. 11.7** plus the illustrative
+  `example_11_1_divergence` and `example_11_2_mspbe` charts.
+- `notebooks/chapter_11/comparison.ipynb` — semi-gradient off-policy TD vs TDC
+  vs emphatic TD (RMS value error, MSPBE, weight norm) and expected-vs-sampled
+  updates on the same star; every chart is labelled "Illustrative (not a book
+  figure)".
+- `notebooks/chapter_11/legacy_tests/` — the archived `chapter_11/tests/`
+  suite (reference only). The root `tests/` suite is unchanged.
+
+**Figures, chart rule and source of truth.** Numbered book figures keep the
+"Sutton & Barto (2nd ed.), Fig. X.Y" label and live only in
+`off_policy_approximation.ipynb`; every other chart is titled "Illustrative
+(not a book figure)". **The repository's Baird figures use expected
+(full-distribution) updates, not sampled transitions**, so they remain
+illustrative reproductions; the sampled divergence is shown separately.
+Charts are inline in committed outputs: **no PNG files, no
+`config/figure_settings.json` entries and no `scripts/figure_scale.py`
+changes**. These notebooks are self-contained inline copies (no imports from
+`chapter_11` or `rl_envs`) and are the authoritative learning artifacts;
+`chapter_11/*.py` remain for the root test suite and may drift. Reruns are
+seeded by the central `SEED / RUNS / STEPS / SCALE` block; book-scale run
+counts are documented but capped. `bash scripts/run_notebooks.sh` re-executes
+**every** notebook, so back up other chapters' outputs before using
+`--inplace`. There is deliberately no standalone `figures.ipynb`.
+
+**Smoke Quick Start.**
+
+```bash
+bash scripts/run_notebooks.sh                  # non-destructive; temp outputs
+bash scripts/run_notebooks.sh --inplace        # intentionally refresh outputs
+python scripts/figure_scale.py --audit
+python -m pytest tests/ -q
+```
+
+## Notebooks (Chapter 12)
+
+Chapter 12 (book Ch. 12, "Eligibility Traces") follows the same self-contained
+notebook pattern:
+
+- `notebooks/environments/trace_tasks.ipynb` — the inline 19-state random walk
+  with exact values, a small three-state Watkins-Q MDP and a minimal Mountain
+  Car, each with one seeded trajectory. No book figure is owned here.
+- `notebooks/chapter_12/eligibility_traces.ipynb` — TD(λ) with accumulating and
+  replacing traces, Sarsa(λ) replacing/clearing, true online TD(λ) and
+  Watkins's Q(λ), each preceded by verbatim numbered pseudocode and a
+  plain-language explanation. Owns **Sutton & Barto (2nd ed.), Fig. 12.3,
+  Fig. 12.6, Fig. 12.8, Fig. 12.10 and Fig. 12.11** plus illustrative Examples
+  12.1/12.2. The repository's legacy `algorithm_8.x` pseudocode labels are
+  documented as a mapping quirk.
+- `notebooks/chapter_12/comparison.ipynb` — owns **Sutton & Barto (2nd ed.),
+  Fig. 12.14** as a *partial* four-panel reproduction: the random-walk and
+  Mountain-Car panels contain data, while the Cart/Pole and Puddle World panels
+  are explicitly empty with **no fabricated data**. Also holds the
+  accumulating-vs-replacing-vs-clearing trace comparisons.
+- `notebooks/chapter_12/legacy_tests/` — the archived `chapter_12/tests/`
+  suite (reference only). The root `tests/` suite is unchanged.
+
+**Figures, chart rule and source of truth.** Numbered book figures keep the
+"Sutton & Barto (2nd ed.), Fig. X.Y" label and live only in
+`eligibility_traces.ipynb`, except Fig. 12.14 which lives in
+`comparison.ipynb` with its empty panels explicitly noted; every other chart
+is titled "Illustrative (not a book figure)". Charts are inline in committed
+outputs: **no PNG files, no `config/figure_settings.json` entries and no
+`scripts/figure_scale.py` changes**. These notebooks are self-contained inline
+copies (no imports from `chapter_12` or `rl_envs`) and are the authoritative
+learning artifacts; `chapter_12/*.py` remain for the root test suite and may
+drift. Reruns are seeded by the central `SEED / RUNS / STEPS / SCALE` block;
+the book's random-walk figures use **100 repetitions** while the notebooks use
+reduced counts (documented under each figure). `bash scripts/run_notebooks.sh`
+re-executes **every** notebook, so back up other chapters' outputs before
+`--inplace`. There is deliberately no standalone `figures.ipynb`.
+
+**Smoke Quick Start.**
+
+```bash
+bash scripts/run_notebooks.sh                  # non-destructive; temp outputs
+bash scripts/run_notebooks.sh --inplace        # intentionally refresh outputs
+python scripts/figure_scale.py --audit
+python -m pytest tests/ -q
+```
+
+## Notebooks (Chapter 13)
+
+Chapter 13 (book Ch. 13, "Policy Gradient Methods") follows the same
+self-contained notebook pattern:
+
+- `notebooks/environments/policy_gradient_envs.ipynb` — inline
+  `PolicyEnvironment`, the three-state `ShortCorridorEnv` (Example 13.1) and
+  the `GaussianPolicy` parameterization; one seeded episode per task and the
+  `example_13_1_policy_gradient_demo` rendered inline. No book figure is owned
+  here.
+- `notebooks/chapter_13/policy_gradient.ipynb` — Book Steps 13.2–13.7 (policy
+  gradient theorem check, REINFORCE, REINFORCE with baseline, one-step
+  actor-critic, the continuing variant and Gaussian policies), each with
+  verbatim numbered pseudocode and a plain-language explanation before its
+  code. Owns an illustrative softmax probability-evolution chart.
+- `notebooks/chapter_13/short_corridor.ipynb` — Example 13.1 with
+  `short_corridor_value_gradient`, exact value ascent, `ShortCorridorREINFORCE`
+  and Monte-Carlo cross-checks; owns **Sutton & Barto (2nd ed.), Fig. 13.1**
+  and **Fig. 13.2** plus an illustrative episode-return trace.
+- `notebooks/chapter_13/comparison.ipynb` — seeded REINFORCE /
+  REINFORCE-with-baseline / actor-critic mean return and variance on the same
+  task, plus a Gaussian log-probability visualization. Every chart is labelled
+  "Illustrative (not a book figure)".
+- `notebooks/chapter_13/legacy_tests/` — the archived `chapter_13/tests/`
+  suite (reference only). The root `tests/` suite is unchanged.
+
+**Figures, chart rule and source of truth.** Fig. 13.1 and Fig. 13.2 keep the
+"Sutton & Barto (2nd ed.), Fig. X.Y" label and live only in
+`short_corridor.ipynb`; they are illustrative reproductions because the book's
+figure identities and run counts are not verifiable from the local PDF summary.
+Every other chart is titled "Illustrative (not a book figure)". REINFORCE's high
+variance and the reduced episode counts are documented under each chart, and the
+continuing actor-critic is honestly described as an episodic stand-in for the
+book's continuing formulation. Charts are inline in committed outputs: **no PNG
+files, no `config/figure_settings.json` entries and no `scripts/figure_scale.py`
+changes**. These notebooks are self-contained inline copies (no imports from
+`chapter_13` or `rl_envs`) and are the authoritative learning artifacts;
+`chapter_13/*.py` remain for the root test suite and may drift. Reruns are
+seeded by the central `SEED / RUNS / STEPS / SCALE` block; book-scale run counts
+are documented but capped. `bash scripts/run_notebooks.sh` re-executes **every**
+notebook, so back up other chapters' outputs before `--inplace`. There is
+deliberately no standalone `figures.ipynb`.
+
+**Smoke Quick Start.**
+
+```bash
+bash scripts/run_notebooks.sh                  # non-destructive; temp outputs
+bash scripts/run_notebooks.sh --inplace        # intentionally refresh outputs
+python scripts/figure_scale.py --audit
+python -m pytest tests/ -q
+```
+
 ## Installation
 
 Requires Python 3. Install dependencies from the repository root:
@@ -445,7 +721,7 @@ pip install numpy pytest ruff matplotlib jupyter nbconvert ipykernel
 ```
 
 `jupyter`, `nbconvert` and `ipykernel` are needed for the notebook smoke checks in
-the Notebooks sections above (Chapters 1–10).
+the Notebooks sections above (Chapters 1–13).
 
 To reproduce experiment/example demonstration plots, also install `matplotlib`:
 
@@ -476,6 +752,8 @@ python -m pytest tests/ -v       # root suite (chapter_02/tests/ is now archived
 python -m pytest notebooks/chapter_04/legacy_tests/ -v  # archived reference tests
 python -m pytest notebooks/chapter_05/legacy_tests/ -v  # archived reference tests
 python -m pytest notebooks/chapter_06/legacy_tests/ -v  # archived reference tests
+python -m pytest notebooks/chapter_08/legacy_tests/ -v  # archived reference tests
+python -m pytest notebooks/chapter_13/legacy_tests/ -v  # archived reference tests
 python -m ruff check chapter_02/
 ```
 
