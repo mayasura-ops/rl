@@ -28,6 +28,41 @@ and decision-time planning / heuristic search (§8.8–§8.9).
 | §8.7 Example 8.6 | `chapter_08/rtdp.py` | RTDP vs Gauss–Seidel value iteration on the shared racetrack |
 | §8.8 heuristic search | `plot_figure_8_10_heuristic_search` | one-step backup sequence toward the root |
 
+## Notebooks (authoritative learning artifacts)
+
+The self-contained notebooks are the primary teaching source. They paste in
+the stochastic gridworld, `ChangingGridworld`, the 20×20 rod MDP and the small
+racetrack; they import nothing from `chapter_08` (including `rod.py` and
+`rtdp.py`) or `rl_envs`.
+
+| Notebook | Book content / figures owned |
+|---|---|
+| `../notebooks/environments/planning_tasks.ipynb` | inline tasks, one seeded transition each; no numbered figure |
+| `../notebooks/chapter_08/planning.ipynb` | §§8.1/8.3 models, §8.2 Dyna-Q / Dyna-Q+, Ex. 8.4 bonus, §8.4 prioritized sweeping, §8.5 expected updates; **Fig. 8.3**, **Fig. 8.7**, Examples 8.4/8.5 |
+| `../notebooks/chapter_08/decision_time_planning.ipynb` | §8.6 trajectory sampling, §8.7 RTDP (Example 8.6), §8.8 heuristic search; **Fig. 8.10** |
+| `../notebooks/chapter_08/comparison.ipynb` | expected-vs-sample efficiency **Fig. 8.8**, trajectory sampling **Fig. 8.9**, blocking/shortcut Examples 8.2/8.3 (illustrative, **not** Figs. 8.5/8.6) |
+| `../notebooks/chapter_08/legacy_tests/` | archived `tests/` suite, reference only |
+
+Every chart is rendered inline in the committed notebooks: no standalone
+`figures.ipynb`, no new PNG files and no `config/` or `scripts/` changes.
+Each notebook has a central `SEED / RUNS / STEPS / SCALE` block; book-scale
+settings (30 runs × 50 episodes for Fig. 8.3, ~10⁷ states for Example 8.4,
+200,000 rod updates, 200 tasks / 10,000 states for Fig. 8.9, 9,115 track
+states for Example 8.6) are documented but capped in the executed cells.
+
+**Smoke Quick Start.**
+
+```bash
+bash scripts/run_notebooks.sh                  # non-destructive; temp outputs
+bash scripts/run_notebooks.sh --inplace        # intentionally refresh outputs
+python scripts/figure_scale.py --audit
+python -m pytest tests/ -q
+```
+
+> `--inplace` re-executes **every** notebook, including Chapters 1–7: back up
+> those files first and restore them byte-for-byte if only Chapter 8 should
+> change.
+
 ## Figures (`figures/`)
 
 Regenerate with:
@@ -40,6 +75,11 @@ Verified numbered book figures: `fig_8_3_dyna_q.png`,
 `fig_8_4_policies.png`, `fig_8_7_backup_diagrams.png`,
 `fig_8_8_update_efficiency.png`, `fig_8_9_trajectory_sampling.png`,
 `fig_8_10_heuristic_search.png`.
+
+Notebook locations for the same numbered figures: Fig. 8.3 and Fig. 8.7 in
+`planning.ipynb`; Fig. 8.10 in `decision_time_planning.ipynb`; Figs. 8.8 and
+8.9 in `comparison.ipynb`. These PNGs stay untouched: the notebooks render
+their own inline copies instead of writing files.
 
 The book's Figs. 8.5/8.6 (blocking/shortcut mazes) are **not** reproduced:
 our small reconstructed maze reverses the phase-1 ordering, so those plots are
@@ -72,7 +112,8 @@ and coding pointers into the APIs above.
 ## Verification
 
 ```bash
-python -m pytest chapter_08/tests/ -q   # 54 tests
+python -m pytest notebooks/chapter_08/legacy_tests/ -q  # archived reference tests
+python -m pytest tests/ -q               # root suite from repo root
 python -m pytest -q                      # full suite from repo root
 ```
 

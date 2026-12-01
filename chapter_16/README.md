@@ -11,6 +11,36 @@ personalized web services (16.7) and thermal soaring (16.8). It contains no
 boxed algorithms, and the applications described are far too large to
 reproduce here.
 
+## Notebooks (authoritative teaching artifacts)
+
+The self-contained Jupyter notebooks are the source of truth for how this
+chapter's applications are taught; the `*.py` files remain for the root test
+suite and may drift. Every notebook is self-contained (no imports from
+`chapter_16` or `rl_envs`), uses the `python3` kernel with a central
+`SEED / RUNS / STEPS / SCALE` block, and renders its charts inline. There is
+deliberately **no standalone `figures.ipynb`** and no new PNG is written.
+
+| Notebook | Contents |
+| --- | --- |
+| [`notebooks/environments/applications.ipynb`](../notebooks/environments/applications.ipynb) | Inline `InventoryEnv` (order-up-to, Poisson demand, holding/backlog costs), `QueueEnv` (Poisson arrivals, two service probabilities and costs) and Tic Tac Toe state/action helpers; one seeded transition per task and the inline `fig_16_applications_demo` overview. Owns **no book figure**. |
+| [`notebooks/chapter_16/applications.ipynb`](../notebooks/chapter_16/applications.ipynb) | Algorithms 16.1 (`sarsa_inventory`, greedy baseline) and 16.2 (`q_learning_queue`, `bellman_target`), each preceded by its verbatim numbered pseudocode and a plain-language explanation; Exercise 16.1 TD-Gammon-*like* linear-value self-play with **Sutton & Barto (2nd ed.), Fig. 16.1** rendered inline under the exercise; Exercise 16.2 UCT/MCTS on Tic Tac Toe. Also owns one illustrative inventory-cost trace and one queue waiting-time trace. |
+| [`notebooks/chapter_16/comparison.ipynb`](../notebooks/chapter_16/comparison.ipynb) | Comparisons only: learned vs greedy inventory policy, queue service-speed sweep, UCT/MCTS vs random play. Every chart is labelled "Illustrative (not a book figure)"; **no book figure is owned here**. |
+| [`notebooks/chapter_16/legacy_tests/`](../notebooks/chapter_16/legacy_tests/) | The archived `chapter_16/tests/` suite (reference only). The root `tests/` suite is unchanged. |
+
+**Seeded results and scope caveats.** All numerical summaries in these
+notebooks are **seeded demonstrations on this machine, not universal
+results**; the book prints no seed, episode budget or service distribution
+for its survey. Fig. 16.1 is rendered only in the *TD-Gammon-like* sense: the
+printed figure is an external network schematic and the inline curve is an
+illustrative redraw of this repository's simplified
+`fig_16_1_td_gammon_learning.png`. Full TD-Gammon, checkers, Watson wagering,
+memory control, Atari/Go, web services and thermal soaring stay in the
+explicit [Scope](#scope) list below. Every chart is inline, labelled either
+with its book-figure caveat or "Illustrative (not a book figure)". No PNG
+files, `config/figure_settings.json` entries or `scripts/figure_scale.py`
+changes are introduced, so `python scripts/figure_scale.py --audit` still
+covers only committed `chapter_*/figures/` PNGs.
+
 ## Exercises and Solutions
 
 - [exercises.md](exercises.md) — derived exercises from the applied-RL/control case studies (§16.1–16.8
@@ -92,14 +122,32 @@ stochastic demand/arrivals).
   specifications in the book and all are research-scale.
 
 ## How to Run
+
+**Notebook Quick Start** (from the repository root; on Windows use `python`,
+there is no `python3` shell alias):
+
 ```bash
+bash scripts/run_notebooks.sh                          # non-destructive smoke run
+bash scripts/run_notebooks.sh --inplace                # refresh committed outputs
+python scripts/figure_scale.py --audit
+python -m pytest tests/ -q
+```
+
+The smoke script re-executes **every** notebook, so back up other chapters'
+committed outputs before using `--inplace`. All stochastic cells use the
+notebooks' central `SEED / RUNS / STEPS / SCALE` block; reported numbers are
+seeded demonstrations, not universal results.
+
+**Reference Python suite** (the chapter's tests were archived by `git mv`):
+
+```bash
+python -m pytest notebooks/chapter_16/legacy_tests/ -v
 python -m pytest chapter_16 -q
-python -m pytest chapter_16/tests/ -v
 .venv\Scripts\ruff.exe check chapter_16 --select E,F,N,W
 ```
 
 ---
-*Last updated: 2026-11-14*
+*Last updated: 2026-11-30*
 
 ## Source and license
 

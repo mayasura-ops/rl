@@ -712,6 +712,54 @@ python scripts/figure_scale.py --audit
 python -m pytest tests/ -q
 ```
 
+## Notebooks (Chapter 14)
+
+Chapter 14 (book Ch. 14, "Psychology") follows the same self-contained
+notebook pattern:
+
+- `notebooks/environments/conditioning.ipynb` — inline CS/US trial structures,
+  the presence and complete-serial-compound (CSC) representations, and seeded
+  generators (`presence_trial`, `csc_trial`, `run_trial`, `train_presence`); one
+  simulated conditioned-response trace. No book figure is owned here.
+- `notebooks/chapter_14/conditioning_models.ipynb` — Algorithm 14.1
+  (Rescorla–Wagner, Eqs. 14.1–14.3), 14.2 (TD conditioning model, Eqs.
+  14.4–14.6) and 14.3 (Kamin blocking runner), each introduced by its verbatim
+  numbered pseudocode and a plain-language explanation. Owns the chapter's
+  simplified **Sutton & Barto (2nd ed.), Fig. 14.1** (acquisition + blocking)
+  with explicit caveats, plus illustrative RW excitation and TD trial-trace
+  charts. Theory-only topics stay descoped with a link to the chapter's Scope.
+- `notebooks/chapter_14/comparison.ipynb` — RW vs TD acquisition curves and
+  blocking vs control groups; every chart is labelled "Illustrative (not a
+  book figure)". No book figure is owned here.
+- `notebooks/chapter_14/legacy_tests/` — the archived `chapter_14/tests/`
+  suite (reference only). The root `tests/` suite is unchanged.
+
+**Figures, chart rule and source of truth.** The printed book Fig. 14.1 is a
+stimulus-representation schematic with no numeric axes; the inline chart keeps
+the "Sutton & Barto (2nd ed.), Fig. 14.1" label attached to the chapter's
+simplified `fig_14_conditioning_blocking.png` demonstration and is explicitly
+an illustrative reconstruction, not a pixel-level reproduction. All behavioural
+data in these notebooks are **simulated, not experimental**. Single-model
+charts live beside their algorithm, cross-model/cross-group charts live in
+`comparison.ipynb`, and every chart is rendered inline: **no PNG files, no
+`config/figure_settings.json` entries and no `scripts/figure_scale.py`
+changes**, so the audit above still applies only to `chapter_*/figures/` PNGs.
+The notebooks are self-contained inline copies (no imports from `chapter_14`
+or `rl_envs`) and are the authoritative learning artifacts; `chapter_14/*.py`
+remain for the root test suite and may drift. There is deliberately no
+standalone `figures.ipynb`. Re-execution is seeded by the central
+`SEED / RUNS / STEPS / SCALE` block; `bash scripts/run_notebooks.sh` re-executes
+**every** notebook, so back up other chapters' outputs before `--inplace`.
+
+**Smoke Quick Start.**
+
+```bash
+bash scripts/run_notebooks.sh                  # non-destructive; temp outputs
+bash scripts/run_notebooks.sh --inplace        # intentionally refresh outputs
+python scripts/figure_scale.py --audit
+python -m pytest tests/ -q
+```
+
 ## Notebooks (Chapter 15)
 
 Chapter 15 (book Ch. 15, "Neuroscience") follows the same self-contained
@@ -753,6 +801,109 @@ There is deliberately no standalone `figures.ipynb`. Re-execution is seeded
 by the central `SEED / RUNS / STEPS / SCALE` block with 20 states and 40–50
 trials; `bash scripts/run_notebooks.sh` re-executes **every** notebook, so
 back up other chapters' outputs before `--inplace`.
+
+**Smoke Quick Start.**
+
+```bash
+bash scripts/run_notebooks.sh                  # non-destructive; temp outputs
+bash scripts/run_notebooks.sh --inplace        # intentionally refresh outputs
+python scripts/figure_scale.py --audit
+python -m pytest tests/ -q
+```
+
+## Notebooks (Chapter 16)
+
+Chapter 16 (book Ch. 16, "Applications and Case Studies") follows the same
+self-contained notebook pattern:
+
+- `notebooks/environments/applications.ipynb` — inline `InventoryEnv`,
+  `QueueEnv` and Tic Tac Toe helpers; one seeded transition per task and an
+  inline redraw of `fig_16_applications_demo` as the application overview.
+  No numbered book figure is owned here.
+- `notebooks/chapter_16/applications.ipynb` — Algorithms 16.1 (`sarsa_inventory`,
+  greedy baseline) and 16.2 (`q_learning_queue`, `bellman_target`), each
+  preceded by its verbatim numbered pseudocode and a plain-language
+  explanation; Exercise 16.1 (TD-Gammon-*like* linear-value self-play) with the
+  repo's **Sutton & Barto (2nd ed.), Fig. 16.1** rendered inline under the
+  exercise with its "like" qualifier and seeded-results caveats; Exercise 16.2
+  (UCT/MCTS on Tic Tac Toe). Also holds one illustrative inventory-cost trace
+  and one queue waiting-time trace. Full TD-Gammon/checkers/Watson and the
+  chapter's other survey applications remain explicitly descoped.
+- `notebooks/chapter_16/comparison.ipynb` — learned inventory policy vs a
+  greedy baseline, a queue service-speed sweep, and UCT/MCTS vs random play.
+  Every chart is labelled "Illustrative (not a book figure)"; no book figure
+  is owned here.
+- `notebooks/chapter_16/legacy_tests/` — the archived `chapter_16/tests/`
+  suite (reference only). The root `tests/` suite is unchanged.
+
+**Figures, chart rule and source of truth.** The inline Fig. 16.1 panel is an
+illustrative redraw of the repository's simplified
+`fig_16_1_td_gammon_learning.png` demonstration; the printed book Fig. 16.1 is
+the TD-Gammon network schematic with no numeric axes. Single-application
+charts stay beside their algorithm, condition comparisons live in
+`comparison.ipynb`, and the application overview lives in the environment
+notebook. Every chart is rendered inline: **no PNG files, no
+`config/figure_settings.json` entries and no `scripts/figure_scale.py`
+changes**, so the audit above still applies only to `chapter_*/figures/`
+PNGs. The notebooks are self-contained inline copies (no imports from
+`chapter_16` or `rl_envs`) and are the authoritative learning artifacts;
+`chapter_16/*.py` remain for the root test suite and may drift. There is
+deliberately no standalone `figures.ipynb`. Re-execution is seeded by the
+central `SEED / RUNS / STEPS / SCALE` block and all reported numbers are
+seeded demonstrations on this machine, not universal values. Because
+`bash scripts/run_notebooks.sh` re-executes **every** notebook, back up other
+chapters' outputs before `--inplace`.
+
+**Smoke Quick Start.**
+
+```bash
+bash scripts/run_notebooks.sh                  # non-destructive; temp outputs
+bash scripts/run_notebooks.sh --inplace        # intentionally refresh outputs
+python scripts/figure_scale.py --audit
+python -m pytest tests/ -q
+```
+
+## Notebooks (Chapter 17)
+
+Chapter 17 (book Ch. 17, "Frontiers") surveys open problems and has only two
+executable demonstrations: options / SMDP Q-learning (§17.2) and count-based
+intrinsic motivation (§17.4). Its notebooks follow the same self-contained
+pattern as the other migrated chapters:
+
+- `notebooks/environments/frontiers_tasks.ipynb` — inline `_smdp_transition`,
+  the four-room options/SMDP GridWorld and the novelty GridWorld with
+  `_build_gridworld` / `_novelty_step_bonus`; one seeded transition per task
+  and an inline redraw of `fig_17_frontiers_demo` as the overview. No numbered
+  book figure is owned here.
+- `notebooks/chapter_17/frontiers.ipynb` — Algorithm 17.1 (`smdp_q_learning`,
+  `greedy_smdp_action`, `rollout_smdp`) and Algorithm 17.2 (`novelty_bonus`,
+  `q_learning_novelty`), each preceded by its verbatim numbered pseudocode and
+  a plain-language explanation; carries the Options (17.1) and Intrinsic
+  Motivation (17.2) README explanations, an honest theory-only list, and an
+  illustrative option-duration histogram and novelty visit-count heatmap.
+- `notebooks/chapter_17/comparison.ipynb` — primitive-action Q-learning vs
+  SMDP/option Q-learning (decisions, steps, reward) and novelty-bonus vs
+  no-bonus baselines (coverage, reward, capped steps to goal). Ablations stay
+  out of the algorithm notebook.
+- `notebooks/chapter_17/legacy_tests/` — the archived `chapter_17/tests/`
+  suite (reference only). The root `tests/` suite is unchanged.
+
+**Figures, chart rule and source of truth.** Chapter 17 owns no numbered book
+figure, so every chart is labelled **Illustrative (not a book figure)** with
+seed-sensitivity and small-7x7-gridworld caveats in its title. Options and
+novelty specifications are partial; general value functions, partial
+observability, option discovery/critic methods, RND-style and model-based
+curiosity remain explicitly descoped. Every chart is rendered inline: **no PNG
+files, no `config/figure_settings.json` entries and no `scripts/figure_scale.py`
+changes**, so the audit above still applies only to `chapter_*/figures/` PNGs.
+The notebooks are self-contained inline copies (no imports from `chapter_17`
+or `rl_envs`) and are the authoritative learning artifacts; `chapter_17/*.py`
+remain for the root test suite and may drift. There is deliberately no
+standalone `figures.ipynb`. Re-execution is seeded by the central
+`SEED / RUNS / STEPS / SCALE` block; option durations and novelty counts are
+seed-sensitive, so all reported numbers are demonstrations on this machine.
+Because `bash scripts/run_notebooks.sh` re-executes **every** notebook, back up
+other chapters' outputs before `--inplace`.
 
 **Smoke Quick Start.**
 

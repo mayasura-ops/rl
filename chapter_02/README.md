@@ -53,10 +53,43 @@ tabular Q-learning on small MDPs.
 All bandit algorithms in this chapter use only `numpy`; the Q-learning exploration runs use the
 shared `FiniteMDP` from `chapter_03`.
 
+## Notebooks (authoritative)
+
+The chapter's learning artifacts are now self-contained Jupyter notebooks under
+`../notebooks/`:
+
+- [`../notebooks/environments/bandit_testbed.ipynb`](../notebooks/environments/bandit_testbed.ipynb)
+  — k-armed testbed (`BanditProblem`) with **Fig. 2.1** inline.
+- [`../notebooks/chapter_02/bandits.ipynb`](../notebooks/chapter_02/bandits.ipynb)
+  — algorithms and inline implementations, with **Fig. 2.2** (ε-greedy),
+  **Fig. 2.3** (optimistic initial values) and **Fig. 2.5** (gradient bandit)
+  created in their respective sections. Fig. 2.1 stays in the environment
+  notebook; UCB's comparison chart lives in `comparison.ipynb`.
+- [`../notebooks/chapter_02/comparison.ipynb`](../notebooks/chapter_02/comparison.ipynb)
+  — **Fig. 2.4** (UCB vs ε-greedy) and **Fig. 2.6** (parameter study over
+  ε, c, α and Q₀).
+
+Beyond the numbered figures, the notebooks include illustrative execution charts
+(non-stationary drift, contextual-bandit learning, gridworld Q-learning progress,
+and an exploration-rule comparison), each explicitly labelled as not a book
+figure. The numbered pseudocode from `pseudocode.py` appears in markdown cells,
+and every inline docstring explains its parameters locally.
+
+Notebooks are inline copies, not importers of `solution.py`; the `.py` files are
+kept for the root test suite and may drift. The former `chapter_02/tests/` suite
+was archived at `../notebooks/chapter_02/legacy_tests/` and is no longer the
+primary check.
+
 ## Quick Start
 ```bash
-# Run all tests in this chapter
-pytest chapter_02/tests/ -v
+# Execute every notebook (non-destructive smoke check, from repo root)
+bash scripts/run_notebooks.sh
+
+# To refresh the committed, rendered notebook outputs instead
+bash scripts/run_notebooks.sh --inplace
+
+# Root test suite (the chapter's old tests were archived)
+python -m pytest tests/ -v
 
 # Lint
 ruff check chapter_02/

@@ -24,6 +24,33 @@ control, and higher-order conditioning; those are discussed in the book with
 almost no additional implementable pseudocode, so they are listed under
 "Scope" below as not implemented.
 
+## Notebooks (authoritative teaching artifacts)
+
+Self-contained inline Jupyter notebooks now lead this chapter; the `*.py`
+files remain for the root test suite and may drift. There is deliberately no
+standalone `figures.ipynb`, and no new PNG is written by the notebooks.
+
+- [`notebooks/environments/conditioning.ipynb`](../notebooks/environments/conditioning.ipynb)
+  — CS/US trial structures (presence and CSC representations) and seeded
+  generators (`presence_trial`, `csc_trial`, `run_trial`, `train_presence`);
+  one simulated conditioned-response trace. Owns no book figure.
+- [`notebooks/chapter_14/conditioning_models.ipynb`](../notebooks/chapter_14/conditioning_models.ipynb)
+  — Algorithms 14.1–14.3 with verbatim numbered pseudocode and a plain-language
+  explanation before each implementation; the chapter's simplified
+  **Sutton & Barto (2nd ed.), Fig. 14.1** (conditioning + blocking) is rendered
+  inline under the blocking section with simplification caveats, alongside
+  illustrative RW excitation and TD trial-trace charts.
+- [`notebooks/chapter_14/comparison.ipynb`](../notebooks/chapter_14/comparison.ipynb)
+  — RW vs TD acquisition curves and blocking vs control groups; every chart is
+  labelled "Illustrative (not a book figure)".
+- `notebooks/chapter_14/legacy_tests/` — the archived `chapter_14/tests/`
+  suite, kept for reference only; the root `tests/` suite is unchanged.
+
+All behavioural data plotted in the notebooks are **simulated, not
+experimental**. Book topics without an executable algorithm remain descoped in
+the [Scope](#scope) section below, and the notebooks link to it rather than
+inventing algorithms.
+
 ## Algorithms Implemented
 - [x] algorithm_14.1 — Rescorla–Wagner model (`RescorlaWagnerModel`, `excitation_curve`) — Eqs. 14.1–14.3
 - [x] algorithm_14.2 — TD model of classical conditioning (`TDConditioningModel`, `presence_trial`, `csc_trial`, `run_trial`, `train_presence`) — Eqs. 14.4–14.6
@@ -80,14 +107,30 @@ docstring.
   the book's TD model of classical conditioning.
 
 ## How to Run
+
 ```bash
-python -m pytest chapter_14 -q
-python -m pytest chapter_14/tests/ -v
+# Root test suite (authoritative)
+python -m pytest tests/ -q
+# Archived chapter tests, for reference only
+python -m pytest notebooks/chapter_14/legacy_tests/ -q
 .venv\Scripts\ruff.exe check chapter_14 --select E,F,N,W
 ```
 
+**Smoke Quick Start for the notebooks.** Re-execution is seeded by each
+notebook's central `SEED / RUNS / STEPS / SCALE` block; the smoke script is
+non-destructive, while `--inplace` refreshes committed outputs. Because
+`bash scripts/run_notebooks.sh` re-executes **every** notebook, back up the
+other chapters' notebooks before `--inplace`.
+
+```bash
+bash scripts/run_notebooks.sh                  # non-destructive; temp outputs
+bash scripts/run_notebooks.sh --inplace        # intentionally refresh outputs
+python scripts/figure_scale.py --audit
+python -m pytest tests/ -q
+```
+
 ---
-*Last updated: 2026-11-14*
+*Last updated: 2026-11-30*
 
 ## Source and license
 

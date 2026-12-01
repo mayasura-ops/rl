@@ -36,6 +36,35 @@ basis, tile coding, and RMS error measurement.
   linear theory here carries the same prediction objective, and NN training
   infrastructure is out of this repo's pedagogical scope.
 - **Episodic semi-gradient control** — this is Chapter 10 and is implemented there.
+- **No standalone `figures.ipynb` and no new PNGs** — the notebooks below own
+  the inline charts; this repository's book-scale figure pipeline is unchanged.
+
+## Jupyter notebooks
+
+The notebooks are the authoritative learning artifacts. Each is a
+self-contained inline copy: no imports from `chapter_09` or `rl_envs`, every
+parameter explained locally, reproducible from a central
+`SEED / RUNS / STEPS / SCALE` block, and re-executed by
+`bash scripts/run_notebooks.sh`. The `.py` files remain for the root test
+suite and may drift.
+
+- `notebooks/environments/features.ipynb` — inline `fourier_features`,
+  `TileCoder`, RBF helpers and `WavelengthTask`; owns the feature pictures
+  **Sutton & Barto (2nd ed.), Fig. 9.3, 9.4, 9.10, 9.11 and 9.13**.
+- `notebooks/chapter_09/value_approximation.ipynb` — `linear_value`,
+  `linear_gradient`, `semi_gradient_td0_update`, `constant_alpha_mc_update`,
+  `mean_squared_value_error`, `rms_error` and Example 9.1; owns
+  **Fig. 9.1 and 9.2** plus illustrative RMS/weight heatmaps.
+- `notebooks/chapter_09/comparison.ipynb` — owns **Fig. 9.5** (Fourier vs
+  polynomial) and **Fig. 9.8** (feature-width study), plus an illustrative
+  semi-gradient TD(0) vs constant-α MC step-size sweep. Fig. 9.8's widths are
+  **illustrative**: the book shows interval widths only graphically.
+- `notebooks/chapter_09/legacy_tests/` — the archived `chapter_09/tests/`
+  suite (reference only). Root `tests/` is unchanged.
+
+Book-scale feature counts, tilings and runs are documented but capped for the
+smoke run. All charts are inline in committed outputs; no PNGs, no `config/`
+entries and no `scripts/figure_scale.py` changes belong to this migration.
 
 ## Figures
 
@@ -70,7 +99,11 @@ and remain repository settings, so the plots stay labelled illustrative.
 
 ## Quick Start
 ```bash
-python -m pytest chapter_09/tests/ -v
+bash scripts/run_notebooks.sh                  # non-destructive smoke run
+bash scripts/run_notebooks.sh --inplace        # intentionally refresh outputs
+python scripts/figure_scale.py --audit
+python -m pytest tests/ -q
+python -m pytest notebooks/chapter_09/legacy_tests/ -v  # archived reference tests
 python -m pytest
 ruff check chapter_09/
 python scripts/run_quality_gates.py 09
@@ -78,7 +111,7 @@ python scripts/run_quality_gates.py 09
 
 ---
 
-*Last updated: 2026-11-18*
+*Last updated: 2026-11-30*
 
 ## Source and license
 
