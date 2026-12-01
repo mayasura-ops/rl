@@ -12,6 +12,34 @@ Figure 6.2), Sarsa on the windy gridworld (Example 6.5 / Figure 6.3), Sarsa vs
 Q-learning on cliff walking (Example 6.6 / Figure 6.4), and Double Q-learning on
 the maximization-bias MDP (Example 6.7 / Figure 6.7).
 
+## Notebooks (authoritative learning artifacts)
+
+There is deliberately **no standalone `figures.ipynb`**. The notebooks are
+self-contained inline copies (no imports from `chapter_06` or `rl_envs`); the
+`.py` files remain for the root test suite and may drift.
+
+- [`notebooks/environments/td_tasks.ipynb`](../notebooks/environments/td_tasks.ipynb)
+  — the inline random walk with true values, the windy gridworld in its
+  standard / king's-moves / stochastic-wind variants, cliff walking and the
+  maximization-bias MDP, with one seeded episode each. Owns no book figure.
+- [`notebooks/chapter_06/td_prediction.ipynb`](../notebooks/chapter_06/td_prediction.ipynb)
+  — Algorithm 6.1 (TD(0)), Algorithm 6.3 (TD(λ)), constant-α MC, batch TD/MC
+  (Example 6.3), Exercise 6.1, and an illustrative single-run value trajectory.
+- [`notebooks/chapter_06/td_control.ipynb`](../notebooks/chapter_06/td_control.ipynb)
+  — Sarsa, Q-learning, Expected Sarsa and Double Q-learning; renders **Figs.
+  6.3, 6.4, 6.7, 6.9 and 6.10** inline plus an illustrative episode-length
+  curve. Every windy-gridworld caption explains the variant shown.
+- [`notebooks/chapter_06/comparison.ipynb`](../notebooks/chapter_06/comparison.ipynb)
+  — **Fig. 6.2** (batch TD vs MC), the Example 6.2 TD-vs-MC study, **Fig. 6.6**
+  (α sweep) and an illustrative cliff-walking reward comparison. Run counts are
+  reduced versus the book settings, which are documented beside each chart.
+
+Book figures carry the "Sutton & Barto (2nd ed.), Fig. X.Y" label; extra
+charts are labelled "Illustrative (not a book figure)". All outputs are
+inline — **no new PNGs, no `config/figure_settings.json` entries and no
+`scripts/figure_scale.py` changes**. `bash scripts/run_notebooks.sh` re-executes
+every notebook; `--inplace` refreshes the committed outputs.
+
 ## Exercises and Solutions
 
 - [exercises.md](exercises.md) — Exercises 6.1–6.12 with from-scratch solutions, book §/equation citations, and coding-exercise pointers into this chapter and `rl_envs` (`td0_prediction`, `td_lambda_prediction`, `sarsa`, `q_learning`, `sarsa_control`, `q_learning_control`, `expected_sarsa_control`, `double_q_learning`, `maximization_bias_experiment`, `run_batch_updating`, `RandomWalkEnv`, `CliffWalkingEnv`, `MaximizationBiasMDP`, `WindyGridWorld`).
@@ -111,10 +139,11 @@ because the book does not print their run counts:
 
 ## Quick Start
 ```bash
-python -m pytest chapter_06/tests/ -v
+python -m pytest notebooks/chapter_06/legacy_tests/ -v  # archived reference tests
 python -m pytest
 ruff check chapter_06/
 python scripts/run_quality_gates.py 06
+bash scripts/run_notebooks.sh --inplace  # refresh notebook outputs in place
 ```
 
 ---

@@ -85,13 +85,43 @@ problem (Example 4.3).
   and optimal policy (Example 4.3, Fig. 4.3 in the 2nd edition; policy spikes
   are a valid optimal behavior — ties broken toward the smallest stake).
 
+## Notebooks (authoritative learning artifacts)
+
+The self-contained notebooks are now the teaching artifacts for this chapter;
+the `*.py` files remain for the root test suite and may drift.
+
+- `../notebooks/environments/dp_tasks.ipynb` — inline `JacksCarRentalMDP`
+  (exact Poisson tails), the gambler's chain and the 4×4 gridworld, one seeded
+  transition per task, and **Fig. 4.2** inline. The figure keeps the
+  "illustrative demonstration" label; Exercise 4.5's parking-fee/free-shuttle
+  variant is presented as a *modification*, not the book's Fig. 4.2 result.
+- `../notebooks/chapter_04/dynamic_programming.ipynb` — Algorithms 4.1–4.4 and
+  Exercise 4.1 with verbatim numbered pseudocode and plain-language
+  explanations before each implementation, plus **Fig. 4.1**, **Fig. 4.3** and
+  two "Illustrative (not a book figure)" charts (in-place vs Jacobi Bellman
+  error; gambler's γ sensitivity).
+- `../notebooks/chapter_04/comparison.ipynb` — value-vs-policy iteration
+  (iterations/runtime vs threshold), expected-vs-sampled backups and the Ex. 4.5
+  modified car-rental comparison. Book-scale sweeps are documented but runs use
+  reduced settings.
+
+There is deliberately no standalone `figures.ipynb`. All notebook charts are
+rendered inline — no PNG files, no `config/figure_settings.json` entries and no
+`scripts/figure_scale.py` changes — so the figure audit still applies only to
+PNGs under `chapter_*/figures/`.
+
 ## Quick Start
 ```bash
-python -m pytest chapter_04/tests/ -v
-python -m pytest                     # full suite
+python -m pytest tests/ -q                                 # root suite
+python -m pytest notebooks/chapter_04/legacy_tests/ -v     # archived reference tests
 ruff check chapter_04/
-python scripts/run_quality_gates.py 04
+bash scripts/run_notebooks.sh               # non-destructive smoke check
+bash scripts/run_notebooks.sh --inplace     # refresh committed notebook outputs
 ```
+
+The original `chapter_04/tests/` suite was moved to
+`../notebooks/chapter_04/legacy_tests/` and is reference-only; the root `tests/`
+suite is unchanged.
 
 ---
 

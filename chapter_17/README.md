@@ -32,6 +32,50 @@ of the two sections with executable content:
 - [x] algorithm_17.2 — Intrinsic motivation (count-based novelty bonus)
   (`novelty_bonus`, `q_learning_novelty`)
 
+## Jupyter Notebooks (authoritative)
+
+The notebooks are self-contained inline copies of this chapter's environments
+and algorithms; they neither import `chapter_17` nor `rl_envs`, while the `.py`
+files above remain for the root test suite and may drift.
+
+- [`../notebooks/environments/frontiers_tasks.ipynb`](../notebooks/environments/frontiers_tasks.ipynb)
+  — inline `_smdp_transition`, the options/SMDP four-room GridWorld and the
+  novelty GridWorld (`_build_gridworld`, `_novelty_step_bonus`); one seeded
+  transition per task and an inline redraw of `fig_17_frontiers_demo` as the
+  overview. No numbered book figure is owned here.
+- [`../notebooks/chapter_17/frontiers.ipynb`](../notebooks/chapter_17/frontiers.ipynb)
+  — Algorithms 17.1 (`smdp_q_learning`, `greedy_smdp_action`, `rollout_smdp`)
+  and 17.2 (`novelty_bonus`, `q_learning_novelty`), each with verbatim numbered
+  pseudocode, a plain-language walkthrough, the Options (17.1) and Intrinsic
+  Motivation (17.2) explanations above, honest theory-only markers, and two
+  illustrative charts (option-duration histogram, novelty visit-count heatmap).
+- [`../notebooks/chapter_17/comparison.ipynb`](../notebooks/chapter_17/comparison.ipynb)
+  — primitive-action vs SMDP/option Q-learning and novelty-bonus vs no-bonus
+  baselines (coverage, reward, steps to goal). Comparisons and ablations stay
+  here; there is deliberately no standalone `figures.ipynb`.
+- `../notebooks/chapter_17/legacy_tests/` — the archived `chapter_17/tests/`
+  suite (reference only); root `tests/` is unchanged.
+
+Every notebook begins with a central `SEED / RUNS / STEPS / SCALE` block that
+drives all stochastic cells, and its committed outputs were produced with that
+block. **Scope caveats:** Chapter 17 owns no numbered book figure, so all charts
+are labelled "Illustrative (not a book figure)" with seed-sensitivity and
+small-7x7-gridworld caveats in every title. The option and novelty specs are
+partial; general value functions, observations/state, option discovery,
+intra-option/option-critic methods, function approximation, RND-style and
+model-based curiosity are theory-only or descoped (see Scope below). Charts are
+inline only: no new PNGs, no `config/figure_settings.json` or
+`scripts/figure_scale.py` changes.
+
+**Smoke Quick Start.**
+
+```bash
+bash scripts/run_notebooks.sh                  # non-destructive; temp outputs
+bash scripts/run_notebooks.sh --inplace        # refresh committed notebook outputs
+python scripts/figure_scale.py --audit
+python -m pytest tests/ -q
+```
+
 ## Book Reference
 - Section 17.2: Temporal abstraction via options —
   omega = <pi_omega, gamma_omega>, options extend the action space,

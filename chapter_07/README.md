@@ -40,6 +40,36 @@ SARSA(lambda) with eligibility traces.
   split across seeds). The repetition count is book-faithful; the α grid is a
   repository choice because the book's x-axis is not legible in the draft.
 
+## Jupyter Notebooks (authoritative learning artifacts)
+
+The self-contained notebooks for this chapter are:
+
+- [`notebooks/environments/random_walk_19.ipynb`](../notebooks/environments/random_walk_19.ipynb)
+  — the inline 19-state walk (`A`..`S`, start `J`, terminal outcomes −1/+1,
+  linear true values −0.9…+0.9), the shared-walk sampler `_sample_walks`, one
+  seeded walk and its return, plus an illustrative exact-value line. No book
+  figure is owned here.
+- [`notebooks/chapter_07/n_step_methods.ipynb`](../notebooks/chapter_07/n_step_methods.ipynb)
+  — Book Steps 7.1 (n-step TD prediction), 7.2 (n-step Sarsa), 7.5 (n-step
+  Tree Backup) and 12.2-acc (Sarsa(λ) with accumulating traces). Each block has
+  verbatim numbered pseudocode, a plain-language explanation, an inline
+  implementation and self-checks; Exercises 7.1–7.8 are mapped, with the
+  off-policy importance-sampling items 7.4–7.8 marked theory-only. Two extra
+  charts are labelled "Illustrative (not a book figure)".
+- [`notebooks/chapter_07/comparison.ipynb`](../notebooks/chapter_07/comparison.ipynb)
+  — **Fig. 7.2** (RMS error vs α for several n) lives **only** here. The shared
+  walk sets are pre-sampled once for every (n, α) setting; the α grid
+  (0.0, 0.1, …, 1.0) is the repository's choice because the book's printed
+  x-axis is not legible, and 20 repetitions are used instead of the book's 100.
+
+All notebooks are self-contained inline copies: no imports from `chapter_07` or
+`rl_envs`. The `.py` files remain for the root test suite and may drift. All
+charts are inline in committed outputs; **no PNGs, no `config/` entries and no
+`scripts/figure_scale.py` changes**, and there is deliberately no standalone
+`figures.ipynb`. The former `chapter_07/tests/` suite is archived at
+[`notebooks/chapter_07/legacy_tests/`](../notebooks/chapter_07/legacy_tests/)
+(reference only); root `tests/` is unchanged.
+
 ## Book Reference
 - Section 7.1: n-step TD prediction; Example 7.1 / Figure 7.2 (19-state random walk)
 - Section 7.2: n-step Sarsa (box titled "State-action n-step Sarsa", Eq. 7.4-7.5)
@@ -66,12 +96,19 @@ SARSA(lambda) with eligibility traces.
 
 ## Quick Start
 ```bash
-python -m pytest chapter_07/tests/ -v
+# Notebook smoke check (non-destructive) and committed-output refresh
+bash scripts/run_notebooks.sh
+bash scripts/run_notebooks.sh --inplace
+
+# Python tests, figure regeneration and lint (unchanged)
 python -m pytest
 python chapter_07/figures/generate_figures.py
 ruff check chapter_07/
 python scripts/run_quality_gates.py 07
 ```
+
+The archived tests can still be run for reference with
+`python -m pytest notebooks/chapter_07/legacy_tests/ -v`.
 
 ---
 

@@ -35,6 +35,44 @@ semi-gradient Sarsa on the continuing Access-Control Queuing problem.
 - **Nonlinear approximation (neural networks) for Mountain Car** — descoped with
   the same justification as Chapter 9.
 
+## Jupyter notebooks
+
+The notebooks are the authoritative learning artifacts. Each is a
+self-contained inline copy: no imports from `chapter_10` or `rl_envs`, every
+parameter (`α`, `γ`, tile counts, step limits, reward scales) explained in a
+local docstring, every pseudocode block preceded by its verbatim numbered
+steps and a plain-language explanation, and every chart rendered inline from
+one central `SEED / RUNS / STEPS / SCALE` block. The `.py` files remain for the
+root test suite and may drift.
+
+- `notebooks/environments/control_tasks.ipynb` — inline `MountainCarEnv` and
+  `AccessControlQueue` (service rewards +8/+1, Bernoulli arrivals p=0.5/0.6,
+  capacity 10), one seeded transition sequence per task and an illustrative
+  queue trace. No book figure is owned here.
+- `notebooks/chapter_10/control_with_approximation.ipynb` — Algorithm 10.1
+  (`EpisodicSemiGradientSarsaAgent` with 8 tilings of 8×8 tiles),
+  `run_mountain_car`, `DifferentialSarsaAgent` and `run_access_control`. Owns
+  **Sutton & Barto (2nd ed.), Fig. 10.1** (cost-to-go snapshots) plus the
+  Example 10.1 episode-length curve and Example 10.2 average-reward curve,
+  both labelled "Illustrative (not a book figure)".
+- `notebooks/chapter_10/comparison.ipynb` — owns **Sutton & Barto (2nd ed.),
+  Fig. 10.2** (α sweep), **Fig. 10.3** (n=1 vs n=8), **Fig. 10.4** (α × n
+  grid) and **Fig. 10.5** (access-control policy/value heatmaps). These are
+  parameter studies and stay out of the algorithm notebook.
+- `notebooks/chapter_10/legacy_tests/` — the archived `chapter_10/tests/`
+  suite (reference only). Root `tests/` is unchanged.
+
+**Caveats.** Differential Sarsa is an average-reward method: it subtracts a
+learned `r_bar` from each reward instead of discounting, because the queue is
+a continuing task with no terminal state. **The book's 2M-step access-control
+setting is reduced to 4,000 steps (`MC_STEPS`) in the notebooks**; Figs.
+10.2–10.4 likewise use reduced episode counts and 2 seeds instead of the
+book's 100-run, log-axis settings. Every deviation is stated beside the
+corresponding chart. No PNGs, no `config/` entries and no `scripts/`
+changes belong to this migration; there is no standalone `figures.ipynb`.
+`bash scripts/run_notebooks.sh` re-executes **every** notebook, so back up
+other chapters' outputs before using `--inplace`.
+
 ## Figures
 
 Regenerate with `python chapter_10/figures/generate_figures.py` (default
@@ -68,7 +106,11 @@ are not printed and stay illustrative.
 
 ## Quick Start
 ```bash
-python -m pytest chapter_10/tests/ -v
+bash scripts/run_notebooks.sh                  # non-destructive; temp outputs
+bash scripts/run_notebooks.sh --inplace        # intentionally refresh outputs
+python scripts/figure_scale.py --audit
+python -m pytest tests/ -q
+python -m pytest notebooks/chapter_10/legacy_tests/ -v  # archived reference tests
 python -m pytest
 ruff check chapter_10/
 python scripts/run_quality_gates.py 10
@@ -76,7 +118,7 @@ python scripts/run_quality_gates.py 10
 
 ---
 
-*Last updated: 2026-11-18*
+*Last updated: 2026-11-30*
 
 ## Source and license
 

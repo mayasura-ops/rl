@@ -10,6 +10,54 @@ policy gradient theorem (numeric check), REINFORCE, REINFORCE with baseline,
 one-step actor-critic, the average-reward (continuing) variant, and a Gaussian
 policy for continuous actions.
 
+## Notebooks (authoritative learning artifacts)
+
+The Jupyter notebooks under `notebooks/` are now the primary teaching artifacts
+for this chapter; the `chapter_13/*.py` files remain for the root pytest suite
+and are allowed to drift. Every notebook is a self-contained inline copy (no
+imports from `chapter_13` or `rl_envs`), uses the `python3` kernel, and carries a
+central `SEED / RUNS / STEPS / SCALE` block. There is deliberately **no
+standalone `figures.ipynb`**.
+
+- [`notebooks/environments/policy_gradient_envs.ipynb`](../notebooks/environments/policy_gradient_envs.ipynb)
+  — inline `PolicyEnvironment`, three-state `ShortCorridorEnv` and
+  `GaussianPolicy`; one seeded episode per task and the
+  `example_13_1_policy_gradient_demo` rendered inline. No numbered book figure.
+- [`notebooks/chapter_13/policy_gradient.ipynb`](../notebooks/chapter_13/policy_gradient.ipynb)
+  — Book Steps 13.2–13.7 (theorem check, REINFORCE, REINFORCE with baseline,
+  one-step actor-critic, continuing actor-critic, Gaussian policies). Each
+  pseudocode block has its verbatim numbered steps and a plain-language
+  explanation before the implementation; includes an illustrative softmax
+  probability-evolution chart.
+- [`notebooks/chapter_13/short_corridor.ipynb`](../notebooks/chapter_13/short_corridor.ipynb)
+  — Example 13.1: closed-form value and gradient, exact value ascent,
+  `ShortCorridorREINFORCE` and Monte-Carlo cross-checks. Owns inline **Figs.
+  13.1 and 13.2** plus an illustrative episode-return trace.
+- [`notebooks/chapter_13/comparison.ipynb`](../notebooks/chapter_13/comparison.ipynb)
+  — seeded REINFORCE / REINFORCE-with-baseline / actor-critic mean return and
+  variance on the same task, plus a Gaussian log-probability visualization.
+  Every chart is labelled "Illustrative (not a book figure)".
+- `notebooks/chapter_13/legacy_tests/` — the archived `chapter_13/tests/` suite
+  (reference only). The root `tests/` suite is unchanged.
+
+**Figure and chart map.**
+
+| Chart | Notebook |
+| --- | --- |
+| **Sutton & Barto (2nd ed.), Fig. 13.1** (corridor value) | [`short_corridor.ipynb`](../notebooks/chapter_13/short_corridor.ipynb) |
+| **Sutton & Barto (2nd ed.), Fig. 13.2** (REINFORCE on the corridor) | [`short_corridor.ipynb`](../notebooks/chapter_13/short_corridor.ipynb) |
+| Softmax evolution, three-algorithm comparison, Gaussian log-probability | `policy_gradient.ipynb`, `comparison.ipynb` (all illustrative) |
+
+**Caveats.** The short-corridor figure identities cannot be verified against
+the local 2nd-edition PDF summary, so Figs. 13.1/13.2 are illustrative
+reproductions, not pixel-level copies. REINFORCE is high-variance: the notebooks
+average a small number of seeded runs and use reduced episode counts, stated
+under every chart. The continuing actor-critic uses the correct differential
+update with γ = 1 but is demonstrated on truncated episodic streams; this
+deviation from the book's continuing setting is stated explicitly. All charts
+are rendered inline: no PNG files, no `config/figure_settings.json` entries and
+no `scripts/figure_scale.py` changes.
+
 ## Exercises and Solutions
 
 - [exercises.md](exercises.md) — Exercises 13.1–13.3 with from-scratch solutions (derivation of p* = 2 − √2 ≈ 0.586 for Example 13.1), book §/equation/PDF-page citations, and coding-exercise pointers into this chapter (`PolicyGradientAlgorithm`, `PolicyGradientWithBaseline`, `ActorCriticAlgorithm`, `GaussianPolicy`, `ShortCorridorEnv`).
@@ -52,19 +100,29 @@ policy for continuous actions.
   dV1/dp (numerically stable from p in (0,1)); `run_short_corridor_value_ascent`
   converges deterministically to p*, while `run_short_corridor_reinforce`
   demonstrates empirical REINFORCE (high-variance with all-negative rewards).
-  Figures 13.1 (REINFORCE on the short-corridor gridworld) and 13.2 (REINFORCE
-  with vs without a baseline) were verified against the local 2nd-edition PDF.
-  The plots are reduced-scale illustrative reproductions, not pixel-level copies.
+  Figures 13.1 (short-corridor value) and 13.2 (REINFORCE on the corridor) are
+  reduced-scale illustrative reproductions whose exact identities cannot be
+  verified against the local 2nd-edition PDF summary; they are not pixel-level
+  copies. The inline notebook versions are authoritative.
 - Import as a package (`from chapter_13.solution import ...`); see
   `chapter_13/__init__.py` for the package marker.
 
 ## Quick Start
 ```bash
-python -m pytest chapter_13/tests/ -v
-python -m pytest
+# Authoritative notebooks: non-destructive smoke, then seed-reproducible render
+bash scripts/run_notebooks.sh
+bash scripts/run_notebooks.sh --inplace   # re-executes EVERY notebook; back up others first
+python scripts/figure_scale.py --audit
+python -m pytest tests/ -q
+python -m pytest notebooks/chapter_13/legacy_tests/ -v   # archived reference tests
 ruff check chapter_13/
 python scripts/run_quality_gates.py 13
 ```
+
+On this Windows host use `python` (there is no `python3` shell alias); the
+notebook kernel spec remains `python3`. Every stochastic cell reads the central
+`SEED / RUNS / STEPS / SCALE` block, so **Restart & Run All** reproduces the
+committed outputs.""
 
 ---
 

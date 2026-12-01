@@ -12,6 +12,39 @@ the idealized conditioning task of Section 15.6 with a TD(λ) learner over a
 complete serial compound (CSC) layout and reads δ as a phasic dopamine
 response.
 
+## Notebooks (authoritative teaching artifacts)
+
+The self-contained Jupyter notebooks are the source of truth for how this
+chapter's models are taught; the `*.py` files remain for the root test suite
+and may drift. Every notebook is self-contained (no imports from `chapter_15`
+or `rl_envs`), uses the `python3` kernel with a central
+`SEED / RUNS / STEPS / SCALE` block, and renders its charts inline. There is
+deliberately **no standalone `figures.ipynb`** and no new PNG is written.
+
+| Notebook | Contents |
+| --- | --- |
+| [`notebooks/environments/dopamine.ipynb`](../notebooks/environments/dopamine.ipynb) | Inline cue/reward trial sequence, ITI/CSC model state, `reward_indicators`, `cue_reward_trial`, `_run_and_summarize_trial` and `simulate_conditioning`; one seeded trial with its reward prediction error. Owns **no book figure**. |
+| [`notebooks/chapter_15/dopamine_models.ipynb`](../notebooks/chapter_15/dopamine_models.ipynb) | Algorithms 15.1 (`PhasicDopamineModel`, TD-error Eqs. 14.4–14.6) and 15.2 (`simulate_conditioning_trace`), each preceded by verbatim numbered pseudocode and a plain-language explanation. Renders the simplified **Sutton & Barto (2nd ed.), Fig. 15.5** inline under the model, with biological-simplification caveats, plus an illustrative δ(t) heatmap, reward-time raster and conditioning trace. |
+| [`notebooks/chapter_15/comparison.ipynb`](../notebooks/chapter_15/comparison.ipynb) | Condition comparisons only: TD-error traces for rewarded vs omitted-reward trials and for early vs late training. Every chart is labelled "Illustrative (not a book figure)"; **no book figure is owned here**. |
+| [`notebooks/chapter_15/legacy_tests/`](../notebooks/chapter_15/legacy_tests/) | The archived `chapter_15/tests/` suite (reference only). The root `tests/` suite is unchanged. |
+
+**Model vs algorithm scope.** These notebooks implement a *computational
+model of a neural signal*: δ is literally the TD error, and the
+prediction-error hypothesis of Section 15.3 is that phasic dopamine activity
+corresponds to it. No biological fidelity is claimed — no spikes, anatomy,
+receptor pathways or measured data are simulated. Topics without an
+executable book algorithm (actor–critic schematics, addiction, D1/D2
+pathways, collective RL, model-based accounts, microstimuli) are **not**
+invented here; see [Scope](#scope) below.
+
+**Chart placement rule.** A single-model chart sits beside its algorithm; a
+comparison across reward conditions or training stages lives in
+`comparison.ipynb`. Every chart is rendered inline, labelled either with its
+book figure and caveats or "Illustrative (not a book figure)". No PNG files,
+`config/figure_settings.json` entries or `scripts/figure_scale.py` changes
+are introduced, so `python scripts/figure_scale.py --audit` still covers only
+committed `chapter_*/figures/` PNGs.
+
 ## Exercises and Solutions
 
 - [exercises.md](exercises.md) — derived exercises from the book's Chapter 15 (neuroscience of learning;
@@ -78,14 +111,32 @@ overtraining is therefore out of scope, not a bug.
   representations (Ludvig et al. 2008).
 
 ## How to Run
+
+**Notebook Quick Start** (from the repository root; on Windows use `python`,
+there is no `python3` shell alias):
+
 ```bash
+bash scripts/run_notebooks.sh                          # non-destructive smoke run
+bash scripts/run_notebooks.sh --inplace                # refresh committed outputs
+python scripts/figure_scale.py --audit
+python -m pytest tests/ -q
+```
+
+The smoke script re-executes **every** notebook, so back up other chapters'
+committed outputs before using `--inplace`. All stochastic cells use the
+notebooks' central `SEED / RUNS / STEPS / SCALE` block for deterministic,
+small (20 states, 40–50 trials) runs.
+
+**Reference Python suite** (the chapter's tests were archived by `git mv`):
+
+```bash
+python -m pytest notebooks/chapter_15/legacy_tests/ -v
 python -m pytest chapter_15 -q
-python -m pytest chapter_15/tests/ -v
 .venv\Scripts\ruff.exe check chapter_15 --select E,F,N,W
 ```
 
 ---
-*Last updated: 2026-11-14*
+*Last updated: 2026-11-30*
 
 ## Source and license
 

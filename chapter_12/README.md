@@ -11,6 +11,34 @@ with clearing traces, and True online TD(λ) (the exact online λ-return
 algorithm). λ = 0 recovers one-step TD; λ = 1 recovers Monte-Carlo-like
 behavior.
 
+## Notebooks (authoritative learning artifacts)
+
+- [`../notebooks/environments/trace_tasks.ipynb`](../notebooks/environments/trace_tasks.ipynb)
+  — inline 19-state random walk with true values, the small Watkins-Q chain
+  MDP and a minimal Mountain Car; one seeded trajectory per task. No book
+  figure is owned here.
+- [`../notebooks/chapter_12/eligibility_traces.ipynb`](../notebooks/chapter_12/eligibility_traces.ipynb)
+  — TD(λ) with accumulating/replacing traces, Sarsa(λ) replacing/clearing,
+  true online TD(λ) and Watkins Q(λ), each preceded by verbatim numbered
+  pseudocode and an easy-to-understand explanation. Owns **Sutton & Barto
+  (2nd ed.), Fig. 12.3, 12.6, 12.8, 12.10 and 12.11** plus illustrative
+  Examples 12.1/12.2.
+- [`../notebooks/chapter_12/comparison.ipynb`](../notebooks/chapter_12/comparison.ipynb)
+  — **Sutton & Barto (2nd ed.), Fig. 12.14** as a *partial* four-panel
+  reproduction plus accumulating-vs-replacing-vs-clearing studies; all other
+  charts are labelled "Illustrative (not a book figure)".
+- `../notebooks/chapter_12/legacy_tests/` — archived `chapter_12/tests/`
+  (reference only; root `tests/` unchanged).
+
+Every notebook is a self-contained inline copy (no imports from `chapter_12`
+or `rl_envs`), uses the central `SEED / RUNS / STEPS / SCALE` block, explains
+every λ/γ/α/trace-mode argument locally and renders its charts inline with no
+PNG files and no config changes. There is deliberately no standalone
+`figures.ipynb`. The repository's legacy `algorithm_8.x` step labels in
+`pseudocode.py` are a mapping quirk, not the book's chapter numbering. Book
+random-walk figures use 100 repetitions; the notebooks use reduced run counts
+and document the difference.
+
 ## Exercises and Solutions
 
 - [exercises.md](exercises.md) — book Chapter 12 (Eligibility Traces) exercises 12.1–12.16 with from-scratch
@@ -46,7 +74,10 @@ settings (as in the book) and use the printed 100 repetitions at `--scale
 book` (5 repetitions by default); they are not pixel-level copies. Mountain
 Car settings are not printed. Fig. 12.14's Cart/Pole and Puddle World panels
 contain no data at any scale — those book tasks are intentionally not
-reproduced here, and no fabricated stand-ins are plotted.
+reproduced here, and no fabricated stand-ins are plotted. The inline
+reproduction in `comparison.ipynb` keeps those two panels **empty and
+explicitly labelled "not reproduced — no data plotted"**; only the random-walk
+and Mountain-Car panels carry data.
 
 ## Book Reference
 - Section 12.2 / box p. 240: semi-gradient TD(λ); accumulating traces Eq. 12.5
@@ -76,11 +107,21 @@ reproduced here, and no fabricated stand-ins are plotted.
   Monte-Carlo behavior.
 
 ## Quick Start
+
+Notebooks are the authoritative learning artifacts; the chapter tests are
+archived at `../notebooks/chapter_12/legacy_tests/`.
+
 ```bash
-python -m pytest chapter_12/tests/ -v
-python -m pytest
+bash scripts/run_notebooks.sh                  # non-destructive; temp outputs
+bash scripts/run_notebooks.sh --inplace        # refresh committed notebook outputs
+python scripts/figure_scale.py --audit
+python -m pytest notebooks/chapter_12/legacy_tests/ -v
+python -m pytest tests/ -q
 ruff check chapter_12/
 ```
+
+Back up other chapters' notebook outputs before using `--inplace`: the script
+re-executes **every** notebook under `notebooks/`.
 
 ---
 

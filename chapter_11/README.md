@@ -30,14 +30,41 @@ and gradient-corrected objectives (MSPBE) on an exactly-enumerable counterexampl
 - Section 11.4: Gradient-correction methods / MSPBE
 
 ## Not implemented (with justification)
-- **TDC/GTD recursions verbatim** — descoped; instead the chapter implements the
-  exact MSPBE gradient (the objective those methods minimize), which is fully
-  verifiable. Half-remembered recursions would violate this repo's
+- **TDC/GTD recursions verbatim** — descoped. The notebooks implement the
+  repository's *illustrative expected-update* `tdc` variant and the exact MSPBE
+  gradient (the objective those methods minimize), both labelled as such;
+  half-remembered verbatim recursions would violate this repo's
   "never fabricated" fidelity rule.
-- **Emphatic TD (ETD)** — descoped; documented in Exercise 11.5 with a clear
-  justification and a pointer to the section.
+- **Emphatic TD (ETD) recursion verbatim** — descoped; Exercise 11.5 documents
+  the theory and `off_policy_approximation.ipynb` shows the repository's
+  simplified one-step emphatic expected-update variant as an illustration,
+  not as a verified book algorithm.
 - **Nonlinear (neural network) counterexample** — descoped with Chapter 9's
   justification.
+
+## Notebooks (authoritative learning artifacts)
+
+- [`../notebooks/environments/baird.ipynb`](../notebooks/environments/baird.ipynb)
+  — inline Baird star, behavior/target distributions, projection matrices and
+  the exact projected-Bellman solution; one sampled transition. No book figure.
+- [`../notebooks/chapter_11/off_policy_approximation.ipynb`](../notebooks/chapter_11/off_policy_approximation.ipynb)
+  — Algorithm 11.1, Example 11.1, MSPBE/gradient descent, TDC and emphatic-TD
+  variants with verbatim pseudocode plus explanations; owns **Sutton & Barto
+  (2nd ed.), Fig. 11.2 / 11.6 / 11.7** and the illustrative divergence/MSPBE
+  charts.
+- [`../notebooks/chapter_11/comparison.ipynb`](../notebooks/chapter_11/comparison.ipynb)
+  — semi-gradient off-policy TD vs TDC vs emphatic TD and expected-vs-sampled
+  updates; all charts labelled "Illustrative (not a book figure)".
+- `../notebooks/chapter_11/legacy_tests/` — archived `chapter_11/tests/`
+  (reference only; root `tests/` unchanged).
+
+Every notebook is a self-contained inline copy (no imports from `chapter_11`
+or `rl_envs`), uses the central `SEED / RUNS / STEPS / SCALE` seed block, and
+renders its charts inline with no PNG files and no config changes. There is
+deliberately no standalone `figures.ipynb`. **The Baird figures in this
+repository use expected (full-distribution) updates, not sampled transitions**,
+so they stay illustrative; the `.py` files remain for the root test suite and
+may drift.
 
 ## Figures
 
@@ -65,8 +92,12 @@ transitions, so they are labelled illustrative reproductions.
 
 ## Quick Start
 ```bash
-python -m pytest chapter_11/tests/ -v
-python -m pytest
+# Notebooks are the authoritative artifacts; legacy tests are archived.
+bash scripts/run_notebooks.sh                  # non-destructive; temp outputs
+bash scripts/run_notebooks.sh --inplace        # refresh committed notebook outputs
+python scripts/figure_scale.py --audit
+python -m pytest notebooks/chapter_11/legacy_tests/ -v
+python -m pytest tests/ -q
 ruff check chapter_11/
 python scripts/run_quality_gates.py 11
 ```
