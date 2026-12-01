@@ -25,7 +25,7 @@ License URL: http://creativecommons.org/licenses/by-nc-nd/2.0/
 
 NOTICE
 
-The chapter PDFs (chapter_XX/chapter_XX.pdf) and any excerpts from the book are derived from the original work and are subject to the CC BY-NC-ND 2.0 license. They are not covered by the project’s MIT license.
+The original book PDF (Barto_Sutton_Book.pdf) is included verbatim under the CC BY-NC-ND 2.0 license. The chapter PDFs (chapter_XX/chapter_XX.pdf) and any excerpts from the book are derived from the original work and are subject to the CC BY-NC-ND 2.0 license. They are not covered by the project’s MIT license.
 
 Central Attribution Inventory
 
