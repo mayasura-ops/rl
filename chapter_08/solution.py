@@ -508,7 +508,6 @@ class PriorityQueue:
     """
 
     def __init__(self):
-        import heapq
         import itertools
         self._heap = []
         self._counter = itertools.count()

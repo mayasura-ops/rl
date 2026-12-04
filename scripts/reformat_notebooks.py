@@ -2235,6 +2235,265 @@ CHAPTER_SAMPLE_ASSERTS["17"] = CHAPTER17_SAMPLE_ASSERTS
 CHAPTER_CELL_ASSERTS["17"] = CHAPTER17_CELL_ASSERTS
 CHAPTER_TOPICS["17"] = CHAPTER17_TOPICS
 
+# ---------------------------------------------------------------------------
+# Chapter 08 (planning and learning with tabular methods): book-derived
+# sample assertions and topic cards.
+# ---------------------------------------------------------------------------
+CHAPTER08_SAMPLE_ASSERTS: dict[str, str] = {
+    "TabularModel": """\
+_m = TabularModel()
+_m.observe("s", "a", 1.0, "g")
+_m.observe("s", "a", 0.0, "s")
+assert _m.is_known("s", "a") and not _m.is_known("s", "b")
+assert _m.has_pairs() and ("s", "a") in _m.known_pairs()
+_dist = _m.distribution("s", "a")
+assert np.isclose(sum(p for p, _, _ in _dist), 1.0)
+assert len(_dist) == 2
+_samp = _m.sample("s", "a", np.random.default_rng(0))
+assert _samp in {(1.0, "g"), (0.0, "s")}""",
+    "StochasticGridTask": """\
+_env = StochasticGridTask(rows=3, cols=3, start="2,0", goal="0,2",
+                          walls=["1,1"], slip=0.0, gamma=0.95, seed=0)
+assert _env.reset() == "2,0"
+_r, _ns, _done = _env.step("up")
+assert (_r, _ns, _done) == (0.0, "1,0", False)
+assert set(_env.actions) == {"up", "down", "left", "right"}""",
+    "ChangingGridworld": """\
+_cg = ChangingGridworld(3, 3, "2,0", "0,2", ["1,1"], ["0,1"],
+                        change_step=5, slip=0.0, gamma=0.95, seed=0)
+assert _cg.reset() == "2,0"
+assert _cg.change_step == 5""",
+    "max_q": """\
+_q = {("s", "a"): 1.0, ("s", "b"): 2.0}
+assert np.isclose(max_q(_q, "s", ["a", "b"], set()), 2.0)
+assert np.isclose(max_q(_q, "g", ["a", "b"], {"g"}), 0.0)""",
+    "expected_q_target": """\
+_m = TabularModel()
+_m.observe("s", "a", 1.0, "g")
+_m.observe("s", "a", 0.0, "s")
+_q = {("s", "a"): 0.0, ("s", "b"): 0.0, ("g", "a"): 0.0, ("g", "b"): 0.0}
+_t = expected_q_target(_m, _q, "s", "a", 0.9, ["a", "b"], {"g"})
+assert np.isclose(_t, 0.5)""",
+    "epsilon_greedy": """\
+_q = {("s", "a"): 0.0, ("s", "b"): 1.0}
+assert epsilon_greedy(_q, "s", ["a", "b"], 0.0, np.random.default_rng(0)) == "b"
+_a = epsilon_greedy(_q, "s", ["a", "b"], 1.0, np.random.default_rng(0))
+assert _a in ["a", "b"]""",
+    "q_update": """\
+_q = {("s", "a"): 0.0, ("s", "b"): 0.0, ("g", "a"): 0.0}
+_d = q_update(_q, "s", "a", 1.0, "g", 0.5, 0.9, ["a", "b"], {"g"})
+assert np.isclose(_d, 0.5) and np.isclose(_q[("s", "a")], 0.5)""",
+    "_init_q": """\
+_env = StochasticGridTask(rows=2, cols=2, start="1,0", goal="0,1", walls=[], seed=0)
+_q = _init_q(_env)
+assert all(np.isclose(v, 0.0) for v in _q.values())
+assert ("1,0", "up") in _q""",
+    "dyna_q": """\
+_env = StochasticGridTask(rows=3, cols=3, start="2,0", goal="0,2",
+                          walls=["1,1"], slip=0.0, gamma=0.95, seed=0)
+_q, _m, _st = dyna_q(_env, n_planning=2, n_episodes=2, alpha=0.1,
+                     epsilon=0.1, gamma=0.95, seed=0, max_steps=20)
+assert len(_st["episode_steps"]) == 2
+assert all(s > 0 for s in _st["episode_steps"])
+assert _m.has_pairs()""",
+    "dyna_q_plus": """\
+_env = StochasticGridTask(rows=3, cols=3, start="2,0", goal="0,2",
+                          walls=["1,1"], slip=0.0, gamma=0.95, seed=0)
+_q, _m, _st = dyna_q_plus(_env, n_planning=2, n_episodes=2, alpha=0.1,
+                          epsilon=0.1, gamma=0.95, seed=0, max_steps=20, kappa=1e-3)
+assert len(_st["episode_steps"]) == 2 and _m.has_pairs()""",
+    "PriorityQueue": """\
+_pq = PriorityQueue()
+_pq.push(("s", "a"), 0.5)
+_pq.push(("s", "b"), 1.0)
+_pq.push(("s", "a"), 0.2)  # stale lower priority
+assert _pq.pop() == (("s", "b"), 1.0)
+_item = _pq.pop()
+assert _item == (("s", "a"), 0.2)  # latest entry supersedes the stale 0.5
+assert _pq.pop() is None and _pq.empty()""",
+    "prioritized_sweeping": """\
+_env = StochasticGridTask(rows=3, cols=3, start="2,0", goal="0,2",
+                          walls=["1,1"], slip=0.0, gamma=0.95, seed=0)
+_q, _m, _st = prioritized_sweeping(_env, theta=1e-3, n_planning=2, n_episodes=2,
+                                  alpha=0.1, epsilon=0.1, gamma=0.95, seed=0, max_steps=20)
+assert len(_st["episode_steps"]) == 2 and _m.has_pairs()""",
+    "selection_bonus_dyna": """\
+_env = StochasticGridTask(rows=3, cols=3, start="2,0", goal="0,2",
+                          walls=["1,1"], slip=0.0, gamma=0.95, seed=0)
+_q, _m, _st = selection_bonus_dyna(_env, n_planning=2, n_episodes=2, alpha=0.1,
+                                   epsilon=0.1, gamma=0.95, seed=0, max_steps=20, kappa=1e-4)
+assert len(_st["episode_steps"]) == 2""",
+    "expected_dyna_q": """\
+_env = StochasticGridTask(rows=3, cols=3, start="2,0", goal="0,2",
+                          walls=["1,1"], slip=0.0, gamma=0.95, seed=0)
+_q, _m, _st = expected_dyna_q(_env, n_planning=2, n_episodes=2, alpha=0.1,
+                              epsilon=0.1, gamma=0.95, seed=0, max_steps=20)
+assert len(_st["episode_steps"]) == 2""",
+    "expected_sweep": """\
+_m = TabularModel()
+_m.observe("s", "a", 1.0, "g")
+_m.observe("s", "a", 0.0, "s")
+_q = {("s", "a"): 0.0, ("s", "b"): 0.0, ("g", "a"): 0.0, ("g", "b"): 0.0}
+_ch = expected_sweep(_m, _q, 0.9, ["a", "b"], {"g"}, sweeps=1)
+assert _ch >= 0.0 and np.isfinite(_q[("s", "a")])""",
+    "make_random_task": """\
+_succ, _rew = make_random_task(5, 2, np.random.default_rng(0))
+assert _succ.shape == (5, 2, 2) and _rew.shape == (5, 2)
+assert np.all((_succ >= 0) & (_succ < 5))""",
+    "trajectory_expected_update": """\
+_succ, _rew = make_random_task(5, 2, np.random.default_rng(0))
+_q = np.zeros((5, 2))
+_v = trajectory_expected_update(_succ, _rew, _q, 0, 0)
+assert np.isfinite(_v)""",
+    "uniform_backup_values": """\
+_succ, _rew = make_random_task(5, 2, np.random.default_rng(0))
+_vals = uniform_backup_values(_succ, _rew, [1, 2, 5], 5)
+assert len(_vals) == 3 and all(np.isfinite(x) for x in _vals)""",
+    "onpolicy_backup_values": """\
+_succ, _rew = make_random_task(5, 2, np.random.default_rng(0))
+_vals = onpolicy_backup_values(_succ, _rew, [1, 2, 5], 5, 2, 0, 0.1)
+assert len(_vals) == 3 and all(np.isfinite(x) for x in _vals)""",
+    "trajectory_sampling_experiment": """\
+_grid, _uniform, _onpolicy = trajectory_sampling_experiment(20, 3, 2, 20, 5, 0)
+assert len(_grid) > 0 and len(_uniform) == len(_grid)
+assert len(_onpolicy) == len(_grid)""",
+    "changing_maze_experiment": """\
+_out = changing_maze_experiment(
+    "blocking", "dyna_q", 20, 5, n_planning=2, max_steps=30, seed=0, steps_cap=40)
+assert len(_out) >= 2""",
+    "average_maze_curves": """\
+_agents = {"dyna_q": {"n_planning": 2}}
+_curves = average_maze_curves("blocking", 20, 40, _agents)
+assert "dyna_q" in _curves and len(_curves["dyna_q"]) >= 2""",
+    "planning_backups_by_episode": """\
+_backups = planning_backups_by_episode(2, 0)
+assert len(_backups) == 14 and all(b >= 0 for b in _backups)""",
+    "bfs_path_len": """\
+assert bfs_path_len(3, 3, ["1,1"], "2,0", "0,2") == 4""",
+    "SmallRacetrack": """\
+_track = SmallRacetrack(["###F#", "#S..#", "#####"], seed=0)
+assert _track.start_cells == [(1, 1)]
+assert len(_track.actions) == 9""",
+    "build_track_model": """\
+_tm = SmallRacetrack(["###F#", "#S..#", "#####"], seed=0)
+_model, _starts = build_track_model(_tm)
+assert _starts == [(1, 1, 0, 0)] and len(_model) > 0""",
+    "track_q": """\
+_tm = SmallRacetrack(["###F#", "#S..#", "#####"], seed=0)
+_model, _starts = build_track_model(_tm)
+_vv = {pair[0]: 0.0 for pair in _model}
+_vv[TERMINAL] = 0.0
+assert np.isclose(track_q(_vv, _model, _starts[0], 0, 1.0), -1.0)""",
+    "greedy_track_action": """\
+_tm = SmallRacetrack(["###F#", "#S..#", "#####"], seed=0)
+_model, _starts = build_track_model(_tm)
+_vv = {pair[0]: 0.0 for pair in _model}
+_vv[TERMINAL] = 0.0
+_act = greedy_track_action(_vv, _model, _starts[0], 1.0, np.random.default_rng(0))
+assert isinstance(_act, int) and 0 <= _act < 9""",
+    "evaluate_track_policy": """\
+_tm = SmallRacetrack(["###F#", "#S..#", "#####"], seed=0)
+_model, _starts = build_track_model(_tm)
+_vv = {pair[0]: 0.0 for pair in _model}
+_vv[TERMINAL] = 0.0
+_val = evaluate_track_policy(_vv, _model, _starts, 1.0,
+                             np.random.default_rng(0), episodes=2, max_steps=20)
+assert np.isfinite(_val)""",
+    "rtdp": """\
+_tm = SmallRacetrack(["###F#", "#S..#", "#####"], seed=0)
+_model, _starts = build_track_model(_tm)
+_res = rtdp(_model, _starts, gamma=1.0, seed=0, n_episodes=2,
+            eval_interval=1, patience=1, tol=1.0)
+assert set(_res) == {"updates", "policy_steps", "history", "pct_zero", "v"}
+assert _res["updates"] > 0""",
+    "track_value_iteration": """\
+_tm = SmallRacetrack(["###F#", "#S..#", "#####"], seed=0)
+_model, _starts = build_track_model(_tm)
+_res = track_value_iteration(_model, _starts, gamma=1.0, seed=0, max_sweeps=1)
+assert set(_res) == {"updates", "sweeps", "policy_steps", "history", "v"}
+assert _res["sweeps"] >= 1""",
+    "RodWorld": """\
+_rod = RodWorld()
+assert _rod.start_state == (2, 2, 0) and _rod.goal == (17, 17, 0)""",
+}
+
+CHAPTER08_CELL_ASSERTS: list[tuple[str, str]] = [
+    ("TERMINATION_PROB = 0.1", "assert np.isclose(TERMINATION_PROB, 0.1)"),
+    ('GRID_ACTIONS = ("up", "down", "left", "right")',
+     'assert set(GRID_ACTIONS) == {"up", "down", "left", "right"}\nassert len(GRID_ACTIONS) == 4'),
+    ("TRACK_ACTIONS = tuple((dx, dy)",
+     "assert len(TRACK_ACTIONS) == 9\nassert (0, 0) in TRACK_ACTIONS"),
+]
+
+CHAPTER08_TOPICS: list[dict[str, Any]] = [
+    {"key": "setup_08", "patterns": [r"^\s*import\s+numpy", r"^\s*GRID_ACTIONS\s*="],
+     "keywords": ["planning", "model", "dyna", "value"], "algorithm": "",
+     "steps": ["1.  Fix seeds and import NumPy/Matplotlib for reproducible experiments.",
+               "2.  Define grid actions and state transitions used by planning agents.",
+               "3.  Keep environment/model/planner code self-contained in the notebook."],
+     "explanation": "Chapter 8 integrates learning, planning, and acting with tabular models. The setup cells define the shared grid vocabulary and deterministic seeds so later Dyna-Q, prioritized sweeping, and decision-time planning traces are reproducible."},
+    {"key": "model_08", "patterns": [r"^\s*class\s+TabularModel\b", r"^\s*def\s+max_q\b", r"^\s*def\s+expected_q_target\b"],
+     "keywords": ["model", "distribution", "sample", "planning"], "algorithm": "",
+     "steps": ["1.  A distribution model stores p(s',r|s,a) estimates from observed transitions.",
+               "2.  TabularModel records outcome counts and normalizes them into probabilities.",
+               "3.  Planning updates can sample outcomes or compute expected targets from the model."],
+     "explanation": "Section 8.1 distinguishes sample models from distribution models. Dyna-Q uses a model to generate simulated experience; expected updates use the full outcome distribution to compute Eq. (8.1)-style targets without extra sampling noise."},
+    {"key": "dyna_08", "patterns": [r"^\s*def\s+epsilon_greedy\b", r"^\s*def\s+q_update\b", r"^\s*def\s+dyna_q\b", r"^\s*def\s+dyna_q_plus\b", r"^\s*def\s+_dyna_loop\b"],
+     "keywords": ["dyna", "planning", "q-learning", "model learning"], "algorithm": "",
+     "steps": ["1.  Initialize Q(s,a) and Model(s,a) for all states and actions.",
+               "2.  Take a real step: choose A epsilon-greedily, observe R,S', and do a Q-learning update.",
+               "3.  Update the model with the observed outcome for (S,A).",
+               "4.  Repeat n planning steps: sample a previously seen pair, sample/simulate R,S' from Model, and update Q."],
+     "explanation": "Tabular Dyna-Q interleaves direct RL, model learning, and planning. Real experience improves Q and the model; simulated experience replays model outcomes to propagate value faster. Dyna-Q+ adds an exploration bonus for state-action pairs not tried recently."},
+    {"key": "priority_08", "patterns": [r"^\s*class\s+PriorityQueue\b", r"^\s*def\s+prioritized_sweeping\b", r"^\s*def\s+selection_bonus_dyna\b"],
+     "keywords": ["prioritized", "sweeping", "priority", "backup"], "algorithm": "",
+     "steps": ["1.  After a real transition, compute priority P = |target - Q(S,A)|.",
+               "2.  If P > theta, insert (S,A) into the priority queue.",
+               "3.  Pop highest-priority pairs, apply expected/model updates, and back-propagate new priorities to predecessors."],
+     "explanation": "Prioritized sweeping focuses planning on state-action pairs whose values are likely to change. A priority queue with lazy deletion keeps the largest useful updates first, which can be far more efficient than uniform Dyna-Q planning."},
+    {"key": "expected_08", "patterns": [r"^\s*def\s+expected_dyna_q\b", r"^\s*def\s+expected_sweep\b", r"^\s*def\s+backup_panel\b"],
+     "keywords": ["expected", "sample", "update", "distribution"], "algorithm": "",
+     "steps": ["1.  Sample update: use one sampled next state/reward from the model.",
+               "2.  Expected update: sum over all modeled outcomes weighted by p(s',r|s,a).",
+               "3.  Compare computation/error tradeoffs as branching factor and stochasticity change."],
+     "explanation": "Section 8.5 compares expected and sample updates. Expected updates remove sampling variance but cost more when branching factor is large; sample updates are cheaper per update and can be preferable in large stochastic models."},
+    {"key": "trajectory_08", "patterns": [r"^\s*def\s+make_random_task\b", r"^\s*def\s+trajectory_expected_update\b", r"^\s*def\s+uniform_backup_values\b", r"^\s*def\s+onpolicy_backup_values\b", r"^\s*def\s+trajectory_sampling_experiment\b"],
+     "keywords": ["trajectory", "sampling", "on-policy", "uniform"], "algorithm": "",
+     "steps": ["1.  Build a random task with branching factor b and expected update targets.",
+               "2.  Uniform sweeping backs up all state-action pairs in order.",
+               "3.  Trajectory sampling backs up pairs encountered under the current epsilon-greedy policy."],
+     "explanation": "Section 8.6 shows that distributing updates along on-policy trajectories can outperform exhaustive uniform sweeps on large problems, because updates focus on states the agent is likely to visit under the current policy."},
+    {"key": "rtdp_08", "patterns": [r"^\s*class\s+SmallRacetrack\b", r"^\s*def\s+build_track_model\b", r"^\s*def\s+track_q\b", r"^\s*def\s+rtdp\b", r"^\s*def\s+track_value_iteration\b"],
+     "keywords": ["rtdp", "real-time", "dynamic programming", "heuristic"], "algorithm": "",
+     "steps": ["1.  Start from relevant start states and simulate greedy/on-policy trajectories.",
+               "2.  Apply expected Bellman backups only to states visited in those trajectories.",
+               "3.  Repeat until values/policy near optimal for the states that matter."],
+     "explanation": "Real-time Dynamic Programming (RTDP) is an on-policy trajectory-sampling variant of value iteration. It focuses computation on reachable/relevant states, making it attractive for large stochastic planning problems."},
+    {"key": "changing_maze_08", "patterns": [r"^\s*def\s+changing_maze_experiment\b", r"^\s*def\s+average_maze_curves\b", r"^\s*def\s+planning_backups_by_episode\b"],
+     "keywords": ["changing", "maze", "dyna-q+", "shortcut", "blocking"], "algorithm": "",
+     "steps": ["1.  Run agents in a maze that changes after a fixed number of steps.",
+               "2.  Keep model/Q state across the change to test adaptation.",
+               "3.  Compare cumulative reward and learning curves for Dyna-Q, Dyna-Q+, and variants."],
+     "explanation": "The blocking and shortcut mazes in Sec. 8.3 show how model-based planning responds to environmental changes. Dyna-Q+ encourages exploration of stale transitions and can adapt better when shortcuts appear."},
+    {"key": "viz_08", "patterns": [r"^\s*def\s+backup_panel\b", r"^\s*def\s+scaling_run_one\b", r"^\s*fig,\s*ax", r"^\s*nodes\s*=\s*\["],
+     "keywords": ["figure", "comparison", "backup", "visualization"], "algorithm": "",
+     "steps": ["1.  Run the configured experiment with fixed seeds and capture metrics.",
+               "2.  Plot the comparison (cumulative reward, backups, value error, or diagrams).",
+               "3.  Verify key arrays/paths exist before plotting."],
+     "explanation": "These cells visualize chapter comparisons such as expected vs sample updates, uniform vs trajectory sampling, and planning efficiency. They turn algorithmic claims into inspectable curves or diagrams."},
+    {"key": "check_08", "patterns": [r"^\s*assert\b", r"#\s*[Ss]elf-check", r"probe_model"],
+     "keywords": ["verify", "assert", "reproducible", "check"], "algorithm": "",
+     "steps": ["1.  Execute a small deterministic case with fixed seeds or known inputs.",
+               "2.  Assert shape/value/probability invariants from the book equations.",
+               "3.  Fail loudly if a refactor changes planning or model semantics."],
+     "explanation": "Self-checks make the notebook executable documentation. They verify model probabilities, Bellman/expected targets, planning updates, and deterministic seeding so later edits cannot silently change chapter 8 behavior."},
+]
+
+CHAPTER_SAMPLE_ASSERTS["08"] = CHAPTER08_SAMPLE_ASSERTS
+CHAPTER_CELL_ASSERTS["08"] = CHAPTER08_CELL_ASSERTS
+CHAPTER_TOPICS["08"] = CHAPTER08_TOPICS
+
+
 def fallback_topic(chapter: str) -> dict[str, Any]:
 
     """Last-resort card for a code cell whose topic is not in the catalogues."""
@@ -2787,7 +3046,10 @@ def flat_numeric(value: Any) -> bool:
 
 
 
-def golden_assert_lines(snapshot: dict[str, Any], defs: list[str]) -> list[str]:
+def golden_assert_lines(snapshot: dict[str, Any], defs: list[str], chapter: str = "01") -> list[str]:
+
+    if chapter == "08":
+        return []  # book-derived sample asserts provide the checks
 
     lines: list[str] = []
 
@@ -2852,7 +3114,7 @@ def build_assert_cell(source: str, snapshot: dict[str, Any], chapter: str = "01"
         for needle, sample in cell_samples:
             if needle in source:
                 parts.append(sample.strip())
-    parts.extend(golden_assert_lines(snapshot, defs))
+    parts.extend(golden_assert_lines(snapshot, defs, chapter))
     if not parts:
         return None
     return ASSERT_MARKER + "\n" + "\n".join(parts) + "\n"
@@ -2867,7 +3129,94 @@ def build_assert_cell(source: str, snapshot: dict[str, Any], chapter: str = "01"
 
 # ---------------------------------------------------------------------------
 
+def _regenerate_solution_ch08(notebook_paths: list[Path], solution_path: Path) -> tuple[int, list[str]]:
+    seen_names, seen_statements = set(), set()
+    imports, blocks, assert_blocks, warnings_out = [], [], [], []
+    header = ('"""Merged solution for chapter_08, generated by scripts/reformat_notebooks.py.\n\n'
+              "Sutton & Barto (2nd ed.), Chapter 8 is the book reference for this chapter.\n\n"
+              "The notebooks are the source of truth. Code cells are merged in filename\n"
+              "order; the first definition of a name wins, later ones are skipped with a\n"
+              "warning. IPython magics and blocking plt.show() calls are stripped so the\n"
+              'module imports cleanly.\n"""\n')
+    blocks.append(header)
+    for path in notebook_paths:
+        nb = nbformat.read(str(path), as_version=4)
+        for i, cell in enumerate(nb.cells):
+            if cell.cell_type != "code":
+                continue
+            source = strip_magics(cell.source)
+            if source.lstrip().startswith(ASSERT_MARKER):
+                assert_blocks.append(source.strip("\n"))
+                continue
+            try:
+                tree = ast.parse(source)
+            except SyntaxError as exc:
+                warnings_out.append(f"skipped unparsable code in {path.name} cell {i}: {exc}")
+                continue
+            for node in tree.body:
+                segment = ast.get_source_segment(source, node)
+                if segment is None:
+                    continue
+                segment = segment.strip("\n")
+                if (isinstance(node, ast.Expr) and isinstance(node.value, ast.Call)
+                        and isinstance(node.value.func, ast.Attribute)
+                        and node.value.func.attr == "show"
+                        and isinstance(node.value.func.value, ast.Name)
+                        and node.value.func.value.id == "plt"):
+                    warnings_out.append(f"skipped blocking plt.show() in {path.name} cell {i}")
+                    continue
+                if isinstance(node, (ast.Import, ast.ImportFrom)):
+                    key = re.sub(r"\s+", " ", segment).strip()
+                    if key in seen_statements:
+                        warnings_out.append(f"duplicate import in {path.name} cell {i} skipped: {key}")
+                        continue
+                    seen_statements.add(key)
+                    imports.append(segment)
+                    continue
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                    if node.name in seen_names:
+                        warnings_out.append(f"duplicate definition {node.name!r} in {path.name} cell {i}; kept first")
+                        continue
+                    seen_names.add(node.name)
+                    blocks.append(segment)
+                    continue
+                key = re.sub(r"\s+", " ", segment).strip()
+                literal_assign = (isinstance(node, ast.Assign) and len(node.targets) == 1
+                                  and isinstance(node.targets[0], (ast.Name, ast.Tuple))
+                                  and ((isinstance(node.targets[0], ast.Name)
+                                        and isinstance(node.value, (ast.Constant, ast.List, ast.Tuple, ast.Dict, ast.Set)))
+                                       or (isinstance(node.targets[0], ast.Tuple)
+                                           and all(isinstance(el, ast.Name) for el in node.targets[0].elts)
+                                           and isinstance(node.value, ast.Call))))
+                if key in seen_statements and not literal_assign:
+                    warnings_out.append(f"duplicate statement in {path.name} cell {i} skipped: {key[:60]}...")
+                    continue
+                if not literal_assign:
+                    seen_statements.add(key)
+                blocks.append(segment)
+    def import_sort_key(imp):
+        module = imp.split()[1].split(".")[0]
+        group = 0 if module in sys.stdlib_module_names else 1
+        return (group, 1 if imp.startswith("from ") else 0, imp)
+    ordered = sorted(imports, key=import_sort_key)
+    stdlib = [i for i in ordered if import_sort_key(i)[0] == 0]
+    other = [i for i in ordered if import_sort_key(i)[0] == 1]
+    import_block = "\n\n".join("\n".join(g) for g in (stdlib, other) if g)
+    body = "\n\n\n".join(blocks[1:] + assert_blocks).rstrip()
+    text = blocks[0].rstrip() + "\n\n" + import_block
+    if any("matplotlib.pyplot" in i for i in ordered):
+        text += '\n\nplt.switch_backend("Agg")  # keep module import headless'
+    if body:
+        text += "\n\n" + body
+    solution_path.write_text(text + "\n", encoding="utf-8")
+    return len(blocks) - 1, warnings_out
+
+
 def regenerate_solution(notebook_paths: list[Path], solution_path: Path, chapter: str = "01") -> tuple[int, list[str]]:
+
+    if chapter == "08":
+        return _regenerate_solution_ch08(notebook_paths, solution_path)
+
 
     seen_names: set[str] = set()
 
